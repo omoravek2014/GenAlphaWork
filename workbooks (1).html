@@ -2,725 +2,759 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>GenAlpha Workbooks | Workbooks</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Trebuchet MS', Arial, sans-serif;
-            background: #e8f4ff;
-            color: #26364a;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button, select, input {
-            font-family: inherit;
-        }
-
-        /* HEADER */
-
-        header {
-            background: #287bc0;
-            color: white;
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .logo span {
-            display: block;
-            font-size: 11px;
-            letter-spacing: 2px;
-            font-weight: normal;
-            margin-top: 4px;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: white;
-            font-size: 14px;
-            transition: 0.2s;
-        }
-
-        nav a:hover {
-            opacity: 0.75;
-        }
-
-        nav .current {
-            font-weight: bold;
-            border-bottom: 2px solid white;
-            padding-bottom: 5px;
-        }
-
-        /* HERO */
-
-        .hero {
-            padding: 65px 20px;
-            text-align: center;
-            background: linear-gradient(135deg, #287bc0, #63b2e8);
-            color: white;
-        }
-
-        .hero-label {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.4);
-            border-radius: 30px;
-            padding: 8px 16px;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-        }
-
-        .hero h1 {
-            font-size: 42px;
-            margin: 5px 0 15px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            margin: 0 auto 25px;
-            line-height: 1.7;
-            font-size: 16px;
-        }
-
-        .hero-button {
-            display: inline-block;
-            background: white;
-            color: #287bc0;
-            padding: 14px 25px;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
-
-        .hero-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        }
-
-        /* MAIN */
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 30px 22px;
-        }
-
-        .section-title {
-            margin-bottom: 20px;
-        }
-
-        .section-title h2 {
-            color: #287bc0;
-            font-size: 26px;
-            margin-bottom: 7px;
-        }
-
-        .section-title p {
-            color: #64788b;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        /* STATISTICS */
-
-        .statistics {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-            margin: 25px 0 40px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 14px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-        }
-
-        .stat-card strong {
-            display: block;
-            color: #287bc0;
-            font-size: 29px;
-            margin-bottom: 5px;
-        }
-
-        .stat-card span {
-            font-size: 13px;
-            color: #64788b;
-        }
-
-        /* COLLECTION BUTTONS */
-
-        .collections {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-        .collection-button {
-            border: 2px solid #c8dff2;
-            background: white;
-            color: #287bc0;
-            padding: 11px 18px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .collection-button:hover,
-        .collection-button.active {
-            background: #287bc0;
-            color: white;
-            border-color: #287bc0;
-        }
-
-        /* FILTERS */
-
-        .filter-panel {
-            background: white;
-            padding: 23px;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-            margin: 25px 0;
-        }
-
-        .filter-panel h3 {
-            color: #287bc0;
-            margin-top: 0;
-        }
-
-        .filter-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 14px;
-        }
-
-        .filter-group label {
-            display: block;
-            font-weight: bold;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-
-        .filter-group input,
-        .filter-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #d4e5f4;
-            border-radius: 9px;
-            background: white;
-            color: #26364a;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .filter-group input:focus,
-        .filter-group select:focus {
-            border-color: #287bc0;
-        }
-
-        .reset-button {
-            margin-top: 18px;
-            background: #e4f1fc;
-            color: #287bc0;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .reset-button:hover {
-            background: #cfe6fa;
-            transform: translateY(-2px);
-        }
-
-        /* SUBJECTS */
-
-        .subjects {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 20px 0 35px;
-        }
-
-        .subject-tag {
-            background: white;
-            border: 1px solid #c8dff2;
-            border-radius: 25px;
-            padding: 10px 15px;
-            color: #41647f;
-            font-size: 13px;
-        }
-
-        /* RESULTS */
-
-        .results-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin: 30px 0 18px;
-        }
-
-        .results-heading h2 {
-            color: #287bc0;
-            margin: 0;
-        }
-
-        #resultCount {
-            color: #64788b;
-            font-size: 13px;
-        }
-
-        /* WORKBOOK GRID */
-
-        .workbook-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .workbook-card {
-            background: white;
-            border-radius: 17px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            transition: transform 0.25s, box-shadow 0.25s;
-            animation: appear 0.35s ease;
-        }
-
-        .workbook-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* BOOK COVERS */
-
-        .book-cover {
-            min-height: 205px;
-            padding: 20px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .book-cover::after {
-            content: "";
-            position: absolute;
-            width: 190px;
-            height: 190px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.12);
-            right: -65px;
-            bottom: -90px;
-        }
-
-        .cover-blue {
-            background: linear-gradient(135deg, #287bc0, #55a9df);
-        }
-
-        .cover-purple {
-            background: linear-gradient(135deg, #7354b8, #a18add);
-        }
-
-        .cover-teal {
-            background: linear-gradient(135deg, #168b91, #5ac6c0);
-        }
-
-        .cover-orange {
-            background: linear-gradient(135deg, #d77b36, #f3ad62);
-        }
-
-        .cover-pink {
-            background: linear-gradient(135deg, #ca608b, #eea2bf);
-        }
-
-        .cover-green {
-            background: linear-gradient(135deg, #438c5d, #80c78e);
-        }
-
-        .cover-brand {
-            position: relative;
-            z-index: 1;
-            font-size: 11px;
-            letter-spacing: 2px;
-            font-weight: bold;
-        }
-
-        .cover-main {
-            position: relative;
-            z-index: 1;
-        }
-
-        .cover-grade {
-            font-size: 33px;
-            font-weight: bold;
-            margin: 10px 0 5px;
-        }
-
-        .cover-subtitle {
-            font-size: 14px;
-        }
-
-        .cover-icon {
-            position: absolute;
-            z-index: 1;
-            right: 20px;
-            top: 65px;
-            font-size: 67px;
-            opacity: 0.85;
-        }
-
-        .cover-bottom {
-            font-size: 11px;
-            letter-spacing: 1px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* CARD CONTENT */
-
-        .card-content {
-            padding: 20px;
-        }
-
-        .card-labels {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-bottom: 12px;
-        }
-
-        .card-label {
-            background: #e8f4ff;
-            color: #287bc0;
-            border-radius: 20px;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .card-label.trending {
-            background: #fff0da;
-            color: #a45b16;
-        }
-
-        .card-label.bestseller {
-            background: #e5f7e9;
-            color: #367447;
-        }
-
-        .card-label.personal {
-            background: #f0eafa;
-            color: #7251a3;
-        }
-
-        .card-content h3 {
-            color: #287bc0;
-            font-size: 20px;
-            margin: 0 0 10px;
-        }
-
-        .card-description {
-            color: #64788b;
-            font-size: 13px;
-            line-height: 1.6;
-            min-height: 42px;
-        }
-
-        .card-details {
-            border-top: 1px solid #edf1f5;
-            border-bottom: 1px solid #edf1f5;
-            padding: 13px 0;
-            margin: 15px 0;
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 12px;
-            color: #64788b;
-        }
-
-        .card-subjects {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            min-height: 48px;
-        }
-
-        .mini-subject {
-            background: #f0f7fd;
-            color: #41647f;
-            padding: 5px 8px;
-            border-radius: 6px;
-            font-size: 10px;
-        }
-
-        .open-button {
-            display: block;
-            text-align: center;
-            background: #287bc0;
-            color: white;
-            padding: 13px;
-            border-radius: 9px;
-            font-weight: bold;
-            font-size: 14px;
-            margin-top: 18px;
-            transition: 0.2s;
-        }
-
-        .open-button:hover {
-            background: #195e98;
-            transform: translateY(-2px);
-        }
-
-        /* EMPTY RESULTS */
-
-        .empty-results {
-            display: none;
-            text-align: center;
-            padding: 45px 20px;
-            background: white;
-            border-radius: 15px;
-            margin: 20px 0;
-        }
-
-        .empty-results h3 {
-            color: #287bc0;
-        }
-
-        .empty-results p {
-            color: #64788b;
-        }
-
-        /* INFORMATION */
-
-        .information {
-            background: white;
-            border-radius: 16px;
-            padding: 25px;
-            margin: 45px 0 20px;
-        }
-
-        .information h2 {
-            color: #287bc0;
-        }
-
-        .information p,
-        .information ul {
-            color: #64788b;
-            line-height: 1.8;
-        }
-
-        .information ul {
-            padding-left: 22px;
-        }
-
-        /* STYLISH RETURN BUTTON */
-
-        .return-container {
-            display: flex;
-            justify-content: center;
-            margin: 45px 0 25px;
-        }
-
-        .return-button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 15px 32px;
-            border-radius: 50px;
-            background: linear-gradient(135deg, #287bc0, #55a9df);
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 0.3px;
-            box-shadow: 0 6px 16px rgba(40, 123, 192, 0.25);
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .return-button:hover {
-            background: linear-gradient(135deg, #195e98, #287bc0);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 22px rgba(40, 123, 192, 0.35);
-        }
-
-        .return-button:active {
-            transform: scale(0.96);
-        }
-
-        .return-button .arrow {
-            display: inline-block;
-            font-size: 19px;
-            transition: transform 0.3s ease;
-        }
-
-        .return-button:hover .arrow {
-            transform: translateX(-5px);
-        }
-
-        .return-button:focus-visible {
-            outline: 3px solid #163f67;
-            outline-offset: 4px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #1e5f91;
-            color: white;
-            text-align: center;
-            padding: 35px 20px;
-            margin-top: 20px;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            margin: 20px 0;
-        }
-
-        .footer-links a {
-            color: white;
-            font-size: 13px;
-        }
-
-        .footer-links a:hover {
-            text-decoration: underline;
-        }
-
-        footer p {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        /* MOBILE RESPONSIVENESS */
-
-        @media (max-width: 900px) {
-            .workbook-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .filter-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            header {
-                justify-content: center;
-                text-align: center;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 13px;
-            }
-
-            .hero {
-                padding: 45px 18px;
-            }
-
-            .hero h1 {
-                font-size: 30px;
-            }
-
-            .statistics {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .filter-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .workbook-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .container {
-                padding: 20px 14px;
-            }
-
-            .results-heading {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .return-button {
-                padding: 14px 25px;
-                font-size: 14px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                animation-duration: 0.01ms !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GenAlpha Workbooks | Workbooks</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: #e8f4ff;
+    color: #26364a;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, select, input {
+    font-family: inherit;
+}
+
+
+/* HEADER */
+
+header {
+    background: #287bc0;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    opacity: 0.75;
+}
+
+nav .current {
+    font-weight: bold;
+    border-bottom: 2px solid white;
+    padding-bottom: 5px;
+}
+
+
+/* HERO */
+
+.hero {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #287bc0, #63b2e8);
+    color: white;
+}
+
+.hero-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 5px 0 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: white;
+    color: #287bc0;
+    padding: 14px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+
+/* MAIN */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 22px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    color: #287bc0;
+    font-size: 26px;
+    margin-bottom: 7px;
+}
+
+.section-title p {
+    color: #64788b;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* STATISTICS */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+.stat-card strong {
+    display: block;
+    color: #287bc0;
+    font-size: 29px;
+    margin-bottom: 5px;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: #64788b;
+}
+
+
+/* COLLECTION BUTTONS */
+
+.collections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.collection-button {
+    border: 2px solid #c8dff2;
+    background: white;
+    color: #287bc0;
+    padding: 11px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.collection-button:hover,
+.collection-button.active {
+    background: #287bc0;
+    color: white;
+    border-color: #287bc0;
+}
+
+
+/* FILTER PANEL */
+
+.filter-panel {
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    margin: 25px 0;
+}
+
+.filter-panel h3 {
+    color: #287bc0;
+    margin-top: 0;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 14px;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #d4e5f4;
+    border-radius: 9px;
+    background: white;
+    color: #26364a;
+    font-size: 14px;
+    outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #287bc0;
+}
+
+.reset-button {
+    margin-top: 18px;
+    background: #e4f1fc;
+    color: #287bc0;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-button:hover {
+    background: #cfe6fa;
+    transform: translateY(-2px);
+}
+
+
+/* SUBJECTS */
+
+.subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 35px;
+}
+
+.subject-tag {
+    background: white;
+    border: 1px solid #c8dff2;
+    border-radius: 25px;
+    padding: 10px 15px;
+    color: #41647f;
+    font-size: 13px;
+}
+
+
+/* RESULTS */
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 30px 0 18px;
+}
+
+.results-heading h2 {
+    color: #287bc0;
+    margin: 0;
+}
+
+#resultCount {
+    color: #64788b;
+    font-size: 13px;
+}
+
+
+/* WORKBOOK GRID */
+
+.workbook-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.workbook-card {
+    background: white;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: appear 0.35s ease;
+}
+
+.workbook-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* BOOK COVERS */
+
+.book-cover {
+    min-height: 205px;
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-cover::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    right: -65px;
+    bottom: -90px;
+}
+
+.cover-blue {
+    background: linear-gradient(135deg, #287bc0, #55a9df);
+}
+
+.cover-purple {
+    background: linear-gradient(135deg, #7354b8, #a18add);
+}
+
+.cover-teal {
+    background: linear-gradient(135deg, #168b91, #5ac6c0);
+}
+
+.cover-orange {
+    background: linear-gradient(135deg, #d77b36, #f3ad62);
+}
+
+.cover-pink {
+    background: linear-gradient(135deg, #ca608b, #eea2bf);
+}
+
+.cover-green {
+    background: linear-gradient(135deg, #438c5d, #80c78e);
+}
+
+.cover-brand {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.cover-main {
+    position: relative;
+    z-index: 1;
+}
+
+.cover-grade {
+    font-size: 33px;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.cover-subtitle {
+    font-size: 14px;
+}
+
+.cover-icon {
+    position: absolute;
+    z-index: 1;
+    right: 20px;
+    top: 65px;
+    font-size: 67px;
+    opacity: 0.85;
+}
+
+.cover-bottom {
+    font-size: 11px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* CARD CONTENT */
+
+.card-content {
+    padding: 20px;
+}
+
+.card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.card-label {
+    background: #e8f4ff;
+    color: #287bc0;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.card-label.trending {
+    background: #fff0da;
+    color: #a45b16;
+}
+
+.card-label.bestseller {
+    background: #e5f7e9;
+    color: #367447;
+}
+
+.card-label.personal {
+    background: #f0eafa;
+    color: #7251a3;
+}
+
+.card-content h3 {
+    color: #287bc0;
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.card-description {
+    color: #64788b;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.card-details {
+    border-top: 1px solid #edf1f5;
+    border-bottom: 1px solid #edf1f5;
+    padding: 13px 0;
+    margin: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: #64788b;
+}
+
+.card-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 48px;
+}
+
+.mini-subject {
+    background: #f0f7fd;
+    color: #41647f;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.open-button {
+    display: block;
+    text-align: center;
+    background: #287bc0;
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 18px;
+    transition: 0.2s;
+}
+
+.open-button:hover {
+    background: #195e98;
+    transform: translateY(-2px);
+}
+
+.card-note {
+    color: #8293a2;
+    font-size: 11px;
+    text-align: center;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+
+/* EMPTY RESULTS */
+
+.empty-results {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.empty-results h3 {
+    color: #287bc0;
+}
+
+.empty-results p {
+    color: #64788b;
+}
+
+
+/* INFORMATION */
+
+.information {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 45px 0 20px;
+}
+
+.information h2 {
+    color: #287bc0;
+}
+
+.information p,
+.information ul {
+    color: #64788b;
+    line-height: 1.8;
+}
+
+.information ul {
+    padding-left: 22px;
+}
+
+
+/* RETURN BUTTON */
+
+.return-container {
+    display: flex;
+    justify-content: center;
+    margin: 45px 0 25px;
+}
+
+.return-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 32px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #287bc0, #55a9df);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 16px rgba(40,123,192,0.25);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.return-button:hover {
+    background: linear-gradient(135deg, #195e98, #287bc0);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(40,123,192,0.35);
+}
+
+.return-button:active {
+    transform: scale(0.96);
+}
+
+.return-button .arrow {
+    display: inline-block;
+    font-size: 19px;
+    transition: transform 0.3s ease;
+}
+
+.return-button:hover .arrow {
+    transform: translateX(-5px);
+}
+
+.return-button:focus-visible {
+    outline: 3px solid #163f67;
+    outline-offset: 4px;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #1e5f91;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 20px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+footer p {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .workbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        padding: 45px 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workbook-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 20px 14px;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .return-button {
+        padding: 14px 25px;
+        font-size: 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
 </head>
+
 
 <body>
 
@@ -728,7 +762,7 @@
 
 <header>
 
-    <a href="index.html" class="logo">
+    <a class="logo">
         GenAlpha Workbooks
         <span>INTERACTIVE LEARNING</span>
     </a>
@@ -740,17 +774,23 @@
 
 <section class="hero">
 
-    <span class="hero-label">GENALPHA WORKBOOK COLLECTION</span>
+    <span class="hero-label" data-i18n="heroLabel">
+        GENALPHA WORKBOOK COLLECTION
+    </span>
 
-    <h1>Find Your Next Workbook!</h1>
+    <h1 data-i18n="heroTitle">
+        Find Your Next Workbook!
+    </h1>
 
-    <p>
+    <p data-i18n="heroDescription">
         Explore interactive workbooks for Grades 1–9.
         Practice different school subjects, answer questions,
         track your progress and learn at your own pace.
     </p>
 
-    <a href="#catalogue" class="hero-button">
+    <a href="#catalogue"
+       class="hero-button"
+       data-i18n="heroButton">
         Explore Workbooks →
     </a>
 
@@ -765,17 +805,17 @@
 
         <div class="stat-card">
             <strong>9</strong>
-            <span>School Grades</span>
+            <span data-i18n="statGrades">School Grades</span>
         </div>
 
         <div class="stat-card">
             <strong>10</strong>
-            <span>School Subjects</span>
+            <span data-i18n="statSubjects">School Subjects</span>
         </div>
 
         <div class="stat-card">
             <strong>3,600</strong>
-            <span>Planned Exercise Slots</span>
+            <span data-i18n="statExercises">Planned Exercise Slots</span>
         </div>
 
     </section>
@@ -787,9 +827,11 @@
 
         <div class="section-title">
 
-            <h2>Explore Our Workbooks</h2>
+            <h2 data-i18n="catalogueTitle">
+                Explore Our Workbooks
+            </h2>
 
-            <p>
+            <p data-i18n="catalogueDescription">
                 Choose a collection or find a workbook that matches
                 your grade and learning interests.
             </p>
@@ -802,22 +844,26 @@
         <div class="collections">
 
             <button class="collection-button active"
-                data-collection="all">
+                    data-collection="all"
+                    data-i18n="collectionAll">
                 All Workbooks
             </button>
 
             <button class="collection-button"
-                data-collection="Bestsellers">
+                    data-collection="Bestsellers"
+                    data-i18n="collectionBest">
                 Bestsellers
             </button>
 
             <button class="collection-button"
-                data-collection="Trending">
+                    data-collection="Trending"
+                    data-i18n="collectionTrending">
                 Trending
             </button>
 
             <button class="collection-button"
-                data-collection="For You">
+                    data-collection="For You"
+                    data-i18n="collectionYou">
                 For You
             </button>
 
@@ -828,138 +874,134 @@
 
         <div class="filter-panel">
 
-            <h3>Find Your Workbook</h3>
+            <h3 data-i18n="filterTitle">
+                Find Your Workbook
+            </h3>
 
             <div class="filter-grid">
 
                 <div class="filter-group">
 
-                    <label for="search">Search workbooks</label>
+                    <label for="search" data-i18n="searchLabel">
+                        Search workbooks
+                    </label>
 
                     <input
                         type="search"
                         id="search"
                         placeholder="Search grades or subjects..."
-                    >
+                        data-i18n-placeholder="searchPlaceholder">
 
                 </div>
 
                 <div class="filter-group">
 
-                    <label for="gradeFilter">Grade</label>
+                    <label for="gradeFilter" data-i18n="gradeLabel">
+                        Grade
+                    </label>
 
                     <select id="gradeFilter">
-                        <option value="all">All Grades</option>
-                        <option value="1">1st Grade</option>
-                        <option value="2">2nd Grade</option>
-                        <option value="3">3rd Grade</option>
-                        <option value="4">4th Grade</option>
-                        <option value="5">5th Grade</option>
-                        <option value="6">6th Grade</option>
-                        <option value="7">7th Grade</option>
-                        <option value="8">8th Grade</option>
-                        <option value="9">9th Grade</option>
+                        <option value="all" data-i18n="allGrades">
+                            All Grades
+                        </option>
                     </select>
 
                 </div>
 
                 <div class="filter-group">
 
-                    <label for="subjectFilter">Subject</label>
+                    <label for="subjectFilter" data-i18n="subjectLabel">
+                        Subject
+                    </label>
 
                     <select id="subjectFilter">
-                        <option value="all">All Subjects</option>
-                        <option value="Mathematics">Mathematics</option>
-                        <option value="English">English</option>
-                        <option value="Science">Science</option>
-                        <option value="Geography">Geography</option>
-                        <option value="History">History</option>
-                        <option value="Reading & Literature">Reading & Literature</option>
-                        <option value="Art">Art</option>
-                        <option value="Music">Music</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Physical Education">Physical Education</option>
                     </select>
 
                 </div>
 
                 <div class="filter-group">
 
-                    <label for="sortFilter">Sort by</label>
+                    <label for="sortFilter" data-i18n="sortLabel">
+                        Sort by
+                    </label>
 
                     <select id="sortFilter">
-                        <option value="ascending">Grade: Low to High</option>
-                        <option value="descending">Grade: High to Low</option>
-                        <option value="alphabetical">Grade: A–Z</option>
+
+                        <option value="ascending" data-i18n="sortAscending">
+                            Grade: Low to High
+                        </option>
+
+                        <option value="descending" data-i18n="sortDescending">
+                            Grade: High to Low
+                        </option>
+
+                        <option value="alphabetical" data-i18n="sortAlphabetical">
+                            Grade: A–Z
+                        </option>
+
                     </select>
 
                 </div>
 
             </div>
 
-            <button class="reset-button" id="resetFilters">
+            <button class="reset-button"
+                    id="resetFilters"
+                    data-i18n="resetFilters">
                 Reset Filters
             </button>
 
         </div>
 
 
-        <!-- SUBJECT OVERVIEW -->
+        <!-- SUBJECTS -->
 
         <div class="section-title">
 
-            <h2>Available Subjects</h2>
+            <h2 data-i18n="subjectsTitle">
+                Available Subjects
+            </h2>
 
-            <p>
+            <p data-i18n="subjectsDescription">
                 Every grade includes exercises from these ten subjects.
             </p>
 
         </div>
 
-
-        <div class="subjects">
-
-            <span class="subject-tag">➗ Mathematics</span>
-            <span class="subject-tag">📖 English</span>
-            <span class="subject-tag">🔬 Science</span>
-            <span class="subject-tag">🌍 Geography</span>
-            <span class="subject-tag">🏛️ History</span>
-            <span class="subject-tag">📚 Reading & Literature</span>
-            <span class="subject-tag">🎨 Art</span>
-            <span class="subject-tag">🎵 Music</span>
-            <span class="subject-tag">💻 Computer Science</span>
-            <span class="subject-tag">⚽ Physical Education</span>
-
-        </div>
+        <div class="subjects" id="subjectsList"></div>
 
 
         <!-- RESULTS -->
 
         <div class="results-heading">
 
-            <h2>Grade Workbooks</h2>
+            <h2 data-i18n="resultsTitle">
+                Grade Workbooks
+            </h2>
 
-            <span id="resultCount">Showing 9 workbooks</span>
+            <span id="resultCount" aria-live="polite"></span>
 
         </div>
 
-
-        <div class="workbook-grid" id="workbookGrid">
-        </div>
+        <div class="workbook-grid" id="workbookGrid"></div>
 
 
         <!-- EMPTY RESULTS -->
 
         <div class="empty-results" id="emptyResults">
 
-            <h3>No Workbooks Found</h3>
+            <h3 data-i18n="emptyTitle">
+                No Workbooks Found
+            </h3>
 
-            <p>
+            <p data-i18n="emptyDescription">
                 We couldn't find a workbook matching your search.
                 Try changing your filters.
             </p>
 
-            <button class="reset-button" onclick="resetFilters()">
+            <button class="reset-button"
+                    onclick="resetFilters()"
+                    data-i18n="showAll">
                 Show All Workbooks
             </button>
 
@@ -972,28 +1014,52 @@
 
     <section class="information">
 
-        <h2>About Our Interactive Workbooks</h2>
+        <h2 data-i18n="infoTitle">
+            About Our Interactive Workbooks
+        </h2>
 
-        <p>
+        <p data-i18n="infoDescription">
             GenAlpha Workbooks provides interactive school practice
             for students in Grades 1–9. The workbooks are designed
             to support different learning needs and offer a variety
             of ways to practice school subjects.
         </p>
 
-        <p>Each grade workbook is planned to include:</p>
+        <p data-i18n="infoIncludes">
+            Each grade workbook is planned to include:
+        </p>
 
         <ul>
-            <li>400 exercises in total.</li>
-            <li>40 exercises in each of 10 subjects.</li>
-            <li>Multiple-choice questions.</li>
-            <li>True-or-false exercises.</li>
-            <li>Fill-in-the-blank questions.</li>
-            <li>Automatic answer checking.</li>
-            <li>Explanations and progress tracking.</li>
+
+            <li data-i18n="infoItem1">400 exercises in total.</li>
+
+            <li data-i18n="infoItem2">
+                40 exercises in each of 10 subjects.
+            </li>
+
+            <li data-i18n="infoItem3">
+                Multiple-choice questions.
+            </li>
+
+            <li data-i18n="infoItem4">
+                True-or-false exercises.
+            </li>
+
+            <li data-i18n="infoItem5">
+                Fill-in-the-blank questions.
+            </li>
+
+            <li data-i18n="infoItem6">
+                Automatic answer checking.
+            </li>
+
+            <li data-i18n="infoItem7">
+                Explanations and progress tracking.
+            </li>
+
         </ul>
 
-        <p>
+        <p data-i18n="infoClosing">
             Students can work through the exercises at their own pace
             and return to their learning whenever they are ready.
         </p>
@@ -1001,13 +1067,18 @@
     </section>
 
 
-    <!-- STYLISH RETURN BUTTON -->
+    <!-- RETURN BUTTON -->
 
     <div class="return-container">
 
         <a href="index.html" class="return-button">
+
             <span class="arrow">←</span>
-            Return to Home
+
+            <span data-i18n="returnHome">
+                Return to Home
+            </span>
+
         </a>
 
     </div>
@@ -1021,9 +1092,11 @@
 
     <h3>GenAlpha Workbooks</h3>
 
-    <p>Interactive learning for every student.</p>
+    <p data-i18n="footerDescription">
+        Interactive learning for every student.
+    </p>
 
-    <p>
+    <p data-i18n="copyright">
         © 2026 GenAlpha Workbooks. All rights reserved.
     </p>
 
@@ -1032,11 +1105,273 @@
 
 <script>
 
-// ========================================
-// SUBJECT DATA
-// ========================================
+/* =========================================
+   1. TRANSLATIONS
+========================================= */
 
-const subjects = [
+const translations = {
+
+    en: {
+
+        pageTitle: "GenAlpha Workbooks | Workbooks",
+
+        navHome: "Home",
+        navWorkbooks: "Workbooks",
+        navAbout: "About Us",
+        navFAQ: "FAQ",
+        navFeedback: "Feedback",
+
+        heroLabel: "GENALPHA WORKBOOK COLLECTION",
+        heroTitle: "Find Your Next Workbook!",
+        heroDescription: "Explore interactive workbooks for Grades 1–9. Practice different school subjects, answer questions, track your progress and learn at your own pace.",
+        heroButton: "Explore Workbooks →",
+
+        statGrades: "School Grades",
+        statSubjects: "School Subjects",
+        statExercises: "Planned Exercise Slots",
+
+        catalogueTitle: "Explore Our Workbooks",
+        catalogueDescription: "Choose a collection or find a workbook that matches your grade and learning interests.",
+
+        collectionAll: "All Workbooks",
+        collectionBest: "Bestsellers",
+        collectionTrending: "Trending",
+        collectionYou: "For You",
+
+        filterTitle: "Find Your Workbook",
+        searchLabel: "Search workbooks",
+        searchPlaceholder: "Search grades or subjects...",
+        gradeLabel: "Grade",
+        allGrades: "All Grades",
+        subjectLabel: "Subject",
+        allSubjects: "All Subjects",
+        sortLabel: "Sort by",
+        sortAscending: "Grade: Low to High",
+        sortDescending: "Grade: High to Low",
+        sortAlphabetical: "Grade: A–Z",
+        resetFilters: "Reset Filters",
+
+        subjectsTitle: "Available Subjects",
+        subjectsDescription: "Every grade includes exercises from these ten subjects.",
+
+        resultsTitle: "Grade Workbooks",
+        showing: "Showing",
+        workbooksOne: "workbook",
+        workbooksMany: "workbooks",
+
+        emptyTitle: "No Workbooks Found",
+        emptyDescription: "We couldn't find a workbook matching your search. Try changing your filters.",
+        showAll: "Show All Workbooks",
+
+        infoTitle: "About Our Interactive Workbooks",
+        infoDescription: "GenAlpha Workbooks provides interactive school practice for students in Grades 1–9. The workbooks are designed to support different learning needs and offer a variety of ways to practice school subjects.",
+        infoIncludes: "Each grade workbook is planned to include:",
+
+        infoItem1: "400 exercises in total.",
+        infoItem2: "40 exercises in each of 10 subjects.",
+        infoItem3: "Multiple-choice questions.",
+        infoItem4: "True-or-false exercises.",
+        infoItem5: "Fill-in-the-blank questions.",
+        infoItem6: "Automatic answer checking.",
+        infoItem7: "Explanations and progress tracking.",
+
+        infoClosing: "Students can work through the exercises at their own pace and return to their learning whenever they are ready.",
+
+        returnHome: "Return to Home",
+
+        footerDescription: "Interactive learning for every student.",
+        reportLink: "Report a Problem",
+        feedbackLink: "Send Feedback",
+        copyright: "© 2026 GenAlpha Workbooks. All rights reserved.",
+
+        exerciseWord: "Exercises",
+        subjectWord: "Subjects",
+        subjectMore: "+6 more",
+
+        coverSubtitle: "Interactive School Workbook",
+        coverMotto: "LEARN • PRACTICE • PROGRESS",
+        openWorkbook: "Open Interactive Workbook →",
+        selectGradeAgain: "Select your grade in the workbook selector.",
+
+        gradeDescriptions: [
+            "Build strong foundations through fun and accessible school practice.",
+            "Continue developing essential knowledge and everyday learning skills.",
+            "Explore new ideas and strengthen important school skills.",
+            "Practice increasingly complex topics across different subjects.",
+            "Build confidence through broader and more challenging exercises.",
+            "Develop knowledge and apply skills to new situations.",
+            "Explore more advanced concepts and improve independent learning.",
+            "Strengthen subject knowledge and prepare for advanced studies.",
+            "Practice advanced school topics and develop confidence for the next stage."
+        ],
+
+        grades: [
+            "1st Grade",
+            "2nd Grade",
+            "3rd Grade",
+            "4th Grade",
+            "5th Grade",
+            "6th Grade",
+            "7th Grade",
+            "8th Grade",
+            "9th Grade"
+        ],
+
+        subjects: [
+            "Mathematics",
+            "English",
+            "Science",
+            "Geography",
+            "History",
+            "Reading & Literature",
+            "Art",
+            "Music",
+            "Computer Science",
+            "Physical Education"
+        ],
+
+        subjectEmojis: [
+            "➗", "📖", "🔬", "🌍", "🏛️",
+            "📚", "🎨", "🎵", "💻", "⚽"
+        ]
+
+    },
+
+
+    cs: {
+
+        pageTitle: "GenAlpha Workbooks | Pracovní sešity",
+
+        navHome: "Domů",
+        navWorkbooks: "Pracovní sešity",
+        navAbout: "O nás",
+        navFAQ: "Časté dotazy",
+        navFeedback: "Zpětná vazba",
+
+        heroLabel: "KOLEKCE PRACOVNÍCH SEŠITŮ GENALPHA",
+        heroTitle: "Najděte si svůj pracovní sešit!",
+        heroDescription: "Objevte interaktivní pracovní sešity pro 1.–9. třídu. Procvičujte různé školní předměty, odpovídejte na otázky, sledujte své pokroky a učte se vlastním tempem.",
+        heroButton: "Prohlédnout sešity →",
+
+        statGrades: "Školní ročníky",
+        statSubjects: "Školní předměty",
+        statExercises: "Plánovaný počet úloh",
+
+        catalogueTitle: "Prohlédněte si naše pracovní sešity",
+        catalogueDescription: "Vyberte si kolekci nebo najděte pracovní sešit podle svého ročníku a zájmů.",
+
+        collectionAll: "Všechny sešity",
+        collectionBest: "Nejoblíbenější",
+        collectionTrending: "Trendy",
+        collectionYou: "Pro vás",
+
+        filterTitle: "Najděte svůj pracovní sešit",
+        searchLabel: "Hledat pracovní sešity",
+        searchPlaceholder: "Hledejte podle ročníku nebo předmětu...",
+        gradeLabel: "Ročník",
+        allGrades: "Všechny ročníky",
+        subjectLabel: "Předmět",
+        allSubjects: "Všechny předměty",
+        sortLabel: "Seřadit podle",
+        sortAscending: "Ročník: od nejnižšího",
+        sortDescending: "Ročník: od nejvyššího",
+        sortAlphabetical: "Ročník: A–Z",
+        resetFilters: "Vymazat filtry",
+
+        subjectsTitle: "Dostupné předměty",
+        subjectsDescription: "Každý ročník obsahuje úlohy z těchto deseti předmětů.",
+
+        resultsTitle: "Pracovní sešity podle ročníků",
+        showing: "Zobrazeno",
+        workbooksOne: "pracovní sešit",
+        workbooksMany: "pracovních sešitů",
+
+        emptyTitle: "Žádné pracovní sešity nebyly nalezeny",
+        emptyDescription: "Nenašli jsme pracovní sešit odpovídající vašemu hledání. Zkuste změnit filtry.",
+        showAll: "Zobrazit všechny sešity",
+
+        infoTitle: "O našich interaktivních pracovních sešitech",
+        infoDescription: "GenAlpha Workbooks nabízí interaktivní procvičování pro žáky 1.–9. třídy. Pracovní sešity jsou navrženy tak, aby podporovaly různé vzdělávací potřeby a nabízely rozmanité způsoby procvičování školních předmětů.",
+        infoIncludes: "Každý ročníkový pracovní sešit má obsahovat:",
+
+        infoItem1: "Celkem 400 úloh.",
+        infoItem2: "40 úloh v každém z 10 předmětů.",
+        infoItem3: "Otázky s výběrem odpovědí.",
+        infoItem4: "Úlohy typu pravda, nebo nepravda.",
+        infoItem5: "Doplňovací úlohy.",
+        infoItem6: "Automatickou kontrolu odpovědí.",
+        infoItem7: "Vysvětlení a sledování pokroku.",
+
+        infoClosing: "Žáci mohou procvičovat vlastním tempem a kdykoli se ke svému učení vrátit.",
+
+        returnHome: "Zpět na domovskou stránku",
+
+        footerDescription: "Interaktivní učení pro každého žáka.",
+        reportLink: "Nahlásit problém",
+        feedbackLink: "Odeslat zpětnou vazbu",
+        copyright: "© 2026 GenAlpha Workbooks. Všechna práva vyhrazena.",
+
+        exerciseWord: "Úloh",
+        subjectWord: "Předmětů",
+        subjectMore: "+ dalších 6",
+
+        coverSubtitle: "Interaktivní školní pracovní sešit",
+        coverMotto: "UČ SE • PROCVIČUJ • ZLEPŠUJ SE",
+        openWorkbook: "Otevřít interaktivní sešit →",
+        selectGradeAgain: "Vyberte svůj ročník ve výběru pracovního sešitu.",
+
+        gradeDescriptions: [
+            "Vybudujte si pevné základy pomocí zábavného a přístupného procvičování.",
+            "Rozvíjejte své znalosti a každodenní studijní dovednosti.",
+            "Objevujte nové poznatky a upevňujte důležité školní dovednosti.",
+            "Procvičujte stále složitější témata z různých předmětů.",
+            "Získejte jistotu díky rozmanitějším a náročnějším úlohám.",
+            "Rozšiřujte své znalosti a využívejte je v nových situacích.",
+            "Objevujte pokročilejší témata a zlepšujte samostatné učení.",
+            "Prohlubujte znalosti předmětů a připravujte se na další studium.",
+            "Procvičujte pokročilá školní témata a připravujte se na další etapu vzdělávání."
+        ],
+
+        grades: [
+            "1. třída",
+            "2. třída",
+            "3. třída",
+            "4. třída",
+            "5. třída",
+            "6. třída",
+            "7. třída",
+            "8. třída",
+            "9. třída"
+        ],
+
+        subjects: [
+            "Matematika",
+            "Angličtina",
+            "Přírodní vědy",
+            "Zeměpis",
+            "Dějepis",
+            "Čtení a literatura",
+            "Výtvarná výchova",
+            "Hudební výchova",
+            "Informatika",
+            "Tělesná výchova"
+        ],
+
+        subjectEmojis: [
+            "➗", "📖", "🔬", "🌍", "🏛️",
+            "📚", "🎨", "🎵", "💻", "⚽"
+        ]
+
+    }
+
+};
+
+
+/* =========================================
+   2. WORKBOOK DATA
+========================================= */
+
+const subjectKeys = [
     "Mathematics",
     "English",
     "Science",
@@ -1048,34 +1383,6 @@ const subjects = [
     "Computer Science",
     "Physical Education"
 ];
-
-
-// ========================================
-// GRADE DATA
-// ========================================
-
-const gradeNames = [
-    "1st", "2nd", "3rd",
-    "4th", "5th", "6th",
-    "7th", "8th", "9th"
-];
-
-const gradeDescriptions = [
-    "Build strong foundations through fun and accessible school practice.",
-    "Continue developing essential knowledge and everyday learning skills.",
-    "Explore new ideas and strengthen important school skills.",
-    "Practice increasingly complex topics across different subjects.",
-    "Build confidence through broader and more challenging exercises.",
-    "Develop knowledge and apply skills to new situations.",
-    "Explore more advanced concepts and improve independent learning.",
-    "Strengthen subject knowledge and prepare for advanced studies.",
-    "Practice advanced school topics and develop confidence for the next stage."
-];
-
-
-// ========================================
-// COVER DESIGNS
-// ========================================
 
 const coverColors = [
     "cover-blue",
@@ -1101,54 +1408,30 @@ const coverIcons = [
     "🌟"
 ];
 
-
-// ========================================
-// COLLECTIONS
-// ========================================
-
 const collections = {
     "Bestsellers": [1, 3, 5],
     "Trending": [2, 6, 8],
     "For You": [4, 7, 9]
 };
 
-
-// ========================================
-// CREATE GRADE WORKBOOKS
-// ========================================
-
-const workbooks = gradeNames.map((name, index) => {
+const workbooks = Array.from({ length: 9 }, (_, index) => {
 
     const grade = index + 1;
 
-    let labels = [];
-
-    for (const [collection, grades] of Object.entries(collections)) {
-
-        if (grades.includes(grade)) {
-            labels.push(collection);
-        }
-
-    }
-
     return {
-        grade: grade,
-        name: name,
-        description: gradeDescriptions[index],
-        subjects: subjects,
+        grade,
+        subjects: subjectKeys,
         exercises: 400,
-        exercisesPerSubject: 40,
         color: coverColors[index],
-        icon: coverIcons[index],
-        labels: labels
+        icon: coverIcons[index]
     };
 
 });
 
 
-// ========================================
-// PAGE ELEMENTS
-// ========================================
+/* =========================================
+   3. PAGE ELEMENTS
+========================================= */
 
 const grid = document.getElementById("workbookGrid");
 const searchInput = document.getElementById("search");
@@ -1157,17 +1440,262 @@ const subjectFilter = document.getElementById("subjectFilter");
 const sortFilter = document.getElementById("sortFilter");
 const resultCount = document.getElementById("resultCount");
 const emptyResults = document.getElementById("emptyResults");
+const subjectsList = document.getElementById("subjectsList");
 
 let activeCollection = "all";
+let currentLanguage = "en";
 
 
-// ========================================
-// CREATE WORKBOOK CARD
-// ========================================
+/* =========================================
+   4. READ LANGUAGE FROM INDEX.HTML
+========================================= */
+
+function getInitialLanguage() {
+
+    const validLanguages = ["en", "cs"];
+
+    // First check whether the homepage passed a language in the URL.
+
+    const urlLanguage =
+        new URLSearchParams(window.location.search).get("lang");
+
+    if (validLanguages.includes(urlLanguage)) {
+        return urlLanguage;
+    }
+
+    // Otherwise read the saved language from the homepage.
+
+    try {
+
+        const savedLanguage =
+            localStorage.getItem("genalpha_language");
+
+        if (validLanguages.includes(savedLanguage)) {
+            return savedLanguage;
+        }
+
+    } catch (error) {
+
+        console.warn("Could not read the saved language.");
+
+    }
+
+    // English is the default language for new visitors.
+
+    return "en";
+
+}
+
+
+/* =========================================
+   5. TRANSLATION HELPER
+========================================= */
+
+function t(key) {
+
+    return translations[currentLanguage][key] || key;
+
+}
+
+
+/* =========================================
+   6. APPLY TRANSLATIONS
+========================================= */
+
+function applyTranslations() {
+
+    document.documentElement.lang = currentLanguage;
+
+    document.title = t("pageTitle");
+
+
+    // Translate page elements.
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        element.textContent = t(key);
+
+    });
+
+
+    // Translate search placeholder.
+
+    document.querySelectorAll("[data-i18n-placeholder]")
+        .forEach(element => {
+
+            const key = element.dataset.i18nPlaceholder;
+
+            element.placeholder = t(key);
+
+        });
+
+
+    // Translate grade options.
+
+    gradeFilter.innerHTML = "";
+
+    const allGradesOption = document.createElement("option");
+
+    allGradesOption.value = "all";
+    allGradesOption.textContent = t("allGrades");
+
+    gradeFilter.appendChild(allGradesOption);
+
+    translations[currentLanguage].grades.forEach((grade, index) => {
+
+        const option = document.createElement("option");
+
+        option.value = String(index + 1);
+        option.textContent = grade;
+
+        gradeFilter.appendChild(option);
+
+    });
+
+
+    // Translate subject options.
+
+    renderSubjectOptions();
+
+    // Translate subject overview.
+
+    renderSubjects();
+
+    // Refresh the workbook catalogue.
+
+    renderWorkbooks();
+
+}
+
+
+/* =========================================
+   7. SUBJECT FILTER OPTIONS
+========================================= */
+
+function renderSubjectOptions() {
+
+    const previousValue = subjectFilter.value || "all";
+
+    subjectFilter.innerHTML = "";
+
+    const allOption = document.createElement("option");
+
+    allOption.value = "all";
+    allOption.textContent = t("allSubjects");
+
+    subjectFilter.appendChild(allOption);
+
+    translations[currentLanguage].subjects.forEach((subject, index) => {
+
+        const option = document.createElement("option");
+
+        option.value = subjectKeys[index];
+        option.textContent = subject;
+
+        subjectFilter.appendChild(option);
+
+    });
+
+    subjectFilter.value =
+        subjectKeys.includes(previousValue) ? previousValue : "all";
+
+}
+
+
+/* =========================================
+   8. SUBJECT OVERVIEW
+========================================= */
+
+function renderSubjects() {
+
+    subjectsList.innerHTML = "";
+
+    const languageData = translations[currentLanguage];
+
+    languageData.subjects.forEach((subject, index) => {
+
+        const tag = document.createElement("span");
+
+        tag.className = "subject-tag";
+
+        tag.textContent =
+            languageData.subjectEmojis[index] + " " + subject;
+
+        subjectsList.appendChild(tag);
+
+    });
+
+}
+
+
+/* =========================================
+   9. GRADE LABEL
+========================================= */
+
+function getGradeLabel(grade) {
+
+    return translations[currentLanguage].grades[grade - 1];
+
+}
+
+
+/* =========================================
+   10. COLLECTION LABEL
+========================================= */
+
+function getCollectionLabel(collection) {
+
+    const labels = {
+
+        "Bestsellers": t("collectionBest"),
+        "Trending": t("collectionTrending"),
+        "For You": t("collectionYou")
+
+    };
+
+    return labels[collection] || collection;
+
+}
+
+
+/* =========================================
+   11. WORKBOOK COUNT
+========================================= */
+
+function getWorkbookCount(count) {
+
+    if (currentLanguage === "en") {
+
+        return count === 1
+            ? t("workbooksOne")
+            : t("workbooksMany");
+
+    }
+
+    if (count === 1) return "pracovní sešit";
+
+    if (count >= 2 && count <= 4) return "pracovní sešity";
+
+    return "pracovních sešitů";
+
+}
+
+
+/* =========================================
+   12. CREATE WORKBOOK CARD
+========================================= */
 
 function createCard(book) {
 
-    const labelsHTML = book.labels.map(label => {
+    const gradeLabel = getGradeLabel(book.grade);
+
+    const labels = Object.entries(collections)
+        .filter(([name, grades]) => grades.includes(book.grade))
+        .map(([name]) => name);
+
+    const labelsHTML = labels.map(label => {
 
         let className = "";
 
@@ -1177,18 +1705,31 @@ function createCard(book) {
 
         return `
             <span class="card-label ${className}">
-                ${label}
+                ${getCollectionLabel(label)}
             </span>
         `;
 
     }).join("");
 
-    const subjectsHTML = book.subjects
+    const translatedSubjects = translations[currentLanguage].subjects;
+
+    const subjectsHTML = translatedSubjects
         .slice(0, 4)
         .map(subject => `
             <span class="mini-subject">${subject}</span>
         `)
         .join("");
+
+    const description =
+        translations[currentLanguage].gradeDescriptions[book.grade - 1];
+
+    const exerciseNumber =
+        book.exercises.toLocaleString(
+            currentLanguage === "cs" ? "cs-CZ" : "en-US"
+        );
+
+    const workbookURL =
+        `workbook.html?grade=${book.grade}&lang=${currentLanguage}`;
 
     return `
 
@@ -1207,17 +1748,17 @@ function createCard(book) {
                 <div class="cover-main">
 
                     <div class="cover-grade">
-                        ${book.name} Grade
+                        ${gradeLabel}
                     </div>
 
                     <div class="cover-subtitle">
-                        Interactive School Workbook
+                        ${t("coverSubtitle")}
                     </div>
 
                 </div>
 
                 <div class="cover-bottom">
-                    LEARN • PRACTICE • PROGRESS
+                    ${t("coverMotto")}
                 </div>
 
             </div>
@@ -1228,40 +1769,45 @@ function createCard(book) {
                     ${labelsHTML}
                 </div>
 
-                <h3>${book.name} Grade Workbook</h3>
+                <h3>
+                    ${gradeLabel} – ${t("navWorkbooks")}
+                </h3>
 
                 <p class="card-description">
-                    ${book.description}
+                    ${description}
                 </p>
 
                 <div class="card-details">
 
-                    <span>📝 ${book.exercises} Exercises</span>
+                    <span>
+                        📝 ${exerciseNumber} ${t("exerciseWord")}
+                    </span>
 
-                    <span>📚 10 Subjects</span>
+                    <span>
+                        📚 10 ${t("subjectWord")}
+                    </span>
 
                 </div>
 
                 <div class="card-subjects">
+
                     ${subjectsHTML}
-                    <span class="mini-subject">+6 more</span>
+
+                    <span class="mini-subject">
+                        ${t("subjectMore")}
+                    </span>
+
                 </div>
 
                 <a
                     class="open-button"
-                    href="workbook.html"
-                    aria-label="Open interactive workbook for ${book.name} Grade"
+                    href="${workbookURL}"
                 >
-                    Open Interactive Workbook →
+                    ${t("openWorkbook")}
                 </a>
 
-                <p style="
-                    color:#8293a2;
-                    font-size:11px;
-                    text-align:center;
-                    margin-bottom:0;
-                ">
-                    Select ${book.name} Grade in the workbook selector.
+                <p class="card-note">
+                    ${t("selectGradeAgain")}
                 </p>
 
             </div>
@@ -1273,13 +1819,15 @@ function createCard(book) {
 }
 
 
-// ========================================
-// FILTER AND DISPLAY WORKBOOKS
-// ========================================
+/* =========================================
+   13. FILTER AND DISPLAY WORKBOOKS
+========================================= */
 
 function renderWorkbooks() {
 
-    const search = searchInput.value.toLowerCase().trim();
+    const search = searchInput.value
+        .toLowerCase()
+        .trim();
 
     const selectedGrade = gradeFilter.value;
     const selectedSubject = subjectFilter.value;
@@ -1287,10 +1835,30 @@ function renderWorkbooks() {
 
     let filtered = workbooks.filter(book => {
 
+        const englishSubjects =
+            translations.en.subjects.join(" ");
+
+        const czechSubjects =
+            translations.cs.subjects.join(" ");
+
+        const gradeLabels = [
+            translations.en.grades[book.grade - 1],
+            translations.cs.grades[book.grade - 1]
+        ].join(" ");
+
+        const searchableText = `
+
+            ${book.grade}
+            ${gradeLabels}
+            ${englishSubjects}
+            ${czechSubjects}
+            ${translations.en.gradeDescriptions[book.grade - 1]}
+            ${translations.cs.gradeDescriptions[book.grade - 1]}
+
+        `.toLowerCase();
+
         const matchesSearch =
-            (`${book.name} grade workbook ${book.subjects.join(" ")}`
-                .toLowerCase()
-                .includes(search));
+            searchableText.includes(search);
 
         const matchesGrade =
             selectedGrade === "all" ||
@@ -1300,9 +1868,13 @@ function renderWorkbooks() {
             selectedSubject === "all" ||
             book.subjects.includes(selectedSubject);
 
+        const labels = Object.entries(collections)
+            .filter(([name, grades]) => grades.includes(book.grade))
+            .map(([name]) => name);
+
         const matchesCollection =
             activeCollection === "all" ||
-            book.labels.includes(activeCollection);
+            labels.includes(activeCollection);
 
         return (
             matchesSearch &&
@@ -1327,7 +1899,10 @@ function renderWorkbooks() {
     } else if (sort === "alphabetical") {
 
         filtered.sort((a, b) =>
-            a.name.localeCompare(b.name)
+            getGradeLabel(a.grade).localeCompare(
+                getGradeLabel(b.grade),
+                currentLanguage
+            )
         );
 
     }
@@ -1335,10 +1910,12 @@ function renderWorkbooks() {
 
     // DISPLAY RESULTS
 
-    grid.innerHTML = filtered.map(createCard).join("");
+    grid.innerHTML = filtered
+        .map(book => createCard(book))
+        .join("");
 
     resultCount.textContent =
-        `Showing ${filtered.length} of 9 workbooks`;
+        `${t("showing")} ${filtered.length} ${getWorkbookCount(filtered.length)}`;
 
     emptyResults.style.display =
         filtered.length === 0 ? "block" : "none";
@@ -1349,9 +1926,9 @@ function renderWorkbooks() {
 }
 
 
-// ========================================
-// COLLECTION BUTTONS
-// ========================================
+/* =========================================
+   14. COLLECTION BUTTONS
+========================================= */
 
 document.querySelectorAll(".collection-button").forEach(button => {
 
@@ -1371,9 +1948,9 @@ document.querySelectorAll(".collection-button").forEach(button => {
 });
 
 
-// ========================================
-// FILTER EVENTS
-// ========================================
+/* =========================================
+   15. FILTER EVENTS
+========================================= */
 
 searchInput.addEventListener("input", renderWorkbooks);
 
@@ -1384,15 +1961,18 @@ subjectFilter.addEventListener("change", renderWorkbooks);
 sortFilter.addEventListener("change", renderWorkbooks);
 
 
-// ========================================
-// RESET FILTERS
-// ========================================
+/* =========================================
+   16. RESET FILTERS
+========================================= */
 
 function resetFilters() {
 
     searchInput.value = "";
+
     gradeFilter.value = "all";
+
     subjectFilter.value = "all";
+
     sortFilter.value = "ascending";
 
     activeCollection = "all";
@@ -1415,11 +1995,23 @@ document.getElementById("resetFilters")
     .addEventListener("click", resetFilters);
 
 
-// ========================================
-// INITIALIZE PAGE
-// ========================================
+/* =========================================
+   17. INITIALIZE PAGE
+========================================= */
 
-renderWorkbooks();
+function initializePage() {
+
+    // Get language selected on index.html.
+
+    currentLanguage = getInitialLanguage();
+
+    // Apply the selected language automatically.
+
+    applyTranslations();
+
+}
+
+initializePage();
 
 </script>
 

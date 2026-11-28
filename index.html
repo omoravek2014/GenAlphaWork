@@ -9,6 +9,8 @@
 
     <style>
 
+        /* GENERAL */
+
         * {
             box-sizing: border-box;
         }
@@ -21,6 +23,11 @@
             opacity: 1;
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
 
         /* HEADER */
 
@@ -62,6 +69,7 @@
             background-color: #eef6ff;
         }
 
+
         /* LANGUAGE SELECTOR */
 
         #languageSelector {
@@ -73,7 +81,18 @@
             font-family: inherit;
             font-weight: bold;
             cursor: pointer;
+            transition: 0.2s;
         }
+
+        #languageSelector:hover {
+            border-color: #2878e8;
+        }
+
+        #languageSelector:focus-visible {
+            outline: 3px solid #2878e8;
+            outline-offset: 3px;
+        }
+
 
         /* HERO */
 
@@ -115,6 +134,7 @@
             box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
         }
 
+
         /* SECTIONS */
 
         .section {
@@ -132,6 +152,7 @@
             font-size: 17px;
             line-height: 1.8;
         }
+
 
         /* FEATURE CARDS */
 
@@ -182,6 +203,7 @@
             transform: translateY(-2px);
         }
 
+
         /* ABOUT SECTION */
 
         .about-section {
@@ -192,6 +214,7 @@
             max-width: 800px;
             margin: auto;
         }
+
 
         /* CTA SECTION */
 
@@ -210,6 +233,7 @@
             font-size: 18px;
             line-height: 1.7;
         }
+
 
         /* FOOTER */
 
@@ -237,6 +261,7 @@
             margin-bottom: 20px;
         }
 
+
         /* REPORT BUTTON */
 
         .report-button {
@@ -255,6 +280,7 @@
             background-color: #333333;
             transform: translateY(-3px);
         }
+
 
         /* FEEDBACK BUTTON */
 
@@ -275,7 +301,8 @@
             transform: translateY(-3px);
         }
 
-        /* BUTTON ANIMATION */
+
+        /* BUTTON ANIMATIONS */
 
         button,
         .main-button,
@@ -290,6 +317,7 @@
         }
 
         @keyframes buttonPress {
+
             0% {
                 transform: scale(1);
             }
@@ -301,14 +329,17 @@
             100% {
                 transform: scale(1);
             }
+
         }
 
-        /* PAGE TRANSITION */
+
+        /* PAGE TRANSITIONS */
 
         body.page-leaving {
             opacity: 0;
             transform: translateY(8px);
         }
+
 
         /* RESPONSIVE */
 
@@ -350,11 +381,14 @@
 
         }
 
+
         /* REDUCED MOTION */
 
         @media (prefers-reduced-motion: reduce) {
 
-            * {
+            *,
+            *::before,
+            *::after {
                 animation: none !important;
                 transition: none !important;
             }
@@ -364,9 +398,12 @@
     </style>
 </head>
 
+
 <body>
 
-    <!-- HEADER -->
+    <!-- =================================
+         HEADER
+    ================================= -->
 
     <header>
 
@@ -386,9 +423,13 @@
                 Log In
             </a>
 
-            <select id="languageSelector" aria-label="Select language">
+            <!-- LANGUAGE SELECTOR -->
+
+            <select id="languageSelector"
+                    aria-label="Select language">
 
                 <option value="en">🇬🇧 English</option>
+
                 <option value="cs">🇨🇿 Čeština</option>
 
             </select>
@@ -397,7 +438,10 @@
 
     </header>
 
-    <!-- HERO -->
+
+    <!-- =================================
+         HERO
+    ================================= -->
 
     <section class="hero">
 
@@ -406,13 +450,14 @@
         </h2>
 
         <p data-translate="heroText">
-            Discover, learn, create and explore! GenAlpha Workbooks
-            is a place where learning becomes fun and exciting.
+            Discover, learn, create and explore!
+            GenAlpha Workbooks is a place where learning
+            becomes fun and exciting.
         </p>
 
         <a href="loginbackend.html"
-            class="main-button"
-            data-translate="getStarted">
+           class="main-button"
+           data-translate="getStarted">
 
             Get Started 🚀
 
@@ -420,7 +465,10 @@
 
     </section>
 
-    <!-- FEATURES -->
+
+    <!-- =================================
+         FEATURES
+    ================================= -->
 
     <section class="section">
 
@@ -433,6 +481,7 @@
         </p>
 
         <div class="cards">
+
 
             <!-- WORKBOOKS -->
 
@@ -447,15 +496,17 @@
                     new ways to learn.
                 </p>
 
-                <a href="workbooks (1).html"
-                    class="card-button"
-                    data-translate="workbooksButton">
+                <a href="workbooks%20(1).html"
+                   class="card-button"
+                   data-language-link
+                   data-translate="workbooksButton">
 
                     Explore Workbooks
 
                 </a>
 
             </div>
+
 
             <!-- CHILDREN'S FOLDER -->
 
@@ -470,14 +521,15 @@
                 </p>
 
                 <a href="mychildrensfolder.html"
-                    class="card-button"
-                    data-translate="folderButton">
+                   class="card-button"
+                   data-translate="folderButton">
 
                     Open Folder
 
                 </a>
 
             </div>
+
 
             <!-- FAQ -->
 
@@ -492,14 +544,15 @@
                 </p>
 
                 <a href="faq.html"
-                    class="card-button"
-                    data-translate="faqButton">
+                   class="card-button"
+                   data-translate="faqButton">
 
                     Read FAQ
 
                 </a>
 
             </div>
+
 
             <!-- ABOUT -->
 
@@ -515,8 +568,8 @@
                 </p>
 
                 <a href="about.html"
-                    class="card-button"
-                    data-translate="aboutButton">
+                   class="card-button"
+                   data-translate="aboutButton">
 
                     Learn More
 
@@ -528,7 +581,10 @@
 
     </section>
 
-    <!-- ABOUT SECTION -->
+
+    <!-- =================================
+         ABOUT SECTION
+    ================================= -->
 
     <section class="section about-section">
 
@@ -544,7 +600,10 @@
 
     </section>
 
-    <!-- CTA -->
+
+    <!-- =================================
+         CALL TO ACTION
+    ================================= -->
 
     <section class="cta">
 
@@ -558,8 +617,8 @@
         </p>
 
         <a href="loginbackend.html"
-            class="main-button"
-            data-translate="ctaButton">
+           class="main-button"
+           data-translate="ctaButton">
 
             Join Us
 
@@ -567,7 +626,10 @@
 
     </section>
 
-    <!-- FOOTER -->
+
+    <!-- =================================
+         FOOTER
+    ================================= -->
 
     <footer>
 
@@ -587,25 +649,28 @@
 
         </div>
 
-        <!-- REPORT -->
+
+        <!-- REPORT BUTTON -->
 
         <a href="report.html"
-            class="report-button"
-            data-translate="report">
+           class="report-button"
+           data-translate="report">
 
             🏴 Report
 
         </a>
 
-        <!-- FEEDBACK -->
+
+        <!-- FEEDBACK BUTTON -->
 
         <a href="feedback.html"
-            class="feedback-button"
-            data-translate="feedback">
+           class="feedback-button"
+           data-translate="feedback">
 
             💬 Send Feedback
 
         </a>
+
 
         <p data-translate="motto">
             Learn • Create • Discover
@@ -615,11 +680,16 @@
 
     </footer>
 
-    <!-- JAVASCRIPT -->
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
 
     <script>
 
-        /* TRANSLATIONS */
+        /* =================================
+           1. TRANSLATIONS
+        ================================= */
 
         const translations = {
 
@@ -693,16 +763,17 @@
 
             },
 
+
             cs: {
 
                 navAbout: "O nás",
                 navFAQ: "FAQ",
                 navLogin: "Přihlásit se",
 
-                heroTitle: "Časné vzdělávání, časná zábava! 🌟",
+                heroTitle: "Vzdělávání, které baví! 🌟",
 
                 heroText:
-                    "Objevuj, uč se, tvoř a poznávej! GenAlpha Workbooks je místo, kde se učení stává zábavou.",
+                    "Tento web je určen dětem a rodičům, kteří chtějí objevovat, učit se, tvořit a poznávat nové věci! GenAlpha Workbooks je místo, kde se učení stává zábavou.",
 
                 getStarted: "Začít 🚀",
 
@@ -765,9 +836,20 @@
 
         };
 
-        /* LANGUAGE SYSTEM */
+
+        /* =================================
+           2. SHARED LANGUAGE SYSTEM
+        ================================= */
+
+        // IMPORTANT:
+        // This key is shared with workbooks (1).html.
 
         const LANGUAGE_KEY = "gawworkbooksLanguage";
+
+
+        /* =================================
+           3. SAVE LANGUAGE
+        ================================= */
 
         function saveLanguage(language) {
 
@@ -777,17 +859,25 @@
 
             } catch (error) {
 
-                console.warn("Language preference could not be saved.");
+                console.warn(
+                    "Language preference could not be saved."
+                );
 
             }
 
         }
 
+
+        /* =================================
+           4. GET SAVED LANGUAGE
+        ================================= */
+
         function getSavedLanguage() {
 
             try {
 
-                const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+                const savedLanguage =
+                    localStorage.getItem(LANGUAGE_KEY);
 
                 if (
                     Object.prototype.hasOwnProperty.call(
@@ -795,18 +885,50 @@
                         savedLanguage
                     )
                 ) {
+
                     return savedLanguage;
+
                 }
 
             } catch (error) {
 
-                console.warn("Language preference could not be read.");
+                console.warn(
+                    "Language preference could not be read."
+                );
 
             }
 
             return "en";
 
         }
+
+
+        /* =================================
+           5. UPDATE WORKBOOK LINK
+        ================================= */
+
+        function updateLanguageLinks(language) {
+
+            document.querySelectorAll("[data-language-link]")
+                .forEach(link => {
+
+                    const workbookURL =
+                        new URL("workbooks (1).html", window.location.href);
+
+                    workbookURL.searchParams.set("lang", language);
+
+                    // Pass the selected language to the catalogue.
+
+                    link.href = workbookURL.href;
+
+                });
+
+        }
+
+
+        /* =================================
+           6. APPLY LANGUAGE
+        ================================= */
 
         function applyLanguage(language) {
 
@@ -816,43 +938,69 @@
                     language
                 )
             ) {
+
                 language = "en";
+
             }
 
-            const t = translations[language];
+            const translation = translations[language];
+
+            // Update the HTML language.
 
             document.documentElement.lang = language;
 
-            document.querySelectorAll("[data-translate]").forEach(element => {
+            // Translate all elements.
 
-                const key = element.dataset.translate;
+            document.querySelectorAll("[data-translate]")
+                .forEach(element => {
 
-                if (
-                    Object.prototype.hasOwnProperty.call(t, key)
-                ) {
+                    const key = element.dataset.translate;
 
-                    element.textContent = t[key];
+                    if (
+                        Object.prototype.hasOwnProperty.call(
+                            translation,
+                            key
+                        )
+                    ) {
 
-                }
+                        element.textContent = translation[key];
 
-            });
+                    }
+
+                });
+
+
+            // Update the selector.
 
             languageSelector.value = language;
 
+
+            // Save the language.
+
             saveLanguage(language);
+
+
+            // Update the Workbooks link.
+
+            updateLanguageLinks(language);
 
         }
 
-        /* LANGUAGE SELECTOR */
+
+        /* =================================
+           7. LANGUAGE SELECTOR
+        ================================= */
 
         const languageSelector =
             document.getElementById("languageSelector");
 
-        /* LOAD SAVED LANGUAGE */
+
+        // Load saved language on page opening.
 
         applyLanguage(getSavedLanguage());
 
-        /* CHANGE LANGUAGE */
+
+        // Change language when the visitor selects another option.
 
         languageSelector.addEventListener("change", function() {
 
@@ -860,7 +1008,10 @@
 
         });
 
-        /* BUTTON ANIMATIONS */
+
+        /* =================================
+           8. BUTTON ANIMATIONS
+        ================================= */
 
         document.querySelectorAll(
             "button, .main-button, .card-button, .report-button, .feedback-button"
@@ -878,11 +1029,16 @@
 
         });
 
-        /* PAGE TRANSITIONS */
+
+        /* =================================
+           9. PAGE TRANSITIONS
+        ================================= */
 
         document.querySelectorAll("a").forEach(link => {
 
             link.addEventListener("click", function(event) {
+
+                // Allow browser shortcuts and new tabs.
 
                 if (
                     event.ctrlKey ||
@@ -891,12 +1047,28 @@
                     event.metaKey ||
                     link.target === "_blank"
                 ) {
+
                     return;
+
                 }
 
                 const url = link.getAttribute("href");
 
-                if (!url || url.startsWith("#")) {
+                if (
+                    !url ||
+                    url.startsWith("#") ||
+                    url.startsWith("javascript:")
+                ) {
+
+                    return;
+
+                }
+
+                // Do not block links to another website.
+
+                const destination = new URL(url, window.location.href);
+
+                if (destination.origin !== window.location.origin) {
                     return;
                 }
 
@@ -906,7 +1078,7 @@
 
                 setTimeout(() => {
 
-                    window.location.href = url;
+                    window.location.href = destination.href;
 
                 }, 250);
 
