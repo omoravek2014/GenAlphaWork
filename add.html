@@ -1,4 +1,11 @@
-<title>GenAlpha Workbooks | Add Child</title>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GenAlpha Workbooks | Add Child</title>
 
     <style>
         * {
@@ -60,6 +67,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+            align-items: center;
         }
 
         nav a {
@@ -73,6 +81,23 @@
         nav a:hover {
             background: #e4f1ff;
             color: #2878e8;
+        }
+
+        .language-button {
+            background: #2878e8;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .language-button:hover {
+            background: #145bb5;
+            transform: translateY(-2px);
         }
 
         .hero {
@@ -258,23 +283,33 @@
         <div class="logo">📚 GenAlpha Workbooks</div>
 
         <nav>
-            <a href="./about.html">About Us</a>
-            <a href="./faq.html">FAQ</a>
-            <a href="./loginbackend.html">Log In</a>
+            <a href="./about.html" data-i18n="about">About Us</a>
+            <a href="./faq.html" data-i18n="faq">FAQ</a>
+            <a href="./loginbackend.html" data-i18n="login">Log In</a>
+
+            <button
+                type="button"
+                class="language-button"
+                id="languageButton"
+            >
+                🇨🇿 Čeština
+            </button>
         </nav>
     </header>
 
     <section class="hero">
-        <h1>+ Add a Child</h1>
-        <p>Add a child to your personal Children's Folder.</p>
+        <h1 data-i18n="heroTitle">+ Add a Child</h1>
+        <p data-i18n="heroDescription">
+            Add a child to your personal Children's Folder.
+        </p>
     </section>
 
     <main>
         <div class="add-container">
 
-            <h2>Let's Get Started! 🎉</h2>
+            <h2 data-i18n="heading">Let's Get Started! 🎉</h2>
 
-            <p class="description">
+            <p class="description" data-i18n="description">
                 Enter a name or nickname to create a new entry
                 in your Children's Folder.
             </p>
@@ -283,7 +318,7 @@
 
                 <div class="form-card">
 
-                    <label for="childName">
+                    <label for="childName" data-i18n="childLabel">
                         Child's name or nickname:
                     </label>
 
@@ -297,7 +332,7 @@
                         required
                     >
 
-                    <p class="note">
+                    <p class="note" data-i18n="note">
                         You only need to enter a display name.
                         Avoid adding private information.
                     </p>
@@ -309,6 +344,7 @@
                     <button
                         type="submit"
                         class="button save-button"
+                        data-i18n="addButton"
                     >
                         + Add Child
                     </button>
@@ -316,6 +352,7 @@
                     <a
                         href="./mychildrensfolder.html"
                         class="button back-button"
+                        data-i18n="backButton"
                     >
                         Back to Folder
                     </a>
@@ -334,27 +371,211 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 GenAlpha Workbooks. All rights reserved.</p>
-
-        <p>
-            <a href="./about.html">About Us</a> |
-            <a href="./faq.html">FAQ</a> |
-            <a href="./loginbackend.html">Log In</a>
+        <p data-i18n="copyright">
+            &copy; 2026 GenAlpha Workbooks. All rights reserved.
         </p>
 
-        <p>Learn • Create • Discover</p>
+        <p>
+            <a href="./about.html" data-i18n="about">About Us</a> |
+            <a href="./faq.html" data-i18n="faq">FAQ</a> |
+            <a href="./loginbackend.html" data-i18n="login">Log In</a>
+        </p>
+
+        <p data-i18n="slogan">Learn • Create • Discover</p>
     </footer>
 
     <script>
 
         const CHILDREN_KEY = "gaw_children_folder_children";
         const SETTINGS_KEY = "gaw_children_folder_settings";
+        const LANGUAGE_KEY = "gawworkbooksLanguage";
 
         const form = document.getElementById("addChildForm");
         const childName = document.getElementById("childName");
         const statusMessage = document.getElementById("statusMessage");
+        const languageButton = document.getElementById("languageButton");
 
-        // Apply the saved folder preferences
+        let currentLanguage = "en";
+
+        // TRANSLATIONS
+
+        const translations = {
+
+            en: {
+                about: "About Us",
+                faq: "FAQ",
+                login: "Log In",
+
+                heroTitle: "+ Add a Child",
+                heroDescription:
+                    "Add a child to your personal Children's Folder.",
+
+                heading: "Let's Get Started! 🎉",
+                description:
+                    "Enter a name or nickname to create a new entry in your Children's Folder.",
+
+                childLabel: "Child's name or nickname:",
+                placeholder: "Enter a name...",
+
+                note:
+                    "You only need to enter a display name. Avoid adding private information.",
+
+                addButton: "+ Add Child",
+                backButton: "Back to Folder",
+
+                copyright:
+                    "© 2026 GenAlpha Workbooks. All rights reserved.",
+
+                slogan: "Learn • Create • Discover",
+
+                emptyName:
+                    "Please enter a name first.",
+
+                success:
+                    "has been added successfully!",
+
+                saveError:
+                    "Unable to save. Please check your browser storage.",
+
+                languageButton: "🇨🇿 Čeština"
+            },
+
+            cs: {
+                about: "O nás",
+                faq: "Časté dotazy",
+                login: "Přihlášení",
+
+                heroTitle: "+ Přidat dítě",
+                heroDescription:
+                    "Přidejte dítě do své osobní složky dětí.",
+
+                heading: "Začněme! 🎉",
+                description:
+                    "Zadejte jméno nebo přezdívku a vytvořte nový záznam ve své složce dětí.",
+
+                childLabel: "Jméno nebo přezdívka dítěte:",
+                placeholder: "Zadejte jméno...",
+
+                note:
+                    "Stačí zadat zobrazované jméno. Nezadávejte soukromé údaje.",
+
+                addButton: "+ Přidat dítě",
+                backButton: "Zpět do složky",
+
+                copyright:
+                    "© 2026 GenAlpha Workbooks. Všechna práva vyhrazena.",
+
+                slogan: "Uč se • Tvoř • Objevuj",
+
+                emptyName:
+                    "Nejprve zadejte jméno.",
+
+                success:
+                    "bylo úspěšně přidáno!",
+
+                saveError:
+                    "Nepodařilo se uložit. Zkontrolujte úložiště prohlížeče.",
+
+                languageButton: "🇬🇧 English"
+            }
+
+        };
+
+        // LANGUAGE SYSTEM
+
+        function getSavedLanguage() {
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const urlLanguage = urlParams.get("lang");
+
+            if (urlLanguage === "cs" || urlLanguage === "en") {
+                localStorage.setItem(LANGUAGE_KEY, urlLanguage);
+                return urlLanguage;
+            }
+
+            const savedLanguage = localStorage.getItem(LANGUAGE_KEY);
+
+            return savedLanguage === "cs" ? "cs" : "en";
+        }
+
+        function applyLanguage(language) {
+
+            currentLanguage = language;
+
+            document.documentElement.lang = language;
+
+            const dictionary = translations[language];
+
+            document.querySelectorAll("[data-i18n]").forEach(function(element) {
+
+                const key = element.dataset.i18n;
+
+                if (dictionary[key]) {
+                    element.textContent = dictionary[key];
+                }
+
+            });
+
+            childName.placeholder = dictionary.placeholder;
+
+            languageButton.textContent = dictionary.languageButton;
+
+            localStorage.setItem(LANGUAGE_KEY, language);
+
+            // Synchronize language with linked pages
+
+            document.querySelectorAll("a[href]").forEach(function(link) {
+
+                const href = link.getAttribute("href");
+
+                if (
+                    !href ||
+                    href.startsWith("#") ||
+                    href.startsWith("mailto:") ||
+                    href.startsWith("tel:")
+                ) {
+                    return;
+                }
+
+                try {
+
+                    const destination = new URL(
+                        href,
+                        window.location.href
+                    );
+
+                    if (destination.origin === window.location.origin) {
+
+                        destination.searchParams.set("lang", language);
+
+                        link.setAttribute(
+                            "href",
+                            destination.pathname +
+                            destination.search +
+                            destination.hash
+                        );
+
+                    }
+
+                } catch (error) {
+                    console.error("Could not update link language.", error);
+                }
+
+            });
+
+        }
+
+        // LANGUAGE BUTTON
+
+        languageButton.addEventListener("click", function() {
+
+            const newLanguage = currentLanguage === "en" ? "cs" : "en";
+
+            applyLanguage(newLanguage);
+
+        });
+
+        // APPLY SAVED FOLDER PREFERENCES
 
         function applyPreferences() {
 
@@ -364,6 +585,7 @@
             };
 
             try {
+
                 const saved = localStorage.getItem(SETTINGS_KEY);
 
                 const settings = saved
@@ -392,13 +614,15 @@
             } catch (error) {
                 console.error("Could not load preferences.", error);
             }
+
         }
 
-        // Read the saved children
+        // READ SAVED CHILDREN
 
         function getChildren() {
 
             try {
+
                 const saved = localStorage.getItem(CHILDREN_KEY);
 
                 if (!saved) {
@@ -413,22 +637,25 @@
                 console.error("Could not read children.", error);
                 return [];
             }
+
         }
 
-        // Add a new child
+        // ADD A NEW CHILD
 
         form.addEventListener("submit", function(event) {
 
             event.preventDefault();
 
             const name = childName.value.trim();
+            const dictionary = translations[currentLanguage];
 
             if (!name) {
-                statusMessage.textContent =
-                    "Please enter a name first.";
 
+                statusMessage.textContent = dictionary.emptyName;
                 statusMessage.style.color = "#d32f2f";
+
                 childName.focus();
+
                 return;
             }
 
@@ -437,7 +664,9 @@
             const newChild = {
                 id: Date.now().toString(36) +
                     Math.random().toString(36).slice(2),
+
                 name: name,
+
                 createdAt: new Date().toISOString()
             };
 
@@ -451,7 +680,7 @@
                 );
 
                 statusMessage.textContent =
-                    "✓ " + name + " has been added successfully!";
+                    "✓ " + name + " " + dictionary.success;
 
                 statusMessage.style.color = "#16803d";
 
@@ -460,8 +689,7 @@
 
             } catch (error) {
 
-                statusMessage.textContent =
-                    "Unable to save. Please check your browser storage.";
+                statusMessage.textContent = dictionary.saveError;
 
                 statusMessage.style.color = "#d32f2f";
 
@@ -469,7 +697,7 @@
 
         });
 
-        // Page transitions
+        // PAGE TRANSITIONS
 
         document.querySelectorAll('a[href]').forEach(function(link) {
 
@@ -506,14 +734,19 @@
                 }
 
                 setTimeout(function() {
+
                     window.location.assign(destination.href);
+
                 }, animationsOff ? 0 : 320);
 
             });
 
         });
 
+        // INITIALIZE PAGE
+
         applyPreferences();
+        applyLanguage(getSavedLanguage());
 
     </script>
 

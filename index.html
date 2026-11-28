@@ -446,16 +446,14 @@
     <section class="hero">
 
         <h2 data-translate="heroTitle">
-            Welcome to GenAlpha Workbooks! 🌟
+            Timeless education, timeless fun! 🌟
         </h2>
 
         <p data-translate="heroText">
-            Discover, learn, create and explore!
-            GenAlpha Workbooks is a place where learning
-            becomes fun and exciting.
+           This website is intended for children and parents to explore, learn, create and discover! GenAlpha Workbooks is a place where learning becomes fun and exciting.
         </p>
 
-        <a href="loginbackend.html"
+        <a href="tutorials.html"
            class="main-button"
            data-translate="getStarted">
 
@@ -498,7 +496,7 @@
 
                 <a href="workbooks%20(1).html"
                    class="card-button"
-                   data-language-link
+                   data-language-target="workbooks"
                    data-translate="workbooksButton">
 
                     Explore Workbooks
@@ -633,27 +631,12 @@
 
     <footer>
 
-        <div class="footer-links">
-
-            <a href="about.html" data-translate="footerAbout">
-                About Us
-            </a>
-
-            <a href="faq.html" data-translate="footerFAQ">
-                FAQ
-            </a>
-
-            <a href="loginbackend.html" data-translate="footerLogin">
-                Log In
-            </a>
-
-        </div>
-
-
         <!-- REPORT BUTTON -->
 
         <a href="report.html"
            class="report-button"
+           id="reportLink"
+           data-language-target="report"
            data-translate="report">
 
             🏴 Report
@@ -704,7 +687,7 @@
                 heroText:
                     "This website is intended for children and parents to explore, learn, create and discover! GenAlpha Workbooks is a place where learning becomes fun and exciting.",
 
-                getStarted: "Get Started 🚀",
+                getStarted: "Get Started with GenAlpha Workbooks 🚀",
 
                 featuresTitle: "Explore Our Website 🎨",
 
@@ -751,10 +734,6 @@
 
                 ctaButton: "Join Us",
 
-                footerAbout: "About Us",
-                footerFAQ: "FAQ",
-                footerLogin: "Log In",
-
                 report: "🏴 Report",
 
                 feedback: "💬 Send Feedback",
@@ -770,12 +749,12 @@
                 navFAQ: "FAQ",
                 navLogin: "Přihlásit se",
 
-                heroTitle: "Vzdělávání, které baví! 🌟",
+                heroTitle: "Časné vzdělávání, časné zábava! 🌟",
 
                 heroText:
                     "Tento web je určen dětem a rodičům, kteří chtějí objevovat, učit se, tvořit a poznávat nové věci! GenAlpha Workbooks je místo, kde se učení stává zábavou.",
 
-                getStarted: "Začít 🚀",
+                getStarted: "Začít průzkum 🚀",
 
                 featuresTitle: "Prozkoumej náš web 🎨",
 
@@ -822,10 +801,6 @@
 
                 ctaButton: "Připojit se",
 
-                footerAbout: "O nás",
-                footerFAQ: "FAQ",
-                footerLogin: "Přihlásit se",
-
                 report: "🏴 Nahlásit",
 
                 feedback: "💬 Odeslat zpětnou vazbu",
@@ -841,8 +816,9 @@
            2. SHARED LANGUAGE SYSTEM
         ================================= */
 
-        // IMPORTANT:
-        // This key is shared with workbooks (1).html.
+        // This is the same storage key used by:
+        // workbooks (1).html
+        // report.html
 
         const LANGUAGE_KEY = "gawworkbooksLanguage";
 
@@ -855,7 +831,10 @@
 
             try {
 
-                localStorage.setItem(LANGUAGE_KEY, language);
+                localStorage.setItem(
+                    LANGUAGE_KEY,
+                    language
+                );
 
             } catch (error) {
 
@@ -874,17 +853,29 @@
 
         function getSavedLanguage() {
 
+            const validLanguages = ["en", "cs"];
+
+            // First check the URL.
+
+            const urlLanguage =
+                new URLSearchParams(
+                    window.location.search
+                ).get("lang");
+
+            if (validLanguages.includes(urlLanguage)) {
+
+                return urlLanguage;
+
+            }
+
+            // Then check localStorage.
+
             try {
 
                 const savedLanguage =
                     localStorage.getItem(LANGUAGE_KEY);
 
-                if (
-                    Object.prototype.hasOwnProperty.call(
-                        translations,
-                        savedLanguage
-                    )
-                ) {
+                if (validLanguages.includes(savedLanguage)) {
 
                     return savedLanguage;
 
@@ -898,28 +889,53 @@
 
             }
 
+            // Default language.
+
             return "en";
 
         }
 
 
         /* =================================
-           5. UPDATE WORKBOOK LINK
+           5. UPDATE LANGUAGE LINKS
         ================================= */
 
         function updateLanguageLinks(language) {
 
-            document.querySelectorAll("[data-language-link]")
+            const destinations = {
+
+                workbooks: "workbooks (1).html",
+
+                report: "report.html"
+
+            };
+
+            document.querySelectorAll("[data-language-target]")
                 .forEach(link => {
 
-                    const workbookURL =
-                        new URL("workbooks (1).html", window.location.href);
+                    const target =
+                        link.dataset.languageTarget;
 
-                    workbookURL.searchParams.set("lang", language);
+                    const destination =
+                        destinations[target];
 
-                    // Pass the selected language to the catalogue.
+                    if (!destination) {
+                        return;
+                    }
 
-                    link.href = workbookURL.href;
+                    const destinationURL = new URL(
+                        destination,
+                        window.location.href
+                    );
+
+                    // Pass the selected language to the next page.
+
+                    destinationURL.searchParams.set(
+                        "lang",
+                        language
+                    );
+
+                    link.href = destinationURL.href;
 
                 });
 
@@ -931,6 +947,8 @@
         ================================= */
 
         function applyLanguage(language) {
+
+            // Check that the selected language exists.
 
             if (
                 !Object.prototype.hasOwnProperty.call(
@@ -945,9 +963,10 @@
 
             const translation = translations[language];
 
-            // Update the HTML language.
+            // Update HTML language.
 
             document.documentElement.lang = language;
+
 
             // Translate all elements.
 
@@ -963,24 +982,25 @@
                         )
                     ) {
 
-                        element.textContent = translation[key];
+                        element.textContent =
+                            translation[key];
 
                     }
 
                 });
 
 
-            // Update the selector.
+            // Update language selector.
 
             languageSelector.value = language;
 
 
-            // Save the language.
+            // Save selected language.
 
             saveLanguage(language);
 
 
-            // Update the Workbooks link.
+            // Update the Workbooks and Report URLs.
 
             updateLanguageLinks(language);
 
@@ -1054,6 +1074,8 @@
 
                 const url = link.getAttribute("href");
 
+                // Ignore empty links and page anchors.
+
                 if (
                     !url ||
                     url.startsWith("#") ||
@@ -1064,12 +1086,20 @@
 
                 }
 
-                // Do not block links to another website.
+                const destination = new URL(
+                    url,
+                    window.location.href
+                );
 
-                const destination = new URL(url, window.location.href);
+                // Do not block external links.
 
-                if (destination.origin !== window.location.origin) {
+                if (
+                    destination.origin !==
+                    window.location.origin
+                ) {
+
                     return;
+
                 }
 
                 event.preventDefault();
@@ -1078,7 +1108,8 @@
 
                 setTimeout(() => {
 
-                    window.location.href = destination.href;
+                    window.location.href =
+                        destination.href;
 
                 }, 250);
 

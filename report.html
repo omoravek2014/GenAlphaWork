@@ -8,6 +8,7 @@
     <title>GenAlpha Workbooks | Report</title>
 
     <style>
+
         * {
             box-sizing: border-box;
         }
@@ -38,18 +39,6 @@
             color: #2878e8;
             margin: 0;
             font-size: 26px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #263653;
-            font-weight: bold;
-            margin-left: 15px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #2878e8;
         }
 
         /* HERO */
@@ -255,11 +244,6 @@
                 text-align: center;
             }
 
-            nav a {
-                margin: 8px;
-                display: inline-block;
-            }
-
             .hero h2 {
                 font-size: 32px;
             }
@@ -267,13 +251,16 @@
             .report-card {
                 padding: 23px;
             }
+
         }
 
         /* REDUCED MOTION */
 
         @media (prefers-reduced-motion: reduce) {
 
-            * {
+            *,
+            *::before,
+            *::after {
                 animation: none !important;
                 transition: none !important;
             }
@@ -282,6 +269,7 @@
 
     </style>
 </head>
+
 
 <body>
 
@@ -293,11 +281,14 @@
 
     </header>
 
+
     <!-- HERO -->
 
     <section class="hero">
 
-        <h2 data-translate="title">🏴 Report a Problem</h2>
+        <h2 data-translate="title">
+            🏴 Report a Problem
+        </h2>
 
         <p data-translate="subtitle">
             Found a problem or something that needs our attention?
@@ -305,6 +296,7 @@
         </p>
 
     </section>
+
 
     <!-- REPORT FORM -->
 
@@ -321,6 +313,7 @@
                 so it can be understood.
             </p>
 
+
             <!-- INFORMATION BOX -->
 
             <div class="info-box">
@@ -336,6 +329,9 @@
 
             </div>
 
+
+            <!-- FORM -->
+
             <form id="reportForm">
 
                 <!-- NAME -->
@@ -350,10 +346,12 @@
                         type="text"
                         id="name"
                         name="name"
+                        autocomplete="name"
                         placeholder="Enter your name"
                         data-translate-placeholder="namePlaceholder">
 
                 </div>
+
 
                 <!-- CATEGORY -->
 
@@ -393,6 +391,7 @@
 
                 </div>
 
+
                 <!-- SUBJECT -->
 
                 <div class="form-group">
@@ -411,6 +410,7 @@
 
                 </div>
 
+
                 <!-- DESCRIPTION -->
 
                 <div class="form-group">
@@ -428,6 +428,7 @@
 
                 </div>
 
+
                 <!-- SUBMIT -->
 
                 <button
@@ -441,17 +442,20 @@
 
             </form>
 
+
             <!-- CONFIRMATION -->
 
-            <div id="confirmation" role="status"></div>
+            <div id="confirmation" role="status" aria-live="polite"></div>
+
 
             <!-- BACK BUTTON -->
 
             <div style="text-align: center;">
 
                 <a href="index.html"
-                    class="back-button"
-                    data-translate="back">
+                   id="backButton"
+                   class="back-button"
+                   data-translate="back">
 
                     ← Back to Home
 
@@ -462,6 +466,7 @@
         </div>
 
     </main>
+
 
     <!-- FOOTER -->
 
@@ -475,19 +480,18 @@
 
     </footer>
 
+
     <!-- JAVASCRIPT -->
 
     <script>
 
-        /* TRANSLATIONS */
+        /* =================================
+           1. TRANSLATIONS
+        ================================= */
 
         const translations = {
 
             en: {
-
-                home: "Home",
-                about: "About Us",
-                faq: "FAQ",
 
                 title: "🏴 Report a Problem",
 
@@ -527,18 +531,15 @@
                 back: "← Back to Home",
 
                 confirmation:
-                    "Thank you for submitting your report! 💙 This confirmation does not mean your report has been delivered. The website needs a connected backend or reporting service to actually receive reports.",
+                    "Your report form has been completed! 💙 Please note that this website currently does not have a connected reporting service, so your report has not actually been delivered.",
 
                 footer:
                     "GenAlpha Workbooks | Learn • Create • Discover"
 
             },
 
-            cs: {
 
-                home: "Domů",
-                about: "O nás",
-                faq: "FAQ",
+            cs: {
 
                 title: "🏴 Nahlásit problém",
 
@@ -578,7 +579,7 @@
                 back: "← Zpět na domovskou stránku",
 
                 confirmation:
-                    "Děkujeme za odeslání hlášení! 💙 Toto potvrzení neznamená, že bylo hlášení skutečně doručeno. Web potřebuje propojený backend nebo službu pro přijímání hlášení.",
+                    "Formulář hlášení byl vyplněn! 💙 Upozornění: Tento web zatím nemá připojenou službu pro přijímání hlášení, takže vaše hlášení nebylo skutečně odesláno.",
 
                 footer:
                     "GenAlpha Workbooks | Uč se • Tvoř • Objevuj"
@@ -587,74 +588,211 @@
 
         };
 
-        /* APPLY LANGUAGE */
 
-        function applyLanguage(language) {
+        /* =================================
+           2. SHARED LANGUAGE KEY
+        ================================= */
 
-            if (!translations[language]) {
-                language = "en";
+        const LANGUAGE_KEY = "gawworkbooksLanguage";
+
+
+        /* =================================
+           3. GET LANGUAGE
+        ================================= */
+
+        function getInitialLanguage() {
+
+            const validLanguages = ["en", "cs"];
+
+            // Check the language passed through the URL first.
+
+            const urlLanguage =
+                new URLSearchParams(window.location.search).get("lang");
+
+            if (validLanguages.includes(urlLanguage)) {
+                return urlLanguage;
             }
 
-            const t = translations[language];
+            // Otherwise, read the homepage's saved language.
 
-            document.documentElement.lang = language;
+            try {
 
-            document.querySelectorAll("[data-translate]").forEach(element => {
+                const savedLanguage =
+                    localStorage.getItem(LANGUAGE_KEY);
 
-                const key = element.dataset.translate;
-
-                if (t[key]) {
-                    element.textContent = t[key];
+                if (validLanguages.includes(savedLanguage)) {
+                    return savedLanguage;
                 }
 
-            });
+            } catch (error) {
 
-            document.querySelectorAll("[data-translate-placeholder]").forEach(element => {
+                console.warn(
+                    "Language preference could not be read."
+                );
 
-                const key = element.dataset.translatePlaceholder;
+            }
 
-                if (t[key]) {
-                    element.placeholder = t[key];
-                }
+            // Default language.
 
-            });
-
-            window.currentLanguage = language;
-
-            document.getElementById("confirmation").textContent =
-                t.confirmation;
+            return "en";
 
         }
 
-        /* LOAD LANGUAGE */
 
-        const savedLanguage =
-            localStorage.getItem("gaworkbooksLanguage") || "en";
+        /* =================================
+           4. SAVE LANGUAGE
+        ================================= */
 
-        applyLanguage(savedLanguage);
+        function saveLanguage(language) {
 
-        /* FORM SUBMISSION */
+            try {
 
-        document.getElementById("reportForm").addEventListener("submit", function(event) {
+                localStorage.setItem(LANGUAGE_KEY, language);
 
-            event.preventDefault();
+            } catch (error) {
 
-            const confirmation =
-                document.getElementById("confirmation");
+                console.warn(
+                    "Language preference could not be saved."
+                );
 
-            confirmation.style.display = "block";
+            }
 
-            confirmation.textContent =
-                translations[window.currentLanguage].confirmation;
+        }
 
-            confirmation.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
+
+        /* =================================
+           5. APPLY LANGUAGE
+        ================================= */
+
+        let currentLanguage = "en";
+
+        function applyLanguage(language) {
+
+            if (
+                !Object.prototype.hasOwnProperty.call(
+                    translations,
+                    language
+                )
+            ) {
+
+                language = "en";
+
+            }
+
+            currentLanguage = language;
+
+            const translation = translations[currentLanguage];
+
+            // Update document language.
+
+            document.documentElement.lang = currentLanguage;
+
+            // Update page title.
+
+            document.title =
+                currentLanguage === "cs"
+                    ? "GenAlpha Workbooks | Nahlásit problém"
+                    : "GenAlpha Workbooks | Report";
+
+
+            // Translate text elements.
+
+            document.querySelectorAll("[data-translate]")
+                .forEach(element => {
+
+                    const key = element.dataset.translate;
+
+                    if (
+                        Object.prototype.hasOwnProperty.call(
+                            translation,
+                            key
+                        )
+                    ) {
+
+                        element.textContent = translation[key];
+
+                    }
+
+                });
+
+
+            // Translate placeholders.
+
+            document.querySelectorAll("[data-translate-placeholder]")
+                .forEach(element => {
+
+                    const key = element.dataset.translatePlaceholder;
+
+                    if (
+                        Object.prototype.hasOwnProperty.call(
+                            translation,
+                            key
+                        )
+                    ) {
+
+                        element.placeholder = translation[key];
+
+                    }
+
+                });
+
+
+            // Update the back button language.
+
+            const backButton = document.getElementById("backButton");
+
+            const homeURL = new URL(
+                "index.html",
+                window.location.href
+            );
+
+            homeURL.searchParams.set("lang", currentLanguage);
+
+            backButton.href = homeURL.href;
+
+
+            // Keep the shared preference synchronized.
+
+            saveLanguage(currentLanguage);
+
+        }
+
+
+        /* =================================
+           6. LOAD LANGUAGE
+        ================================= */
+
+        applyLanguage(getInitialLanguage());
+
+
+        /* =================================
+           7. FORM SUBMISSION
+        ================================= */
+
+        document.getElementById("reportForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const confirmation =
+                    document.getElementById("confirmation");
+
+                confirmation.textContent =
+                    translations[currentLanguage].confirmation;
+
+                confirmation.style.display = "block";
+
+                confirmation.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
             });
 
-        });
 
-        /* PAGE TRANSITION */
+        /* =================================
+           8. PAGE TRANSITION
+        ================================= */
 
         document.querySelectorAll("a").forEach(link => {
 
@@ -667,7 +805,9 @@
                     event.metaKey ||
                     link.target === "_blank"
                 ) {
+
                     return;
+
                 }
 
                 const url = link.getAttribute("href");
@@ -676,14 +816,24 @@
                     return;
                 }
 
+                const destination = new URL(
+                    url,
+                    window.location.href
+                );
+
+                if (destination.origin !== window.location.origin) {
+                    return;
+                }
+
                 event.preventDefault();
 
                 document.body.style.opacity = "0";
+
                 document.body.style.transform = "translateY(8px)";
 
                 setTimeout(() => {
 
-                    window.location.href = url;
+                    window.location.href = destination.href;
 
                 }, 250);
 
