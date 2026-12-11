@@ -51,6 +51,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+            align-items: center;
         }
 
         nav a {
@@ -67,6 +68,28 @@
             background-color: #e4f1ff;
             color: #2878e8;
             transform: translateY(-3px);
+        }
+
+        /* Language selector */
+
+        .language-selector {
+            padding: 10px 14px;
+            border: 2px solid #dceaff;
+            border-radius: 15px;
+            background-color: white;
+            color: #263653;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .language-selector:hover,
+        .language-selector:focus {
+            border-color: #2878e8;
+            background-color: #f4faff;
         }
 
         /* Hero */
@@ -316,6 +339,7 @@
 
             header {
                 justify-content: center;
+                text-align: center;
             }
 
             nav {
@@ -567,6 +591,7 @@
 
     </footer>
 
+
     <!-- Language system -->
 
     <script>
@@ -575,90 +600,101 @@
 
             en: {
 
-                home: "Home",
-                faq: "FAQ",
-                login: "Log In",
-
                 heroTitle: "About GenAlpha Workbooks",
+
                 heroDescription:
                     "Discover who we are, what we do and why we believe learning matters.",
 
                 sideTitle: "GenAlpha Workbooks",
+
                 sideDescription:
                     "Learn more about our business, our goals and our mission.",
 
                 whoTitle: "Who Are We?",
+
                 whoDescription:
                     "This is our first helpful webpage. We are here to encourage children born in Gen Alpha to learn more and focus on their studies. Our business was made in 2016 in Úholičky by a famous 12 year old Ing. Tung Tung Sahurr. To this day, we are still offering some cash for the cure of the Tungsahur disease. Don't worry! We will take care of your child as soon as possible! We will offer you 2000$ for the treatment.",
 
                 missionTitle: "🎯 Our Mission",
+
                 missionDescription:
                     "Our goal is to encourage children to discover, learn, create and improve their knowledge through educational resources.",
 
                 learnMore: "Learn More About GenAlpha Co.",
+
                 back: "Back to Home",
 
                 featuresTitle: "What We Offer",
 
                 feature1Title: "Learning",
+
                 feature1Description:
                     "Explore educational content and discover new things.",
 
                 feature2Title: "Creativity",
+
                 feature2Description:
                     "Encourage imagination, curiosity and creative thinking.",
 
                 feature3Title: "Discovery",
+
                 feature3Description:
                     "Discover opportunities to grow, explore and improve.",
 
                 copyright:
                     "© 2026 GenAlpha Workbooks. All rights reserved.",
+
                 motto: "Learn • Create • Discover"
 
             },
 
+
             cs: {
 
-                home: "Domů",
-                faq: "FAQ",
-                login: "Přihlásit se",
-
                 heroTitle: "O GenAlpha Workbooks",
+
                 heroDescription:
                     "Zjistěte, kdo jsme, co děláme a proč věříme, že vzdělávání je důležité.",
 
                 sideTitle: "GenAlpha Workbooks",
+
                 sideDescription:
                     "Zjistěte více o našem podnikání, cílech a poslání.",
 
                 whoTitle: "Kdo jsme?",
+
                 whoDescription:
                     "Toto je naše první užitečná webová stránka. Jsme zde, abychom povzbuzovali děti narozené v generaci Alpha k dalšímu vzdělávání a soustředění na studium. Naše podnikání vzniklo v roce 2016 v Úholičkách díky slavnému dvanáctiletému Ing. Tung Tung Sahurr. Dodnes nabízíme určité finanční prostředky na léčbu nemoci Tungsahur. Nemusíte se obávat! O vaše dítě se postaráme co nejdříve! Nabídneme vám 2000 dolarů na léčbu.",
 
                 missionTitle: "🎯 Naše poslání",
+
                 missionDescription:
                     "Naším cílem je povzbuzovat děti k objevování, učení, tvoření a rozšiřování znalostí prostřednictvím vzdělávacích materiálů.",
 
                 learnMore: "Zjistit více o GenAlpha Co.",
+
                 back: "Zpět na domovskou stránku",
 
                 featuresTitle: "Co nabízíme",
 
                 feature1Title: "Vzdělávání",
+
                 feature1Description:
                     "Prozkoumávejte vzdělávací obsah a objevujte nové věci.",
 
                 feature2Title: "Kreativita",
+
                 feature2Description:
                     "Podporujte představivost, zvídavost a kreativní myšlení.",
 
                 feature3Title: "Objevování",
+
                 feature3Description:
                     "Objevujte příležitosti k růstu, poznávání a zlepšování.",
 
                 copyright:
                     "© 2026 GenAlpha Workbooks. Všechna práva vyhrazena.",
+
                 motto: "Uč se • Tvoř • Objevuj"
 
             }
@@ -666,27 +702,57 @@
         };
 
 
-        /* Read language from homepage */
+        /* Language selector */
 
-        const language =
-            localStorage.getItem("gaworkbooksLanguage") || "en";
-
-        const currentLanguage =
-            translations[language] ? language : "en";
-
-        document.documentElement.lang = currentLanguage;
+        const languageSelector =
+            document.getElementById("languageSelector");
 
 
         /* Translate the page */
 
-        document.querySelectorAll("[data-translate]").forEach(element => {
+        function applyLanguage(language) {
 
-            const key = element.dataset.translate;
+            const selectedLanguage =
+                translations[language] ? language : "en";
 
-            if (translations[currentLanguage][key]) {
-                element.textContent =
-                    translations[currentLanguage][key];
-            }
+            document.documentElement.lang = selectedLanguage;
+
+            document.querySelectorAll("[data-translate]").forEach(element => {
+
+                const key = element.dataset.translate;
+
+                if (translations[selectedLanguage][key] !== undefined) {
+
+                    element.textContent =
+                        translations[selectedLanguage][key];
+
+                }
+
+            });
+
+            languageSelector.value = selectedLanguage;
+
+            localStorage.setItem(
+                "gaworkbooksLanguage",
+                selectedLanguage
+            );
+
+        }
+
+
+        /* Load saved language */
+
+        const savedLanguage =
+            localStorage.getItem("gaworkbooksLanguage") || "en";
+
+        applyLanguage(savedLanguage);
+
+
+        /* Change language when selected */
+
+        languageSelector.addEventListener("change", function() {
+
+            applyLanguage(this.value);
 
         });
 

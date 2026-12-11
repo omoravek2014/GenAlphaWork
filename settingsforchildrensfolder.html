@@ -15,11 +15,32 @@
         body {
             margin: 0;
             font-family: 'Trebuchet MS', Arial, sans-serif;
-            background-color: #f4faff;
+            background-color: var(--page-bg, #f4faff);
             color: #263653;
             opacity: 1;
             transform: translateY(0);
             transition: opacity 0.32s ease, transform 0.32s ease;
+        }
+
+        body.theme-light {
+            --page-bg: #f4faff;
+            --card-bg: #f4faff;
+            --hero-bg: linear-gradient(135deg, #54c8ff, #7587ff);
+            --accent: #2878e8;
+        }
+
+        body.theme-blue {
+            --page-bg: #e5f0ff;
+            --card-bg: #d7ebff;
+            --hero-bg: linear-gradient(135deg, #1765c1, #46a5ff);
+            --accent: #1765c1;
+        }
+
+        body.theme-purple {
+            --page-bg: #f5edff;
+            --card-bg: #efe3ff;
+            --hero-bg: linear-gradient(135deg, #a56aff, #7055db);
+            --accent: #8055db;
         }
 
         body.page-leaving {
@@ -48,6 +69,7 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         nav a {
@@ -66,8 +88,26 @@
             transform: translateY(-3px);
         }
 
+        .language-button {
+            border: none;
+            background: #2878e8;
+            color: white;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .language-button:hover {
+            background: #145bb5;
+            transform: translateY(-2px);
+        }
+
         .hero {
-            background: linear-gradient(135deg, #54c8ff, #7587ff);
+            background: var(--hero-bg);
             color: white;
             text-align: center;
             padding: 65px 20px;
@@ -99,7 +139,7 @@
         }
 
         .settings-container h2 {
-            color: #2878e8;
+            color: var(--accent);
             font-size: 29px;
             margin-top: 0;
         }
@@ -111,7 +151,7 @@
         }
 
         .setting-card {
-            background-color: #f4faff;
+            background-color: var(--card-bg);
             padding: 25px;
             border-radius: 17px;
             margin-top: 25px;
@@ -143,7 +183,7 @@
         }
 
         input[type="text"]:focus {
-            border-color: #2878e8;
+            border-color: var(--accent);
         }
 
         select {
@@ -159,7 +199,7 @@
         }
 
         select:focus {
-            border-color: #2878e8;
+            border-color: var(--accent);
             outline: none;
         }
 
@@ -176,7 +216,7 @@
         input[type="checkbox"] {
             width: 20px;
             height: 20px;
-            accent-color: #2878e8;
+            accent-color: var(--accent);
             cursor: pointer;
         }
 
@@ -269,6 +309,14 @@
             text-decoration: underline;
         }
 
+        body.animations-off,
+        body.animations-off *,
+        body.animations-off *::before,
+        body.animations-off *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
         @media (max-width: 650px) {
             header {
                 justify-content: center;
@@ -311,7 +359,7 @@
     </style>
 </head>
 
-<body>
+<body class="theme-light">
 
     <header>
         <div class="logo">
@@ -322,6 +370,10 @@
             <a href="./about.html" data-translate="about">About Us</a>
             <a href="./faq.html" data-translate="faq">FAQ</a>
             <a href="./loginbackend.html" data-translate="login">Log In</a>
+
+            <button type="button" class="language-button" id="languageButton">
+                🇨🇿 Čeština
+            </button>
         </nav>
     </header>
 
@@ -516,6 +568,8 @@
            LANGUAGE SYSTEM
         ========================== */
 
+        const LANGUAGE_KEY = "gawworkbooksLanguage";
+
         const translations = {
 
             en: {
@@ -535,6 +589,7 @@
                 folderNameDescription:
                     "Choose a name for your personal folder.",
                 folderNameLabel: "Folder name:",
+                folderNamePlaceholder: "My Children's Folder",
 
                 appearanceTitle: "🎨 Appearance",
                 appearanceDescription:
@@ -563,18 +618,17 @@
                     "Are you sure you want to reset all folder settings?",
                 resetSuccess: "✓ Settings have been reset.",
                 resetError: "Unable to reset settings.",
-                resetUnavailable:
-                    "Unable to reset settings in this browser."
+                languageButton: "🇨🇿 Čeština"
             },
 
             cs: {
                 about: "O nás",
-                faq: "Často kladené otázky",
-                login: "Přihlásit se",
+                faq: "Časté dotazy",
+                login: "Přihlášení",
 
                 heroTitle: "Nastavení složky ⚙️",
                 heroDescription:
-                    "Přizpůsobte si složku pro děti a upravte své preference.",
+                    "Přizpůsobte si složku pro děti a upravte své předvolby.",
 
                 manageTitle: "Správa složky",
                 manageDescription:
@@ -584,6 +638,7 @@
                 folderNameDescription:
                     "Vyberte název své osobní složky.",
                 folderNameLabel: "Název složky:",
+                folderNamePlaceholder: "Moje složka dětí",
 
                 appearanceTitle: "🎨 Vzhled",
                 appearanceDescription:
@@ -615,55 +670,150 @@
                     "✓ Nastavení bylo obnoveno.",
                 resetError:
                     "Nastavení nelze obnovit.",
-                resetUnavailable:
-                    "Nastavení nelze obnovit v tomto prohlížeči."
+                languageButton: "🇬🇧 English"
             }
 
         };
 
-        const language =
-            localStorage.getItem("gaworkbooksLanguage") || "en";
+        let currentLanguage = "en";
 
-        const currentLanguage =
-            translations[language] ? language : "en";
+        const languageButton =
+            document.getElementById("languageButton");
 
-        document.documentElement.lang = currentLanguage;
+        const folderNameInput =
+            document.getElementById("folderName");
 
-        function translatePage() {
+        function getSavedLanguage() {
 
-            document.querySelectorAll("[data-translate]").forEach(element => {
+            const urlParams = new URLSearchParams(
+                window.location.search
+            );
 
-                const key = element.dataset.translate;
+            const urlLanguage = urlParams.get("lang");
 
-                if (translations[currentLanguage][key]) {
-                    element.textContent =
-                        translations[currentLanguage][key];
+            if (urlLanguage === "cs" || urlLanguage === "en") {
+                localStorage.setItem(LANGUAGE_KEY, urlLanguage);
+                return urlLanguage;
+            }
+
+            return localStorage.getItem(LANGUAGE_KEY) === "cs"
+                ? "cs"
+                : "en";
+        }
+
+        function applyLanguage(language) {
+
+            currentLanguage = language;
+
+            const dictionary = translations[language];
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-translate]").forEach(
+                function(element) {
+
+                    const key = element.dataset.translate;
+
+                    if (dictionary[key]) {
+                        element.textContent = dictionary[key];
+                    }
+
                 }
+            );
 
-            });
+            folderNameInput.placeholder =
+                dictionary.folderNamePlaceholder;
+
+            languageButton.textContent =
+                dictionary.languageButton;
+
+            localStorage.setItem(LANGUAGE_KEY, language);
+
+            // Synchronize the language with linked pages
+
+            document.querySelectorAll("a[href]").forEach(
+                function(link) {
+
+                    const href = link.getAttribute("href");
+
+                    if (
+                        !href ||
+                        href.startsWith("#") ||
+                        href.startsWith("mailto:") ||
+                        href.startsWith("tel:")
+                    ) {
+                        return;
+                    }
+
+                    try {
+
+                        const destination = new URL(
+                            href,
+                            window.location.href
+                        );
+
+                        if (
+                            destination.origin ===
+                            window.location.origin
+                        ) {
+
+                            destination.searchParams.set(
+                                "lang",
+                                language
+                            );
+
+                            link.setAttribute(
+                                "href",
+                                destination.pathname +
+                                destination.search +
+                                destination.hash
+                            );
+
+                        }
+
+                    } catch (error) {
+                        console.error(
+                            "Could not synchronize language.",
+                            error
+                        );
+                    }
+
+                }
+            );
 
         }
 
-        function t(key) {
-            return translations[currentLanguage][key] ||
-                   translations.en[key] ||
-                   key;
-        }
+        languageButton.addEventListener("click", function() {
 
-        translatePage();
+            const newLanguage =
+                currentLanguage === "en" ? "cs" : "en";
+
+            applyLanguage(newLanguage);
+
+        });
 
 
         /* ==========================
            SETTINGS FUNCTIONALITY
         ========================== */
 
-        const folderName = document.getElementById("folderName");
-        const appearance = document.getElementById("appearance");
-        const showWelcome = document.getElementById("showWelcome");
-        const animations = document.getElementById("animations");
-        const statusMessage = document.getElementById("statusMessage");
+        const folderName =
+            document.getElementById("folderName");
 
-        const STORAGE_KEY = "gaw_children_folder_settings";
+        const appearance =
+            document.getElementById("appearance");
+
+        const showWelcome =
+            document.getElementById("showWelcome");
+
+        const animations =
+            document.getElementById("animations");
+
+        const statusMessage =
+            document.getElementById("statusMessage");
+
+        const STORAGE_KEY =
+            "gaw_children_folder_settings";
 
         const defaultSettings = {
             folderName: "My Children's Folder",
@@ -677,28 +827,33 @@
 
         function loadSettings() {
 
-            let settings = defaultSettings;
+            let settings = { ...defaultSettings };
 
             try {
 
                 const saved = localStorage.getItem(STORAGE_KEY);
 
                 if (saved) {
+
                     settings = {
                         ...defaultSettings,
                         ...JSON.parse(saved)
                     };
+
                 }
 
             } catch (error) {
 
-                settings = defaultSettings;
+                settings = { ...defaultSettings };
 
             }
 
             folderName.value = settings.folderName;
+
             appearance.value = settings.appearance;
+
             showWelcome.checked = settings.showWelcome;
+
             animations.checked = settings.animations;
 
         }
@@ -729,11 +884,13 @@
                 );
 
                 statusMessage.textContent = t("saved");
+
                 statusMessage.style.color = "#16803d";
 
             } catch (error) {
 
                 statusMessage.textContent = t("saveError");
+
                 statusMessage.style.color = "#d32f2f";
 
             }
@@ -758,7 +915,9 @@
             } catch (error) {
 
                 statusMessage.textContent = t("resetError");
+
                 statusMessage.style.color = "#d32f2f";
+
                 return;
 
             }
@@ -766,7 +925,19 @@
             loadSettings();
 
             statusMessage.textContent = t("resetSuccess");
+
             statusMessage.style.color = "#16803d";
+
+        }
+
+
+        /* Translation helper */
+
+        function t(key) {
+
+            return translations[currentLanguage][key] ||
+                   translations.en[key] ||
+                   key;
 
         }
 
@@ -786,6 +957,94 @@
         /* Load settings when page opens */
 
         loadSettings();
+
+
+        /* ==========================
+           APPLY THEME AND ANIMATIONS
+        ========================== */
+
+        function applyAppearanceAndAnimations() {
+
+            let settings = { ...defaultSettings };
+
+            try {
+
+                const saved = localStorage.getItem(STORAGE_KEY);
+
+                if (saved) {
+                    settings = {
+                        ...defaultSettings,
+                        ...JSON.parse(saved)
+                    };
+                }
+
+            } catch (error) {
+                settings = { ...defaultSettings };
+            }
+
+            const themes = ["light", "blue", "purple"];
+
+            const selectedTheme = themes.includes(settings.appearance)
+                ? settings.appearance
+                : "light";
+
+            document.body.classList.remove(
+                "theme-light",
+                "theme-blue",
+                "theme-purple"
+            );
+
+            document.body.classList.add(
+                "theme-" + selectedTheme
+            );
+
+            document.body.classList.toggle(
+                "animations-off",
+                settings.animations === false
+            );
+
+        }
+
+        // Apply selected theme when changing appearance
+
+        appearance.addEventListener("change", function() {
+
+            document.body.classList.remove(
+                "theme-light",
+                "theme-blue",
+                "theme-purple"
+            );
+
+            document.body.classList.add(
+                "theme-" + appearance.value
+            );
+
+        });
+
+        // Apply animations checkbox immediately
+
+        animations.addEventListener("change", function() {
+
+            document.body.classList.toggle(
+                "animations-off",
+                !animations.checked
+            );
+
+        });
+
+        // Update appearance after saving
+
+        document.getElementById("saveButton")
+            .addEventListener("click", applyAppearanceAndAnimations);
+
+        // Update appearance after resetting
+
+        document.getElementById("resetButton")
+            .addEventListener("click", function() {
+
+                setTimeout(applyAppearanceAndAnimations, 0);
+
+            });
 
 
         /* ==========================
@@ -823,7 +1082,8 @@
                     !href ||
                     href.startsWith('#') ||
                     (
-                        destination.pathname === window.location.pathname &&
+                        destination.pathname ===
+                        window.location.pathname &&
                         destination.hash
                     )
                 ) {
@@ -834,23 +1094,31 @@
 
                 link.classList.add('is-pressed');
 
-                document.body.classList.add('page-leaving');
+                const animationsOff =
+                    document.body.classList.contains("animations-off");
 
-                const prefersReducedMotion = window.matchMedia(
-                    '(prefers-reduced-motion: reduce)'
-                ).matches;
-
-                const delay = prefersReducedMotion ? 0 : 320;
+                if (!animationsOff) {
+                    document.body.classList.add("page-leaving");
+                }
 
                 setTimeout(function() {
 
                     window.location.assign(destination.href);
 
-                }, delay);
+                }, animationsOff ? 0 : 320);
 
             });
 
         });
+
+
+        /* ==========================
+           INITIALIZE PAGE
+        ========================== */
+
+        applyAppearanceAndAnimations();
+
+        applyLanguage(getSavedLanguage());
 
     </script>
 
