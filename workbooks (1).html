@@ -86,6 +86,160 @@ nav .current {
 }
 
 
+/* ACCOUNT NAVIGATION */
+
+.header-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.header-navigation a,
+.header-auth-button {
+    color: white;
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.header-navigation a:hover,
+.header-auth-button:hover {
+    opacity: .78;
+    text-decoration: underline;
+}
+
+.header-navigation .current {
+    border-bottom: 2px solid white;
+}
+
+.header-navigation [hidden] {
+    display: none !important;
+}
+
+/* SIGNED-IN LEARNING OVERVIEW */
+
+.personal-dashboard {
+    margin: 0 0 34px;
+    padding: 25px;
+    border: 1px solid #c9e2f8;
+    border-radius: 18px;
+    background: linear-gradient(125deg, #ffffff, #eff8ff 72%, #e8f1ff);
+    box-shadow: 0 8px 23px rgba(32, 104, 158, .08);
+}
+
+.personal-dashboard[hidden],
+.account-prompt[hidden] {
+    display: none !important;
+}
+
+.personal-dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.personal-eyebrow {
+    color: #4386bb;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.6px;
+}
+
+.personal-greeting h2 {
+    margin: 8px 0 5px;
+    color: #246da9;
+    font-size: 25px;
+}
+
+.personal-greeting p {
+    margin: 0;
+    color: #6a7f91;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.profile-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(135deg, #287bc0, #55a9df);
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 5px 13px rgba(40, 123, 192, .18);
+    transition: .2s ease;
+}
+
+.profile-view-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 17px rgba(40, 123, 192, .24);
+}
+
+.personal-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.personal-stat {
+    min-width: 0;
+    padding: 15px 12px;
+    border: 1px solid #dcecf9;
+    border-radius: 13px;
+    background: rgba(255,255,255,.92);
+    text-align: center;
+}
+
+.personal-stat strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #287bc0;
+    font-size: 25px;
+}
+
+.personal-stat span {
+    display: block;
+    color: #6c8194;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.personal-stats-note {
+    margin: 15px 0 0;
+    color: #788da0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.account-prompt {
+    margin: 0 0 34px;
+    padding: 17px 20px;
+    border: 1px dashed #a9cce9;
+    border-radius: 14px;
+    background: rgba(255,255,255,.78);
+    color: #57758e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.account-prompt a {
+    color: #287bc0;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
 /* HERO */
 
 .hero {
@@ -681,6 +835,11 @@ footer p {
 
 @media (max-width: 900px) {
 
+    .personal-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
     .workbook-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -762,10 +921,19 @@ footer p {
 
 <header>
 
-    <a class="logo">
+    <a class="logo" href="index.html">
         GenAlpha Workbooks
         <span>INTERACTIVE LEARNING</span>
     </a>
+
+    <nav class="header-navigation" aria-label="Main navigation">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="workbooks%20(1).html" class="current" data-i18n="navWorkbooks">Workbooks</a>
+        <a href="about.html" data-i18n="navAbout">About Us</a>
+        <a href="profile.html" id="profileNavLink" hidden data-i18n="navProfile">My Profile</a>
+        <a href="loginbackend.html" id="signInNavLink" data-i18n="navSignIn">Sign In</a>
+        <button type="button" class="header-auth-button" id="signOutButton" hidden data-i18n="navSignOut">Sign Out</button>
+    </nav>
 
 </header>
 
@@ -819,6 +987,46 @@ footer p {
         </div>
 
     </section>
+
+
+    <!-- PERSONAL LEARNING STATISTICS -->
+
+    <section class="personal-dashboard" id="personalDashboard" hidden aria-live="polite">
+        <div class="personal-dashboard-top">
+            <div class="personal-greeting">
+                <span class="personal-eyebrow" data-i18n="personalEyebrow">YOUR LEARNING OVERVIEW</span>
+                <h2><span data-i18n="welcomeBack">Welcome back,</span> <span id="dashboardName">Learner</span>! 👋</h2>
+                <p><span data-i18n="signedInAs">Signed in as</span> <span id="dashboardEmail"></span><span id="dashboardGradeWrap" hidden> · <span data-i18n="gradeLabel">Grade</span> <span id="dashboardGrade"></span></span></p>
+            </div>
+            <a href="profile.html" class="profile-view-button" data-i18n="viewProfile">View My Profile →</a>
+        </div>
+
+        <div class="personal-stat-grid">
+            <div class="personal-stat">
+                <strong id="accountWorkbooksCompleted">0</strong>
+                <span data-i18n="personalWorkbooks">Workbooks completed</span>
+            </div>
+            <div class="personal-stat">
+                <strong id="accountExercisesCompleted">0</strong>
+                <span data-i18n="personalExercises">Exercises completed</span>
+            </div>
+            <div class="personal-stat">
+                <strong id="accountCorrectAnswers">0</strong>
+                <span data-i18n="personalCorrect">Correct answers</span>
+            </div>
+            <div class="personal-stat">
+                <strong id="accountAccuracy">—</strong>
+                <span data-i18n="personalAccuracy">Answer accuracy</span>
+            </div>
+        </div>
+
+        <p class="personal-stats-note" data-i18n="personalStatsNote">These figures come from your account's saved learning record. They update when an exercise page records your completed answers.</p>
+    </section>
+
+    <div class="account-prompt" id="accountPrompt">
+        <span data-i18n="signInPrompt">Sign in to see your personal learning statistics and save progress to your account.</span>
+        <a href="loginbackend.html" data-i18n="signInPromptLink">Sign In</a>
+    </div>
 
 
     <!-- CATALOGUE -->
@@ -1103,7 +1311,43 @@ footer p {
 </footer>
 
 
-<script>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+/* =========================================
+   FIREBASE CONFIGURATION
+   Use the SAME Firebase project configuration as loginbackend.html.
+========================================= */
+
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID"
+};
+
+function isFirebaseConfigured() {
+    return [firebaseConfig.apiKey, firebaseConfig.authDomain, firebaseConfig.projectId, firebaseConfig.appId]
+        .every(value => typeof value === "string" && value.trim() && !value.includes("YOUR_"));
+}
+
+let auth = null;
+let db = null;
+let firebaseReady = false;
+
+if (isFirebaseConfigured()) {
+    try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        firebaseReady = true;
+    } catch (error) {
+        console.error("Firebase could not be initialized:", error);
+    }
+}
 
 /* =========================================
    1. TRANSLATIONS
@@ -1120,6 +1364,21 @@ const translations = {
         navAbout: "About Us",
         navFAQ: "FAQ",
         navFeedback: "Feedback",
+        navProfile: "My Profile",
+        navSignIn: "Sign In",
+        navSignOut: "Sign Out",
+
+        personalEyebrow: "YOUR LEARNING OVERVIEW",
+        welcomeBack: "Welcome back,",
+        signedInAs: "Signed in as",
+        viewProfile: "View My Profile →",
+        personalWorkbooks: "Workbooks completed",
+        personalExercises: "Exercises completed",
+        personalCorrect: "Correct answers",
+        personalAccuracy: "Answer accuracy",
+        personalStatsNote: "These figures come from your account's saved learning record. They update when an exercise page records your completed answers.",
+        signInPrompt: "Sign in to see your personal learning statistics and save progress to your account. ",
+        signInPromptLink: "Sign In",
 
         heroLabel: "GENALPHA WORKBOOK COLLECTION",
         heroTitle: "Find Your Next Workbook!",
@@ -1247,6 +1506,21 @@ const translations = {
         navAbout: "O nás",
         navFAQ: "Časté dotazy",
         navFeedback: "Zpětná vazba",
+        navProfile: "Můj profil",
+        navSignIn: "Přihlásit se",
+        navSignOut: "Odhlásit se",
+
+        personalEyebrow: "PŘEHLED TVÉHO VZDĚLÁVÁNÍ",
+        welcomeBack: "Vítej zpět,",
+        signedInAs: "Přihlášený účet:",
+        viewProfile: "Zobrazit můj profil →",
+        personalWorkbooks: "Dokončené pracovní sešity",
+        personalExercises: "Vyřešené úlohy",
+        personalCorrect: "Správné odpovědi",
+        personalAccuracy: "Úspěšnost odpovědí",
+        personalStatsNote: "Tyto údaje pocházejí z uložených vzdělávacích záznamů tvého účtu. Aktualizují se, když stránka s úlohami uloží dokončené odpovědi.",
+        signInPrompt: "Přihlas se a zobraz své vzdělávací statistiky a ukládej svůj pokrok ke svému účtu. ",
+        signInPromptLink: "Přihlásit se",
 
         heroLabel: "KOLEKCE PRACOVNÍCH SEŠITŮ GENALPHA",
         heroTitle: "Najděte si svůj pracovní sešit!",
@@ -1994,6 +2268,9 @@ function resetFilters() {
 document.getElementById("resetFilters")
     .addEventListener("click", resetFilters);
 
+// The empty-results button uses an inline onclick attribute.
+window.resetFilters = resetFilters;
+
 
 /* =========================================
    17. INITIALIZE PAGE
@@ -2012,6 +2289,151 @@ function initializePage() {
 }
 
 initializePage();
+
+
+/* =========================================
+   18. FIREBASE ACCOUNT + LIVE LEARNING STATS
+========================================= */
+
+const personalDashboard = document.getElementById("personalDashboard");
+const accountPrompt = document.getElementById("accountPrompt");
+const profileNavLink = document.getElementById("profileNavLink");
+const signInNavLink = document.getElementById("signInNavLink");
+const signOutButton = document.getElementById("signOutButton");
+let stopStatsListener = null;
+
+function formatStat(value) {
+    const number = Number(value);
+    return Number.isFinite(number) && number >= 0
+        ? Math.floor(number).toLocaleString(currentLanguage === "cs" ? "cs-CZ" : "en-US")
+        : "0";
+}
+
+function getGradeNumber(gradeValue) {
+    if (typeof gradeValue === "number" && gradeValue >= 1 && gradeValue <= 9) {
+        return Math.floor(gradeValue);
+    }
+    const match = String(gradeValue ?? "").match(/[1-9]/);
+    return match ? Number(match[0]) : null;
+}
+
+function showAccountStats(user, profileData = {}) {
+    const nestedProfile = profileData.profile && typeof profileData.profile === "object"
+        ? profileData.profile
+        : {};
+
+    const displayName =
+        profileData.displayName || nestedProfile.displayName ||
+        profileData.username || nestedProfile.username ||
+        user.displayName || (user.email ? user.email.split("@")[0] : "Learner");
+
+    document.getElementById("dashboardName").textContent = String(displayName).slice(0, 60);
+    document.getElementById("dashboardEmail").textContent = user.email || "";
+
+    const gradeValue = profileData.grade ?? nestedProfile.grade ?? "";
+    const gradeNumber = getGradeNumber(gradeValue);
+    const gradeWrap = document.getElementById("dashboardGradeWrap");
+    const gradeOutput = document.getElementById("dashboardGrade");
+
+    if (gradeNumber) {
+        gradeOutput.textContent = translations[currentLanguage].grades[gradeNumber - 1];
+        gradeWrap.hidden = false;
+    } else {
+        gradeWrap.hidden = true;
+        gradeOutput.textContent = "";
+    }
+
+    const stats = profileData.stats && typeof profileData.stats === "object"
+        ? profileData.stats
+        : profileData;
+
+    const workbooksCompleted = Number(stats.workbooksCompleted ?? 0);
+    const exercisesCompleted = Number(stats.exercisesCompleted ?? 0);
+    const correctAnswers = Number(stats.correctAnswers ?? 0);
+    const questionsAnswered = Number(stats.questionsAnswered ?? stats.totalQuestionsAnswered ?? 0);
+
+    document.getElementById("accountWorkbooksCompleted").textContent = formatStat(workbooksCompleted);
+    document.getElementById("accountExercisesCompleted").textContent = formatStat(exercisesCompleted);
+    document.getElementById("accountCorrectAnswers").textContent = formatStat(correctAnswers);
+    document.getElementById("accountAccuracy").textContent = questionsAnswered > 0 && correctAnswers >= 0
+        ? `${Math.min(100, Math.round((correctAnswers / questionsAnswered) * 100))}%`
+        : "—";
+}
+
+function showSignedOutState() {
+    personalDashboard.hidden = true;
+    accountPrompt.hidden = false;
+    profileNavLink.hidden = true;
+    signInNavLink.hidden = false;
+    signOutButton.hidden = true;
+
+    if (stopStatsListener) {
+        stopStatsListener();
+        stopStatsListener = null;
+    }
+}
+
+function showFirebaseSetupMessage() {
+    accountPrompt.hidden = false;
+    personalDashboard.hidden = true;
+    const prompt = accountPrompt.querySelector("[data-i18n='signInPrompt']");
+    if (prompt) {
+        prompt.textContent = currentLanguage === "cs"
+            ? "Firebase zatím není nakonfigurován. Doplň stejné údaje Firebase jako na přihlašovací stránce."
+            : "Firebase is not configured yet. Add the same Firebase project settings used on the sign-in page.";
+    }
+}
+
+if (firebaseReady) {
+    onAuthStateChanged(auth, user => {
+        if (stopStatsListener) {
+            stopStatsListener();
+            stopStatsListener = null;
+        }
+
+        if (!user) {
+            showSignedOutState();
+            return;
+        }
+
+        accountPrompt.hidden = true;
+        personalDashboard.hidden = false;
+        profileNavLink.hidden = false;
+        signInNavLink.hidden = true;
+        signOutButton.hidden = false;
+
+        // Show account identity immediately, then replace defaults with the Firestore record.
+        showAccountStats(user, {});
+
+        stopStatsListener = onSnapshot(
+            doc(db, "users", user.uid),
+            snapshot => {
+                showAccountStats(user, snapshot.exists() ? snapshot.data() : {});
+            },
+            error => {
+                console.error("Could not load learning statistics:", error);
+                const note = document.querySelector(".personal-stats-note");
+                if (note) {
+                    note.textContent = currentLanguage === "cs"
+                        ? "Statistiky se nepodařilo načíst. Zkontroluj nastavení Firestore a jeho bezpečnostní pravidla."
+                        : "Your statistics could not be loaded. Check your Firestore setup and security rules.";
+                }
+            }
+        );
+    });
+} else {
+    showFirebaseSetupMessage();
+}
+
+signOutButton.addEventListener("click", async () => {
+    if (!auth) return;
+    try {
+        await signOut(auth);
+    } catch (error) {
+        console.error("Sign-out failed:", error);
+        alert(currentLanguage === "cs" ? "Odhlášení se nezdařilo." : "Could not sign out. Please try again.");
+    }
+});
 
 </script>
 

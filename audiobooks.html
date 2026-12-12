@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2878e8">
+<meta name="description" content="Explore GenAlpha Workbooks Audiobooks. Discover educational audio resources for learning.">
+
+<title>GenAlpha Workbooks | Audiobooks</title>
+
+<style>
+
+:root {
+    --blue: #2878e8;
+    --blue-dark: #1759b7;
+    --blue-soft: #e8f4ff;
+    --background: #f4faff;
+    --ink: #263653;
+    --muted: #718198;
+    --yellow: #ffdc58;
+    --green: #16a34a;
+    --shadow: 0 12px 30px rgba(39,101,178,.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 5% 5%, rgba(84,200,255,.13), transparent 25rem),
+        radial-gradient(circle at 95% 30%, rgba(117,135,255,.10), transparent 25rem),
+        var(--background);
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+body.page-leaving {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(40,120,232,.5);
+    outline-offset: 3px;
+}
+
+/* HEADER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px clamp(18px,4vw,58px);
+    background: rgba(255,255,255,.95);
+    border-bottom: 1px solid #dceafa;
+    box-shadow: 0 5px 22px rgba(36,76,130,.06);
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--blue);
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(145deg,#55c8ff,#6388f4);
+    color: white;
+    font-size: 23px;
+    transform: rotate(-5deg);
+    box-shadow: 0 7px 17px rgba(67,143,235,.25);
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.primary-nav {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.primary-nav a {
+    padding: 10px 12px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.primary-nav a:hover,
+.primary-nav a.active {
+    color: var(--blue);
+    background: #edf6ff;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#languageSelector {
+    min-height: 40px;
+    padding: 9px;
+    border: 1px solid #c9ddf5;
+    border-radius: 11px;
+    background: white;
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.header-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.header-button:hover {
+    transform: translateY(-3px);
+}
+
+.open-button {
+    color: white;
+    background: linear-gradient(135deg,#2878e8,#6388f4);
+    box-shadow: 0 6px 15px rgba(40,120,232,.2);
+}
+
+.profile-button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #dcecff;
+    border-radius: 50%;
+    color: var(--blue);
+    background: white;
+    font-size: 19px;
+}
+
+/* GENERAL LAYOUT */
+
+.container {
+    width: min(1320px, calc(100% - 40px));
+    margin: auto;
+}
+
+section {
+    margin-bottom: 65px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 0;
+    color: #223b64;
+    font-size: clamp(26px,3vw,37px);
+    letter-spacing: -.8px;
+}
+
+.section-description {
+    margin: 10px 0 25px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 30px;
+    min-height: 340px;
+    margin: 35px auto 65px;
+    padding: 45px clamp(25px,5vw,65px);
+    overflow: hidden;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(125deg,#328de9,#657ff0 65%,#8b8cf4);
+    box-shadow: 0 17px 37px rgba(66,116,211,.2);
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+}
+
+.hero::before {
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    top: -220px;
+}
+
+.hero::after {
+    width: 300px;
+    height: 300px;
+    right: -40px;
+    bottom: -220px;
+}
+
+.hero-label {
+    display: inline-block;
+    margin-bottom: 17px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 10px;
+    background: rgba(255,255,255,.13);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+}
+
+.hero h1 {
+    max-width: 600px;
+    margin: 0;
+    font-size: clamp(36px,5vw,58px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+}
+
+.hero p {
+    max-width: 520px;
+    margin: 18px 0 25px;
+    color: rgba(255,255,255,.88);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 21px;
+    border-radius: 13px;
+    color: #263653;
+    background: var(--yellow);
+    font-size: 13px;
+    font-weight: 900;
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    transition: .25s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+    background: #ffce35;
+}
+
+.hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 220px;
+}
+
+.headphones {
+    display: grid;
+    place-items: center;
+    width: 165px;
+    height: 165px;
+    border: 2px solid rgba(255,255,255,.7);
+    border-radius: 42px;
+    background: rgba(255,255,255,.17);
+    box-shadow: 0 15px 35px rgba(30,54,130,.2);
+    font-size: 85px;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.hero-star {
+    position: absolute;
+    color: #ffe58b;
+    font-size: 29px;
+    animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.hero-star.one {
+    top: 15%;
+    left: 12%;
+}
+
+.hero-star.two {
+    right: 12%;
+    bottom: 17%;
+    animation-delay: .8s;
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+@keyframes sparkle {
+    0%,100% { transform: scale(.8); opacity: .7; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* FEATURED AUDIOBOOK */
+
+.featured-card {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 25px;
+    border: 1px solid #dceafa;
+    border-radius: 24px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: .25s;
+}
+
+.featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(39,101,178,.14);
+}
+
+.featured-cover {
+    display: grid;
+    place-items: center;
+    min-height: 190px;
+    border-radius: 17px;
+    background: linear-gradient(145deg,#2878e8,#765be5);
+    color: white;
+    font-size: 70px;
+    box-shadow: 6px 8px 0 rgba(37,79,132,.12);
+}
+
+.featured-content h3 {
+    margin: 9px 0;
+    color: #2b456b;
+    font-size: 25px;
+}
+
+.featured-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.featured-tag {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: #087c52;
+    background: #d8f8e9;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .8px;
+}
+
+/* SEARCH AND FILTERS */
+
+.filter-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 23px;
+    padding: 17px;
+    border: 1px solid #dceafa;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 6px 20px rgba(39,101,178,.05);
+}
+
+.search-box {
+    flex: 1 1 220px;
+}
+
+.search-box input,
+.filter-panel select {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #d6e6f8;
+    border-radius: 11px;
+    color: var(--ink);
+    background: #fbfdff;
+    font-size: 12px;
+}
+
+.filter-panel select {
+    width: auto;
+    min-width: 155px;
+}
+
+.filter-button {
+    min-height: 43px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 11px;
+    color: white;
+    background: var(--blue);
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filter-button:hover {
+    background: var(--blue-dark);
+}
+
+/* AUDIOBOOK GRID */
+
+.audiobook-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 19px;
+}
+
+.audiobook-card {
+    position: relative;
+    padding: 17px;
+    border: 1px solid #e0edfb;
+    border-radius: 21px;
+    background: white;
+    box-shadow: 0 7px 22px rgba(38,96,165,.06);
+    transition: transform .25s, box-shadow .25s;
+    animation: cardAppear .5s ease both;
+}
+
+.audiobook-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 17px 32px rgba(38,96,165,.13);
+}
+
+.audiobook-card[hidden] {
+    display: none;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.audio-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 155px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    border-radius: 15px;
+    color: white;
+    font-size: 55px;
+}
+
+.audio-art::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+}
+
+.audio-art span {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 6px 7px rgba(0,0,0,.15));
+}
+
+.art-math { background: linear-gradient(145deg,#18a9a2,#176a9b); }
+.art-english { background: linear-gradient(145deg,#ff9a67,#e45b82); }
+.art-science { background: linear-gradient(145deg,#765be5,#4838a7); }
+.art-history { background: linear-gradient(145deg,#e7a64e,#ce6c42); }
+.art-reading { background: linear-gradient(145deg,#42b883,#187d75); }
+.art-general { background: linear-gradient(145deg,#4c9bed,#6674dd); }
+
+.trending-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    color: #087c52;
+    background: #d8f8e9;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.audio-grade {
+    color: #7b8ba2;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .9px;
+    text-transform: uppercase;
+}
+
+.audiobook-card h3 {
+    margin: 7px 0;
+    color: #2b456b;
+    font-size: 17px;
+}
+
+.audiobook-card p {
+    min-height: 48px;
+    margin: 0 0 13px;
+    color: #78879b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.audio-player {
+    width: 100%;
+    height: 38px;
+    margin: 5px 0 10px;
+}
+
+.audio-note {
+    display: block;
+    margin-bottom: 8px;
+    color: #8795a8;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* AUDIOBOOK CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 14px;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 90px;
+    padding: 15px;
+    border: 1px solid #e0edfb;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 6px 18px rgba(38,96,165,.05);
+    transition: .2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    border-color: #9dc9f7;
+    box-shadow: var(--shadow);
+}
+
+.category-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #edf6ff;
+    font-size: 22px;
+}
+
+.category-card strong {
+    color: #345274;
+    font-size: 12px;
+}
+
+.category-card small {
+    display: block;
+    margin-top: 5px;
+    color: #8795a8;
+    font-size: 9px;
+}
+
+/* INSPIRATION */
+
+.inspiration {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 25px;
+    border: 1px solid #f3e5a9;
+    border-radius: 22px;
+    background: linear-gradient(120deg,#fff9dc,#fffdf2);
+}
+
+.inspiration-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: #fff0ae;
+    font-size: 26px;
+}
+
+.inspiration small {
+    color: #9a7415;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.inspiration p {
+    margin: 7px 0 0;
+    color: #5b5236;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+/* EMPTY SEARCH */
+
+.empty-message {
+    display: none;
+    padding: 30px;
+    border: 1px dashed #b9d4f1;
+    border-radius: 17px;
+    color: var(--muted);
+    background: white;
+    text-align: center;
+    font-size: 13px;
+}
+
+.empty-message.visible {
+    display: block;
+}
+
+/* FOOTER */
+
+.site-footer {
+    padding: 38px 20px 27px;
+    color: white;
+    background: #263653;
+    text-align: center;
+}
+
+.footer-brand {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.footer-copy {
+    max-width: 530px;
+    margin: auto;
+    color: #c9d7e9;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.footer-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.report-button,
+.feedback-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 11px 17px;
+    border-radius: 11px;
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.report-button { background: #080b11; }
+.feedback-button { background: var(--green); }
+
+.report-button:hover,
+.feedback-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+.footer-motto {
+    margin: 0 0 8px;
+    color: #e8f2ff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.copyright {
+    color: #aebed2;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+    .audiobook-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px) {
+    .site-header {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-right {
+        justify-content: space-between;
+    }
+
+    .primary-nav {
+        justify-content: space-between;
+    }
+
+    .primary-nav a {
+        padding: 9px 7px;
+        font-size: 11px;
+    }
+
+    .header-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr 42px;
+    }
+
+    #languageSelector {
+        grid-column: 1/-1;
+        width: 100%;
+    }
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+    }
+
+    .hero-art {
+        min-height: 170px;
+    }
+
+    .headphones {
+        width: 125px;
+        height: 125px;
+        font-size: 65px;
+    }
+
+    .featured-card {
+        grid-template-columns: 110px 1fr;
+        gap: 16px;
+        padding: 17px;
+    }
+
+    .featured-cover {
+        min-height: 150px;
+        font-size: 45px;
+    }
+
+    .featured-content h3 {
+        font-size: 19px;
+    }
+}
+
+@media(max-width:480px) {
+    .audiobook-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-box {
+        grid-column: 1/-1;
+    }
+
+    .filter-panel select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-cover {
+        min-height: 150px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+    <a href="./index.html" class="brand">
+        <span class="brand-mark">📚</span>
+        <span class="brand-name">GenAlpha Audiobooks</span>
+    </a>
+
+    <div class="header-right">
+
+        <div class="header-actions">
+
+            <a href="./audiobookcenter.html" class="header-button open-button" data-translate="openWorkbooks">
+                📖 Get More Audiobooks
+            </a>
+
+        </div>
+
+           <div class="header-right">
+
+        <div class="header-actions">
+
+            <a href="./index.html" class="header-button open-button" data-translate="openWorkbooks">
+               Back
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div>
+
+            <span class="hero-label" data-translate="heroLabel">
+                🎧 LISTEN • LEARN • DISCOVER
+            </span>
+
+            <h1 data-translate="heroTitle">
+                Learning sounds better with audiobooks.
+            </h1>
+
+            <p data-translate="heroDescription">
+                Discover a new way to learn! Explore educational audiobooks,
+                listen to interesting topics and make learning part of your everyday life.
+            </p>
+
+            <a href="#trending" class="hero-button" data-translate="heroButton">
+                🎧 Explore Audiobooks →
+            </a>
+
+        </div>
+
+        <div class="hero-art">
+
+            <span class="hero-star one">✦</span>
+            <div class="headphones">🎧</div>
+            <span class="hero-star two">✦</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED -->
+
+    <section>
+
+        <span class="eyebrow" data-translate="featuredEyebrow">
+            ✨ EDITOR'S PICK
+        </span>
+
+        <h2 class="section-title" data-translate="featuredTitle">
+            Featured Audiobook
+        </h2>
+
+        <p class="section-description" data-translate="featuredDescription">
+            A special selection to get your learning journey started.
+        </p>
+
+        <div class="featured-card">
+
+            <div class="featured-cover">
+                🌍
+            </div>
+
+            <div class="featured-content">
+
+                <span class="featured-tag" data-translate="featuredTag">
+                    FEATURED
+                </span>
+
+                <h3 data-translate="featuredBook">
+                    Discover Our World
+                </h3>
+
+                <p data-translate="featuredText">
+                    Explore geography, nature and the fascinating world
+                    around us through educational listening.
+                </p>
+
+                <span class="audio-note" data-translate="featuredNote">
+                    Audio coming soon. Add your audiobook file to enable playback.
+                </span>
+
+                <audio class="audio-player" controls preload="none" aria-label="Discover Our World audiobook">
+                    <source src="./audio/discover-our-world.mp3" type="audio/mpeg">
+                    Your browser does not support audio playback.
+                </audio>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRENDING -->
+
+    <section id="trending">
+
+        <span class="eyebrow" data-translate="trendingEyebrow">
+            🔥 WHAT'S POPULAR
+        </span>
+
+        <h2 class="section-title" data-translate="trendingTitle">
+            Trending Audiobooks
+        </h2>
+
+        <p class="section-description" data-translate="trendingDescription">
+            Explore popular educational audio content.
+        </p>
+
+
+        <!-- FILTERS -->
+
+        <div class="filter-panel">
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔎 Search audiobooks..."
+                    data-placeholder="searchPlaceholder"
+                    aria-label="Search audiobooks">
+            </div>
+
+            <select id="gradeFilter" aria-label="Filter by grade">
+                <option value="all" data-translate="allGrades">All grades</option>
+                <option value="1">1st Grade</option>
+                <option value="2">2nd Grade</option>
+                <option value="3">3rd Grade</option>
+                <option value="4">4th Grade</option>
+                <option value="5">5th Grade</option>
+                <option value="6">6th Grade</option>
+                <option value="7">7th Grade</option>
+                <option value="8">8th Grade</option>
+                <option value="9">9th Grade</option>
+            </select>
+
+            <select id="subjectFilter" aria-label="Filter by subject">
+                <option value="all" data-translate="allSubjects">All subjects</option>
+                <option value="math">Mathematics</option>
+                <option value="english">English</option>
+                <option value="science">Science</option>
+                <option value="history">History</option>
+                <option value="reading">Reading</option>
+            </select>
+
+            <button class="filter-button" id="resetFilters" data-translate="resetButton">
+                Reset
+            </button>
+
+        </div>
+
+
+        <!-- AUDIOBOOK CARDS -->
+
+        <div class="audiobook-grid" id="audiobookGrid">
+
+
+            <article class="audiobook-card" data-grade="6" data-subject="math">
+
+                <div class="audio-art art-math">
+                    <span>🔢</span>
+                    <span class="trending-tag" data-translate="trendingTag">TRENDING</span>
+                </div>
+
+                <span class="audio-grade" data-translate="grade6">GRADE 6</span>
+
+                <h3 data-translate="mathBook">The World of Mathematics</h3>
+
+                <p data-translate="mathDescription">
+                    Discover numbers, calculations and mathematical ideas.
+                </p>
+
+                <audio class="audio-player" controls preload="none">
+                    <source src="./audio/mathematics.mp3" type="audio/mpeg">
+                </audio>
+
+                <small class="audio-note" data-translate="audioPlaceholder">
+                    Add your MP3 file to enable playback.
+                </small>
+
+            </article>
+
+
+            <article class="audiobook-card" data-grade="7" data-subject="english">
+
+                <div class="audio-art art-english">
+                    <span>📖</span>
+                </div>
+
+                <span class="audio-grade" data-translate="grade7">GRADE 7</span>
+
+                <h3 data-translate="englishBook">English Adventures</h3>
+
+                <p data-translate="englishDescription">
+                    Improve vocabulary, grammar and reading comprehension.
+                </p>
+
+                <audio class="audio-player" controls preload="none">
+                    <source src="./audio/english-adventures.mp3" type="audio/mpeg">
+                </audio>
+
+                <small class="audio-note" data-translate="audioPlaceholder">
+                    Add your MP3 file to enable playback.
+                </small>
+
+            </article>
+
+
+            <article class="audiobook-card" data-grade="8" data-subject="science">
+
+                <div class="audio-art art-science">
+                    <span>🔬</span>
+                </div>
+
+                <span class="audio-grade" data-translate="grade8">GRADE 8</span>
+
+                <h3 data-translate="scienceBook">Science Explained</h3>
+
+                <p data-translate="scienceDescription">
+                    Learn about experiments, nature and scientific discoveries.
+                </p>
+
+                <audio class="audio-player" controls preload="none">
+                    <source src="./audio/science-explained.mp3" type="audio/mpeg">
+                </audio>
+
+                <small class="audio-note" data-translate="audioPlaceholder">
+                    Add your MP3 file to enable playback.
+                </small>
+
+            </article>
+
+
+            <article class="audiobook-card" data-grade="5" data-subject="history">
+
+                <div class="audio-art art-history">
+                    <span>🏛️</span>
+                </div>
+
+                <span class="audio-grade" data-translate="grade5">GRADE 5</span>
+
+                <h3 data-translate="historyBook">History Through Time</h3>
+
+                <p data-translate="historyDescription">
+                    Travel through different historical periods and events.
+                </p>
+
+                <audio class="audio-player" controls preload="none">
+                    <source src="./audio/history-through-time.mp3" type="audio/mpeg">
+                </audio>
+
+                <small class="audio-note" data-translate="audioPlaceholder">
+                    Add your MP3 file to enable playback.
+                </small>
+
+            </article>
+
+
+            <article class="audiobook-card" data-grade="3" data-subject="reading">
+
+                <div class="audio-art art-reading">
+                    <span>📚</span>
+                    <span class="trending-tag" data-translate="popularTag">POPULAR</span>
+                </div>
+
+                <span class="audio-grade" data-translate="grade3">GRADE 3</span>
+
+                <h3 data-translate="readingBook">Reading Adventures</h3>
+
+                <p data-translate="readingDescription">
+                    Enjoy stories and improve your reading skills.
+                </p>
+
+                <audio class="audio-player" controls preload="none">
+                    <source src="./audio/reading-adventures.mp3" type="audio/mpeg">
+                </audio>
+
+                <small class="audio-note" data-translate="audioPlaceholder">
+                    Add your MP3 file to enable playback.
+                </small>
+
+            </article>
+
+
+            <article class="audiobook-card" data-grade="9" data-subject="science">
+
+                <div class="audio-art art-general">
+                    <span>🌌</span>
+                </div>
+
+                <span class="audio-grade" data-translate="grade9">GRADE 9</span>
+
+                <h3 data-translate="universeBook">Exploring the Universe</h3>
+
+                <p data-translate="universeDescription">
+                    Discover planets, stars, galaxies and space exploration.
+                </p>
+
+                <audio class="audio-player" controls preload="none">
+                    <source src="./audio/exploring-the-universe.mp3" type="audio/mpeg">
+                </audio>
+
+                <small class="audio-note" data-translate="audioPlaceholder">
+                    Add your MP3 file to enable playback.
+                </small>
+
+            </article>
+
+        </div>
+
+        <div class="empty-message" id="emptyMessage" data-translate="emptyMessage">
+            No audiobooks match your search. Try another category!
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section>
+
+        <span class="eyebrow" data-translate="categoriesEyebrow">
+            📚 FIND YOUR SUBJECT
+        </span>
+
+        <h2 class="section-title" data-translate="categoriesTitle">
+            Explore Audiobook Categories
+        </h2>
+
+        <p class="section-description" data-translate="categoriesDescription">
+            Choose a subject and discover something new.
+        </p>
+
+        <div class="category-grid">
+
+            <a href="#trending" class="category-card" data-category="math">
+                <span class="category-icon">🔢</span>
+                <span>
+                    <strong data-translate="mathCategory">Mathematics</strong>
+                    <small data-translate="mathCategorySmall">Numbers and calculations</small>
+                </span>
+            </a>
+
+            <a href="#trending" class="category-card" data-category="english">
+                <span class="category-icon">📖</span>
+                <span>
+                    <strong data-translate="englishCategory">English</strong>
+                    <small data-translate="englishCategorySmall">Language and vocabulary</small>
+                </span>
+            </a>
+
+            <a href="#trending" class="category-card" data-category="science">
+                <span class="category-icon">🔬</span>
+                <span>
+                    <strong data-translate="scienceCategory">Science</strong>
+                    <small data-translate="scienceCategorySmall">Explore discoveries</small>
+                </span>
+            </a>
+
+            <a href="#trending" class="category-card" data-category="history">
+                <span class="category-icon">🏛️</span>
+                <span>
+                    <strong data-translate="historyCategory">History</strong>
+                    <small data-translate="historyCategorySmall">Discover the past</small>
+                </span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INSPIRATION -->
+
+    <section>
+
+        <div class="inspiration">
+
+            <div class="inspiration-icon">💡</div>
+
+            <div>
+                <small data-translate="inspirationLabel">A LITTLE INSPIRATION</small>
+
+                <p data-translate="inspirationText">
+                    Every new thing you learn is another step towards achieving something great.
+                </p>
+            </div>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <h2 class="footer-brand">📚 GenAlpha Audiobooks</h2>
+
+    <p class="footer-copy" data-translate="footerDescription">
+        Making learning more accessible, interesting and inspiring for everyone.
+    </p>
+
+    <p class="footer-motto">Learn • Listen• Discover</p>
+
+    <p class="copyright">
+        © 2026 GenAlpha Audiobooks. All rights reserved.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* LANGUAGE SYSTEM */
+
+const translations = {
+
+en: {
+
+    heroLabel:"🎧 LISTEN • LEARN • DISCOVER",
+    heroTitle:"Learning sounds better with audiobooks.",
+    heroDescription:"Discover a new way to learn! Explore educational audiobooks, listen to interesting topics and make learning part of your everyday life.",
+    heroButton:"🎧 Explore Audiobooks →",
+
+    featuredEyebrow:"✨ EDITOR'S PICK",
+    featuredTitle:"Featured Audiobook",
+    featuredDescription:"A special selection to get your learning journey started.",
+    featuredTag:"FEATURED",
+    featuredBook:"Discover Our World",
+    featuredText:"Explore geography, nature and the fascinating world around us through educational listening.",
+    featuredNote:"Audio coming soon. Add your audiobook file to enable playback.",
+
+    trendingEyebrow:"🔥 WHAT'S POPULAR",
+    trendingTitle:"Trending Audiobooks",
+    trendingDescription:"Explore popular educational audio content.",
+
+    searchPlaceholder:"🔎 Search audiobooks...",
+    allGrades:"All grades",
+    allSubjects:"All subjects",
+    resetButton:"Reset",
+
+    trendingTag:"TRENDING",
+    popularTag:"POPULAR",
+
+    grade3:"GRADE 3",
+    grade5:"GRADE 5",
+    grade6:"GRADE 6",
+    grade7:"GRADE 7",
+    grade8:"GRADE 8",
+    grade9:"GRADE 9",
+
+    mathBook:"The World of Mathematics",
+    mathDescription:"Discover numbers, calculations and mathematical ideas.",
+
+    englishBook:"English Adventures",
+    englishDescription:"Improve vocabulary, grammar and reading comprehension.",
+
+    scienceBook:"Science Explained",
+    scienceDescription:"Learn about experiments, nature and scientific discoveries.",
+
+    historyBook:"History Through Time",
+    historyDescription:"Travel through different historical periods and events.",
+
+    readingBook:"Reading Adventures",
+    readingDescription:"Enjoy stories and improve your reading skills.",
+
+    universeBook:"Exploring the Universe",
+    universeDescription:"Discover planets, stars, galaxies and space exploration.",
+
+    audioPlaceholder:"Add your MP3 file to enable playback.",
+
+    emptyMessage:"No audiobooks match your search. Try another category!",
+
+    categoriesEyebrow:"📚 FIND YOUR SUBJECT",
+    categoriesTitle:"Explore Audiobook Categories",
+    categoriesDescription:"Choose a subject and discover something new.",
+
+    mathCategory:"Mathematics",
+    mathCategorySmall:"Numbers and calculations",
+
+    englishCategory:"English",
+    englishCategorySmall:"Language and vocabulary",
+
+    scienceCategory:"Science",
+    scienceCategorySmall:"Explore discoveries",
+
+    historyCategory:"History",
+    historyCategorySmall:"Discover the past",
+
+    inspirationLabel:"A LITTLE INSPIRATION",
+    inspirationText:"Every new thing you learn is another step towards achieving something great.",
+
+    reportButton:"🏴 Report",
+    feedbackButton:"💬 Send Feedback",
+    footerDescription:"Making learning more accessible, interesting and inspiring for everyone."
+},
+
+cs: {
+
+    heroLabel:"🎧 POSLOUCHEJ • UČ SE • OBJEVUJ",
+    heroTitle:"Učení zní lépe s audioknihami.",
+    heroDescription:"Objev nový způsob učení! Prozkoumej vzdělávací audioknihy, poslouchej zajímavá témata a začleň učení do každodenního života.",
+    heroButton:"🎧 Prozkoumat audioknihy →",
+
+    featuredEyebrow:"✨ VÝBĚR REDAKCE",
+    featuredTitle:"Doporučená audiokniha",
+    featuredDescription:"Speciální výběr, který ti pomůže začít tvoji vzdělávací cestu.",
+    featuredTag:"DOPORUČUJEME",
+    featuredBook:"Objev náš svět",
+    featuredText:"Poznávej geografii, přírodu a fascinující svět kolem nás prostřednictvím vzdělávacího poslechu.",
+    featuredNote:"Zvuk bude brzy k dispozici. Přidej soubor audioknihy pro přehrávání.",
+
+    trendingEyebrow:"🔥 CO JE POPULÁRNÍ",
+    trendingTitle:"Trendy audioknihy",
+    trendingDescription:"Prozkoumej oblíbený vzdělávací audio obsah.",
+
+    searchPlaceholder:"🔎 Hledat audioknihy...",
+    allGrades:"Všechny ročníky",
+    allSubjects:"Všechny předměty",
+    resetButton:"Resetovat",
+
+    trendingTag:"TRENDY",
+    popularTag:"OBLÍBENÉ",
+
+    grade3:"3. TŘÍDA",
+    grade5:"5. TŘÍDA",
+    grade6:"6. TŘÍDA",
+    grade7:"7. TŘÍDA",
+    grade8:"8. TŘÍDA",
+    grade9:"9. TŘÍDA",
+
+    mathBook:"Svět matematiky",
+    mathDescription:"Objevuj čísla, výpočty a matematické myšlenky.",
+
+    englishBook:"Anglická dobrodružství",
+    englishDescription:"Zlepši si slovní zásobu, gramatiku a porozumění textu.",
+
+    scienceBook:"Věda jednoduše",
+    scienceDescription:"Uč se o experimentech, přírodě a vědeckých objevech.",
+
+    historyBook:"Historie v průběhu času",
+    historyDescription:"Vydej se na cestu různými historickými obdobími a událostmi.",
+
+    readingBook:"Čtenářská dobrodružství",
+    readingDescription:"Užívej si příběhy a zlepšuj své čtenářské dovednosti.",
+
+    universeBook:"Objevování vesmíru",
+    universeDescription:"Poznávej planety, hvězdy, galaxie a průzkum vesmíru.",
+
+    audioPlaceholder:"Přidej soubor MP3 pro zapnutí přehrávání.",
+
+    emptyMessage:"Žádné audioknihy neodpovídají hledání. Zkus jinou kategorii!",
+
+    categoriesEyebrow:"📚 NAJDI SI SVŮJ PŘEDMĚT",
+    categoriesTitle:"Prozkoumej kategorie audioknih",
+    categoriesDescription:"Vyber si předmět a objev něco nového.",
+
+    mathCategory:"Matematika",
+    mathCategorySmall:"Čísla a výpočty",
+
+    englishCategory:"Angličtina",
+    englishCategorySmall:"Jazyk a slovní zásoba",
+
+    scienceCategory:"Přírodní vědy",
+    scienceCategorySmall:"Objevuj nové poznatky",
+
+    historyCategory:"Dějepis",
+    historyCategorySmall:"Poznávej minulost",
+
+    inspirationLabel:"TROCHA INSPIRACE",
+    inspirationText:"Každá nová věc, kterou se naučíš, je dalším krokem k dosažení něčeho skvělého.",
+
+    reportButton:"🏴 Nahlásit",
+    feedbackButton:"💬 Poslat zpětnou vazbu",
+    footerDescription:"Děláme učení dostupnější, zajímavější a inspirativnější pro každého."
+}
+
+};
+
+
+/* APPLY LANGUAGE */
+
+const languageSelector = document.getElementById("languageSelector");
+
+function applyLanguage(language) {
+
+    const dictionary = translations[language] || translations.en;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-translate]").forEach(element => {
+
+        const key = element.dataset.translate;
+
+        if (dictionary[key]) {
+            element.textContent = dictionary[key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-placeholder]").forEach(element => {
+
+        const key = element.dataset.placeholder;
+
+        if (dictionary[key]) {
+            element.placeholder = dictionary[key];
+        }
+
+    });
+
+}
+
+const savedLanguage = localStorage.getItem("gaworkbooksLanguage") || "en";
+
+languageSelector.value = savedLanguage;
+applyLanguage(savedLanguage);
+
+languageSelector.addEventListener("change", function() {
+
+    localStorage.setItem("gaworkbooksLanguage", this.value);
+    applyLanguage(this.value);
+
+});
+
+
+/* AUDIOBOOK SEARCH AND FILTERS */
+
+const searchInput = document.getElementById("searchInput");
+const gradeFilter = document.getElementById("gradeFilter");
+const subjectFilter = document.getElementById("subjectFilter");
+const resetFilters = document.getElementById("resetFilters");
+
+const audiobookCards = document.querySelectorAll(".audiobook-card");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function filterAudiobooks() {
+
+    const search = searchInput.value.toLowerCase().trim();
+    const grade = gradeFilter.value;
+    const subject = subjectFilter.value;
+
+    let visibleCount = 0;
+
+    audiobookCards.forEach(card => {
+
+        const text = card.textContent.toLowerCase();
+
+        const matchesSearch = text.includes(search);
+
+        const matchesGrade =
+            grade === "all" || card.dataset.grade === grade;
+
+        const matchesSubject =
+            subject === "all" || card.dataset.subject === subject;
+
+        const visible = matchesSearch && matchesGrade && matchesSubject;
+
+        card.hidden = !visible;
+
+        if (visible) visibleCount++;
+
+    });
+
+    emptyMessage.classList.toggle("visible", visibleCount === 0);
+
+}
+
+searchInput.addEventListener("input", filterAudiobooks);
+gradeFilter.addEventListener("change", filterAudiobooks);
+subjectFilter.addEventListener("change", filterAudiobooks);
+
+resetFilters.addEventListener("click", function() {
+
+    searchInput.value = "";
+    gradeFilter.value = "all";
+    subjectFilter.value = "all";
+
+    filterAudiobooks();
+
+});
+
+
+/* CATEGORY SHORTCUTS */
+
+document.querySelectorAll(".category-card").forEach(card => {
+
+    card.addEventListener("click", function() {
+
+        subjectFilter.value = this.dataset.category;
+
+        filterAudiobooks();
+
+    });
+
+});
+
+
+/* PREVENT MULTIPLE AUDIOBOOKS PLAYING AT ONCE */
+
+document.querySelectorAll("audio").forEach(player => {
+
+    player.addEventListener("play", function() {
+
+        document.querySelectorAll("audio").forEach(otherPlayer => {
+
+            if (otherPlayer !== player) {
+                otherPlayer.pause();
+            }
+
+        });
+
+    });
+
+});
+
+
+/* PAGE TRANSITIONS */
+
+document.querySelectorAll('a[href]').forEach(link => {
+
+    link.addEventListener("click", function(event) {
+
+        const url = this.getAttribute("href");
+
+        if (
+            !url ||
+            url.startsWith("#") ||
+            url.startsWith("mailto:") ||
+            url.startsWith("tel:") ||
+            this.target === "_blank"
+        ) {
+            return;
+        }
+
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
+        if (url.startsWith("./") || url.endsWith(".html")) {
+
+            event.preventDefault();
+
+            document.body.classList.add("page-leaving");
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 250);
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

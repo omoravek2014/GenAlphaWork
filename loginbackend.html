@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
 
     <title>Login | GenAlpha Workbooks</title>
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -19,349 +19,517 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(135deg, #07152e, #123c70);
+            padding: 25px 0;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(57, 153, 255, .18), transparent 25rem),
+                linear-gradient(135deg, #07152e, #123c70);
             color: white;
         }
 
         .container {
-            width: 90%;
-            max-width: 420px;
-            padding: 40px;
-            background: #10233f;
+            width: min(90%, 440px);
+            padding: 38px;
+            background: rgba(16, 35, 63, .97);
             border: 1px solid #29486e;
-            border-radius: 18px;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+            border-radius: 22px;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .35);
         }
-
-        /* Back Button */
 
         .back-button {
             display: inline-block;
-            padding: 10px 18px;
+            padding: 10px 17px;
             margin-bottom: 20px;
-            background-color: #29486e;
+            background: #29486e;
             color: white;
-            border-radius: 8px;
+            border-radius: 9px;
             text-decoration: none;
-            font-size: 14px;
-            transition: 0.3s;
+            font-size: 13px;
+            transition: .25s ease;
         }
 
         .back-button:hover {
-            background-color: #3999ff;
-            text-decoration: none;
+            background: #3999ff;
             transform: translateX(-3px);
         }
-
-        /* Logo */
 
         .logo {
             text-align: center;
             font-size: 34px;
-            font-weight: bold;
+            font-weight: 900;
+            letter-spacing: 2px;
             color: #58a6ff;
+        }
+
+        .brand-name {
+            text-align: center;
+            margin: 3px 0 25px;
+            color: #d6e8ff;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2.5px;
         }
 
         h1 {
             text-align: center;
             font-size: 27px;
-            margin-bottom: 8px;
+            margin: 0 0 8px;
         }
 
         .subtitle {
             text-align: center;
             color: #a9bad0;
-            margin-bottom: 30px;
+            margin: 0 0 30px;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
-        /* Input Fields */
+        .form-group {
+            margin-bottom: 19px;
+        }
 
         label {
             display: block;
             margin-bottom: 8px;
+            font-size: 13px;
             font-weight: bold;
         }
 
-        input {
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
             width: 100%;
-            padding: 14px;
-            margin-bottom: 20px;
+            min-height: 47px;
+            padding: 13px 14px;
             border: 1px solid #385577;
-            border-radius: 8px;
+            border-radius: 9px;
             background: #091a31;
             color: white;
-            font-size: 15px;
+            font-family: inherit;
+            font-size: 14px;
             outline: none;
+            transition: .2s ease;
         }
 
         input:focus {
             border-color: #58a6ff;
-            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, .15);
         }
 
-        /* Options */
+        input::placeholder {
+            color: #788da7;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #58a6ff;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .toggle-password:hover {
+            color: #a8d3ff;
+        }
 
         .options {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13px;
-            margin-bottom: 25px;
-            gap: 10px;
+            gap: 12px;
+            margin: 4px 0 23px;
+            font-size: 12px;
         }
 
         .remember {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 7px;
+            margin: 0;
+            color: #c4d2e3;
+            font-weight: normal;
         }
 
         .remember input {
-            width: auto;
+            width: 15px;
+            height: 15px;
             margin: 0;
+            accent-color: #3999ff;
         }
 
-        /* Links */
-
-        a {
+        a:not(.back-button) {
             color: #58a6ff;
             text-decoration: none;
         }
 
-        a:hover {
+        a:not(.back-button):hover {
             text-decoration: underline;
         }
 
-        /* Login Button */
-
         .login-button {
             width: 100%;
-            padding: 14px;
+            min-height: 48px;
+            padding: 13px;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             background: linear-gradient(90deg, #1674dc, #3999ff);
             color: white;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
+            font-family: inherit;
             cursor: pointer;
-            transition: 0.3s;
+            transition: .25s ease;
         }
 
-        .login-button:hover {
+        .login-button:hover:not(:disabled) {
             background: linear-gradient(90deg, #3999ff, #1674dc);
             transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(22, 116, 220, .23);
         }
 
-        /* Messages */
+        .login-button:disabled {
+            opacity: .65;
+            cursor: wait;
+        }
 
         .message {
+            min-height: 20px;
             text-align: center;
-            font-size: 14px;
-            margin-top: 15px;
+            font-size: 12px;
+            line-height: 1.55;
+            margin: 14px 0 0;
+            overflow-wrap: anywhere;
         }
 
-        /* Registration */
+        .message.error {
+            color: #ff9a9a;
+        }
+
+        .message.success {
+            color: #8be1a6;
+        }
 
         .register {
             text-align: center;
-            margin-top: 25px;
-            font-size: 14px;
+            margin-top: 24px;
+            font-size: 13px;
+            line-height: 1.7;
             color: #a9bad0;
         }
-
-        /* Footer */
 
         .footer {
             text-align: center;
             color: #7188a5;
-            font-size: 12px;
+            font-size: 11px;
+            line-height: 1.6;
             margin-top: 25px;
         }
-
-        /* Mobile */
 
         @media (max-width: 450px) {
             .container {
                 padding: 28px 22px;
             }
+
+            h1 {
+                font-size: 24px;
+            }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
-
 </head>
 
 <body>
 
-<div class="container">
+    <main class="container">
 
-    <!-- Back Button -->
+        <a href="index.html" class="back-button">← Back</a>
 
-    <a href="index.html" class="back-button">
-        ← Back
-    </a>
+        <div class="logo">GAW</div>
+        <div class="brand-name">GENALPHA WORKBOOKS</div>
 
-    <!-- Logo -->
+        <h1>Welcome Back! 👋</h1>
+        <p class="subtitle">Sign in to your account to continue your learning journey.</p>
 
-    <div class="logo">GAW</div>
+        <form id="loginForm">
 
-    <h1>Welcome Back!</h1>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
 
-    <p class="subtitle">
-        Sign in to your account.
-    </p>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" id="togglePassword">Show</button>
+                </div>
+            </div>
 
-    <!-- Login Form -->
+            <div class="options">
+                <label class="remember" for="remember">
+                    <input type="checkbox" id="remember" checked>
+                    Remember me
+                </label>
 
-    <form id="loginForm">
+                <a href="#" id="forgotPasswordLink">Forgot password?</a>
+            </div>
 
-        <label for="email">
-            Email Address
-        </label>
+            <button type="submit" class="login-button" id="loginButton">
+                Sign In
+            </button>
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            autocomplete="username"
-            required
-        >
+            <p class="message" id="message" role="status" aria-live="polite"></p>
 
-        <label for="password">
-            Password
-        </label>
+        </form>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-        >
-
-        <!-- Options -->
-
-        <div class="options">
-
-            <label class="remember">
-                <input type="checkbox" id="remember">
-                Remember me
-            </label>
-
-            <a href="forgotpassword.html">
-                Forgot password?
-            </a>
-
+        <div class="register">
+            Don't have an account?<br>
+            <a href="gasignuppage.html">Create an account</a>
         </div>
 
-        <!-- Submit -->
+        <div class="footer">
+            © 2026 GenAlpha Workbooks. All rights reserved.
+        </div>
 
-        <button type="submit" class="login-button">
-            Sign In
-        </button>
+    </main>
 
-    </form>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            setPersistence,
+            browserLocalPersistence,
+            browserSessionPersistence,
+            onAuthStateChanged,
+            sendPasswordResetEmail
+        } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-    <p class="message" id="message"></p>
+        /*
+          IMPORTANT:
+          Replace these four placeholder values with your Firebase project's
+          Web App configuration. Use the same values in workbooks (1).html
+          and any Firebase-connected profile/workbook pages.
+        */
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            appId: "YOUR_APP_ID"
+        };
 
-    <!-- Registration -->
+        const form = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const rememberInput = document.getElementById("remember");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+        const forgotPasswordLink = document.getElementById("forgotPasswordLink");
 
-    <div class="register">
+        let auth = null;
+        let db = null;
+        let firebaseReady = false;
+        let loginInProgress = false;
 
-        Don't have an account?
-
-        <a href="register.html">
-            Create one
-        </a>
-
-    </div>
-
-    <!-- Footer -->
-
-    <div class="footer">
-        © 2026 GenAlpha Workbooks. All rights reserved.
-    </div>
-
-</div>
-
-<!-- Firebase Authentication -->
-
-<script type="module">
-
-    import { initializeApp } from
-    "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
-    import {
-        getAuth,
-        signInWithEmailAndPassword,
-        setPersistence,
-        browserLocalPersistence,
-        browserSessionPersistence
-    } from
-    "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-
-    // FIREBASE CONFIGURATION
-
-    const firebaseConfig = {
-        apiKey: "YOUR_API_KEY",
-        authDomain: "YOUR_PROJECT.firebaseapp.com",
-        projectId: "YOUR_PROJECT_ID",
-        appId: "YOUR_APP_ID"
-    };
-
-
-    // INITIALIZE FIREBASE
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-
-    // LOGIN SYSTEM
-
-    const form = document.getElementById("loginForm");
-    const message = document.getElementById("message");
-
-    form.addEventListener("submit", async (event) => {
-
-        event.preventDefault();
-
-        const email =
-            document.getElementById("email").value;
-
-        const password =
-            document.getElementById("password").value;
-
-        const remember =
-            document.getElementById("remember").checked;
-
-        try {
-
-            await setPersistence(
-                auth,
-                remember
-                    ? browserLocalPersistence
-                    : browserSessionPersistence
+        function isFirebaseConfigured() {
+            return [
+                firebaseConfig.apiKey,
+                firebaseConfig.authDomain,
+                firebaseConfig.projectId,
+                firebaseConfig.appId
+            ].every(value =>
+                typeof value === "string" &&
+                value.trim() !== "" &&
+                !value.includes("YOUR_")
             );
-
-            await signInWithEmailAndPassword(
-                auth,
-                email,
-                password
-            );
-
-            window.location.href = "dashboard.html";
-
-        } catch (error) {
-
-            message.textContent =
-                "Incorrect email or password!";
-
         }
 
-    });
+        function showMessage(text, type = "") {
+            message.textContent = text;
+            message.className = "message";
+            if (type) message.classList.add(type);
+        }
 
-</script>
+        function setLoading(isLoading) {
+            loginButton.disabled = isLoading;
+            loginButton.textContent = isLoading ? "Signing In..." : "Sign In";
+        }
+
+        function getFriendlyError(error) {
+            const code = error?.code || "";
+
+            if (code === "auth/invalid-email") return "Please enter a valid email address.";
+            if (code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password") {
+                return "The email address or password is incorrect.";
+            }
+            if (code === "auth/user-disabled") return "This account has been disabled.";
+            if (code === "auth/too-many-requests") return "Too many attempts. Please try again later.";
+            if (code === "auth/network-request-failed") return "A network error occurred. Check your internet connection.";
+
+            return "Sign-in failed. Please check your details and try again.";
+        }
+
+        if (isFirebaseConfigured()) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                firebaseReady = true;
+            } catch (error) {
+                console.error("Firebase initialization failed:", error);
+                showMessage("Firebase could not be initialized. Check your Firebase configuration.", "error");
+            }
+        } else {
+            showMessage("Firebase setup is not finished. Add your Firebase web app configuration before signing in.", "error");
+            loginButton.disabled = true;
+        }
+
+        document.getElementById("togglePassword").addEventListener("click", function () {
+            const isPassword = passwordInput.type === "password";
+            passwordInput.type = isPassword ? "text" : "password";
+            this.textContent = isPassword ? "Hide" : "Show";
+        });
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+
+            if (!firebaseReady || !auth || !db) {
+                showMessage("Firebase setup is not finished. Add your Firebase web app configuration first.", "error");
+                return;
+            }
+
+            if (loginInProgress) return;
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            loginInProgress = true;
+            setLoading(true);
+            showMessage("");
+
+            try {
+                await setPersistence(
+                    auth,
+                    rememberInput.checked
+                        ? browserLocalPersistence
+                        : browserSessionPersistence
+                );
+
+                const credential = await signInWithEmailAndPassword(auth, email, password);
+                const user = credential.user;
+
+                // Create a starter Firestore record only when this user has none.
+                // Existing profile and progress data are never overwritten here.
+                try {
+                    const userRef = doc(db, "users", user.uid);
+                    const userSnapshot = await getDoc(userRef);
+
+                    if (!userSnapshot.exists()) {
+                        await setDoc(userRef, {
+                            email: user.email || email,
+                            displayName: user.displayName || "",
+                            createdAt: serverTimestamp(),
+                            stats: {
+                                workbooksCompleted: 0,
+                                exercisesCompleted: 0,
+                                correctAnswers: 0,
+                                questionsAnswered: 0
+                            }
+                        });
+                    }
+                } catch (profileError) {
+                    // A Firestore setup/rules issue should not undo a successful sign-in.
+                    console.warn("Could not initialise the Firestore profile:", profileError);
+                }
+
+                showMessage("Signed in successfully! Opening your profile...", "success");
+                window.location.replace("workbooks%20(1).html");
+
+            } catch (error) {
+                console.error("Sign-in error:", error);
+                showMessage(getFriendlyError(error), "error");
+            } finally {
+                loginInProgress = false;
+                setLoading(false);
+            }
+        });
+
+        forgotPasswordLink.addEventListener("click", async event => {
+            event.preventDefault();
+
+            if (!firebaseReady || !auth) {
+                showMessage("Finish Firebase setup before requesting a password reset.", "error");
+                return;
+            }
+
+            const email = emailInput.value.trim();
+            if (!email) {
+                showMessage("Enter your email address first, then select Forgot password?", "error");
+                emailInput.focus();
+                return;
+            }
+
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showMessage("A password-reset email has been sent if an account exists for that address.", "success");
+            } catch (error) {
+                console.error("Password reset error:", error);
+                showMessage(getFriendlyError(error), "error");
+            }
+        });
+
+        // If a valid session already exists, skip the sign-in form.
+        if (firebaseReady && auth) {
+            onAuthStateChanged(auth, user => {
+                if (user && !loginInProgress) {
+                    window.location.replace("workbooks%20(1).html");
+                }
+            });
+        }
+    </script>
 
 </body>
 </html>

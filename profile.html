@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2878e8">
+    <meta name="description" content="Your GenAlpha Workbooks profile and learning space.">
+
+    <title>GenAlpha Workbooks | My Profile</title>
+
+    <style>
+        :root {
+            --blue: #2878e8;
+            --blue-dark: #1759b7;
+            --blue-soft: #e8f4ff;
+            --blue-pale: #f4faff;
+            --ink: #263653;
+            --muted: #64748b;
+            --line: #dceafa;
+            --yellow: #ffdc58;
+            --green: #16a34a;
+            --shadow: 0 14px 38px rgba(39, 101, 178, .10);
+            --shadow-hover: 0 20px 46px rgba(39, 101, 178, .16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 5% 7%, rgba(84, 200, 255, .13), transparent 25rem),
+                radial-gradient(circle at 96% 28%, rgba(117, 135, 255, .10), transparent 28rem),
+                var(--blue-pale);
+            opacity: 1;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        body.page-leaving {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        a {
+            color: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button,
+        select,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button,
+        a,
+        select,
+        input,
+        textarea {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        select:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid rgba(40, 120, 232, .55);
+            outline-offset: 3px;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px clamp(18px, 4vw, 58px);
+            background: rgba(255, 255, 255, .94);
+            border-bottom: 1px solid rgba(206, 225, 247, .8);
+            box-shadow: 0 5px 22px rgba(36, 76, 130, .06);
+            backdrop-filter: blur(14px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            flex: 0 0 auto;
+            color: var(--blue);
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #55c8ff, #6388f4);
+            color: white;
+            font-size: 23px;
+            box-shadow: 0 7px 17px rgba(67, 143, 235, .25);
+            transform: rotate(-5deg);
+        }
+
+        .brand-name {
+            font-size: clamp(18px, 1.7vw, 24px);
+            font-weight: 900;
+            letter-spacing: -.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .primary-nav,
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .primary-nav a {
+            padding: 10px 12px;
+            border-radius: 11px;
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .primary-nav a:hover {
+            color: var(--blue);
+            background: #eef6ff;
+            transform: translateY(-2px);
+        }
+
+        #languageSelector {
+            min-height: 40px;
+            padding: 9px 11px;
+            border: 1px solid #c9ddf5;
+            border-radius: 11px;
+            background: white;
+            color: var(--ink);
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .header-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .header-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(34, 91, 166, .13);
+        }
+
+        .config-button {
+            color: #2367c3;
+            background: #eaf4ff;
+            border: 1px solid #d5e8ff;
+        }
+
+        .open-button {
+            color: white;
+            background: linear-gradient(135deg, #2878e8, #5c8af1);
+            box-shadow: 0 7px 18px rgba(40, 120, 232, .2);
+        }
+
+        .profile-button {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            border: 2px solid #a9cdf5;
+            border-radius: 50%;
+            color: white;
+            background: linear-gradient(145deg, #55c8ff, #6388f4);
+            text-decoration: none;
+            box-shadow: 0 5px 14px rgba(40, 120, 232, .18);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .profile-button:hover {
+            transform: translateY(-3px) rotate(5deg);
+            box-shadow: 0 8px 18px rgba(40, 120, 232, .2);
+        }
+
+        .profile-button svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* MAIN PAGE */
+
+        .main-container {
+            width: min(1260px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 38px 0 70px;
+        }
+
+        .page-heading {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            min-height: 205px;
+            margin-bottom: 28px;
+            padding: 35px clamp(24px, 5vw, 55px);
+            overflow: hidden;
+            border-radius: 28px;
+            color: white;
+            background: linear-gradient(120deg, #328de9, #657ff0 62%, #8b8cf4);
+            box-shadow: 0 17px 38px rgba(58, 112, 208, .20);
+        }
+
+        .page-heading::before,
+        .page-heading::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .page-heading::before {
+            width: 300px;
+            height: 300px;
+            right: -55px;
+            top: -150px;
+        }
+
+        .page-heading::after {
+            width: 220px;
+            height: 220px;
+            right: 90px;
+            bottom: -155px;
+        }
+
+        .heading-copy {
+            position: relative;
+            z-index: 2;
+            max-width: 690px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 13px;
+            color: #dceeff;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            border-radius: 4px;
+            background: #ffdc58;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: white;
+            font-size: clamp(35px, 5vw, 55px);
+            line-height: 1.08;
+            letter-spacing: -1.7px;
+        }
+
+        .page-heading p {
+            max-width: 590px;
+            margin: 13px 0 0;
+            color: rgba(255, 255, 255, .88);
+            font-size: 15px;
+            line-height: 1.75;
+        }
+
+        .heading-art {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            flex: 0 0 125px;
+            width: 125px;
+            height: 125px;
+            border: 1px solid rgba(255, 255, 255, .3);
+            border-radius: 34px;
+            background: rgba(255, 255, 255, .14);
+            font-size: 63px;
+            transform: rotate(5deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(5deg);
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(1deg);
+            }
+        }
+
+        /* CONTENT GRID */
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: minmax(270px, .82fr) minmax(0, 1.55fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .left-column,
+        .right-column {
+            display: grid;
+            gap: 22px;
+            min-width: 0;
+        }
+
+        .panel {
+            padding: 25px;
+            border: 1px solid rgba(215, 232, 252, .95);
+            border-radius: 23px;
+            background: rgba(255, 255, 255, .96);
+            box-shadow: var(--shadow);
+        }
+
+        .panel-heading {
+            margin: 0;
+            color: #2c4b73;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -.4px;
+        }
+
+        .panel-description {
+            margin: 8px 0 20px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            position: relative;
+            overflow: hidden;
+            padding: 25px;
+            border: 1px solid #d9eaff;
+            border-radius: 23px;
+            background: linear-gradient(145deg, #ffffff, #edf6ff);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .profile-card::before {
+            content: "";
+            position: absolute;
+            top: -75px;
+            left: -65px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(95, 175, 255, .10);
+        }
+
+        .avatar-container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 118px;
+            height: 118px;
+            margin: 4px auto 17px;
+            border: 5px solid white;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #bce7ff, #c9d5ff);
+            box-shadow: 0 9px 25px rgba(48, 113, 190, .16);
+        }
+
+        .avatar-emoji {
+            font-size: 55px;
+            line-height: 1;
+        }
+
+        .profile-name {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: #29476f;
+            font-size: 23px;
+            font-weight: 900;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-grade {
+            position: relative;
+            z-index: 1;
+            margin: 8px 0 14px;
+            color: #73859d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-badge {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border: 1px solid #d5e9ff;
+            border-radius: 30px;
+            color: #286fc3;
+            background: #edf6ff;
+            font-size: 10px;
+            font-weight: 900;
+        }
+
+        .profile-badge span {
+            font-size: 13px;
+        }
+
+        /* QUICK LINKS */
+
+        .quick-links {
+            display: grid;
+            gap: 10px;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border: 1px solid #e0edfb;
+            border-radius: 15px;
+            background: white;
+            text-decoration: none;
+            transition: .22s ease;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-3px);
+            border-color: #a9d0fa;
+            box-shadow: 0 9px 20px rgba(38, 96, 165, .09);
+        }
+
+        .quick-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: #eaf4ff;
+            font-size: 21px;
+        }
+
+        .quick-link:nth-child(2) .quick-icon {
+            background: #fff2cc;
+        }
+
+        .quick-link:nth-child(3) .quick-icon {
+            background: #e4f8ef;
+        }
+
+        .quick-copy {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .quick-copy strong {
+            display: block;
+            color: #345274;
+            font-size: 12px;
+        }
+
+        .quick-copy small {
+            display: block;
+            margin-top: 4px;
+            color: #8492a5;
+            font-size: 10px;
+            line-height: 1.45;
+        }
+
+        .quick-arrow {
+            color: #8db4e9;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        /* EDIT PROFILE FORM */
+
+        .form-panel {
+            padding: 28px;
+        }
+
+        .form-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .form-top .panel-description {
+            margin-bottom: 0;
+        }
+
+        .edit-label {
+            flex: 0 0 auto;
+            padding: 7px 10px;
+            border-radius: 9px;
+            color: #286fc3;
+            background: #edf6ff;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .6px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-field {
+            display: grid;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .form-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            color: #526984;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .3px;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            min-width: 0;
+            min-height: 45px;
+            padding: 12px 13px;
+            border: 1px solid #d7e6f7;
+            border-radius: 11px;
+            outline: none;
+            color: var(--ink);
+            background: #fbfdff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        .form-field textarea {
+            min-height: 105px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: #79b4f1;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(40, 120, 232, .08);
+        }
+
+        .field-hint {
+            color: #8a98aa;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 23px;
+        }
+
+        .save-button,
+        .reset-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 45px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .save-button {
+            color: white;
+            background: linear-gradient(135deg, #2878e8, #5c8af1);
+            box-shadow: 0 7px 17px rgba(40, 120, 232, .19);
+        }
+
+        .save-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 11px 22px rgba(40, 120, 232, .24);
+        }
+
+        .reset-button {
+            color: #5c6e86;
+            border: 1px solid #dceafa;
+            background: #f5f9ff;
+        }
+
+        .reset-button:hover {
+            transform: translateY(-2px);
+            background: #eaf4ff;
+        }
+
+        .save-status {
+            min-height: 20px;
+            margin: 13px 0 0;
+            color: #23834c;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+        /* PRIVACY NOTE */
+
+        .privacy-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 17px;
+            border: 1px solid #d9eaff;
+            border-radius: 17px;
+            background: linear-gradient(120deg, #edf7ff, #f8fbff);
+        }
+
+        .privacy-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 35px;
+            width: 35px;
+            height: 35px;
+            border-radius: 11px;
+            background: #dceeff;
+            font-size: 17px;
+        }
+
+        .privacy-note strong {
+            display: block;
+            margin: 1px 0 5px;
+            color: #37628f;
+            font-size: 11px;
+        }
+
+        .privacy-note p {
+            margin: 0;
+            color: #74869c;
+            font-size: 10px;
+            line-height: 1.65;
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            position: relative;
+            padding: 34px 20px 28px;
+            color: white;
+            background: #263653;
+            text-align: center;
+        }
+
+        .footer-brand {
+            margin: 0 0 8px;
+            color: white;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .footer-copy {
+            max-width: 530px;
+            margin: 0 auto 18px;
+            color: #c9d7e9;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 17px 0 19px;
+        }
+
+        .report-button,
+        .feedback-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            margin: 4px;
+            padding: 11px 17px;
+            border-radius: 11px;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 900;
+            transition: .2s ease;
+        }
+
+        .report-button {
+            background: #080b11;
+        }
+
+        .feedback-button {
+            background: var(--green);
+        }
+
+        .report-button:hover,
+        .feedback-button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.12);
+        }
+
+        .footer-motto {
+            margin: 0 0 8px;
+            color: #e8f2ff;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: .7px;
+        }
+
+        .copyright {
+            margin: 0;
+            color: #aebed2;
+            font-size: 10px;
+        }
+
+        /* MODAL */
+
+        .modal-backdrop {
+            position: fixed;
+            z-index: 100;
+            inset: 0;
+            display: none;
+            place-items: center;
+            padding: 20px;
+            background: rgba(19, 38, 67, .48);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-backdrop.open {
+            display: grid;
+            animation: fadeIn .2s ease both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .info-modal {
+            position: relative;
+            width: min(100%, 430px);
+            padding: 29px;
+            border: 1px solid #e1edfb;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 24px 70px rgba(14, 43, 82, .25);
+            text-align: center;
+            animation: modalUp .25s ease both;
+        }
+
+        @keyframes modalUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-icon {
+            display: grid;
+            place-items: center;
+            width: 61px;
+            height: 61px;
+            margin: 0 auto 15px;
+            border-radius: 19px;
+            background: #eaf4ff;
+            font-size: 29px;
+        }
+
+        .info-modal h2 {
+            margin: 0 0 10px;
+            color: #2c4b73;
+            font-size: 23px;
+        }
+
+        .info-modal p {
+            margin: 0 0 20px;
+            color: #718198;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .modal-close {
+            min-width: 110px;
+            min-height: 40px;
+            padding: 10px 17px;
+            border: 0;
+            border-radius: 11px;
+            color: white;
+            background: var(--blue);
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .profile-layout {
+                grid-template-columns: minmax(240px, .8fr) minmax(0, 1.3fr);
+                gap: 16px;
+            }
+
+            .panel,
+            .form-panel {
+                padding: 21px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .site-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .header-right {
+                justify-content: space-between;
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .left-column {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: start;
+            }
+
+            .profile-card {
+                height: 100%;
+            }
+
+            .quick-links-panel {
+                height: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .site-header {
+                padding: 13px 16px;
+            }
+
+            .brand-name {
+                font-size: 19px;
+            }
+
+            .header-right {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .primary-nav {
+                justify-content: space-between;
+                gap: 3px;
+            }
+
+            .primary-nav a {
+                padding: 9px 8px;
+                font-size: 12px;
+            }
+
+            .header-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr 43px;
+                gap: 7px;
+            }
+
+            .header-action {
+                min-height: 40px;
+                padding: 9px 7px;
+                font-size: 10px;
+            }
+
+            #languageSelector {
+                width: 100%;
+                grid-column: 1 / -1;
+            }
+
+            .main-container {
+                width: calc(100% - 30px);
+                padding-top: 22px;
+            }
+
+            .page-heading {
+                min-height: 180px;
+                padding: 26px 22px;
+                border-radius: 22px;
+            }
+
+            .page-heading h1 {
+                font-size: 38px;
+            }
+
+            .page-heading p {
+                font-size: 13px;
+            }
+
+            .heading-art {
+                flex-basis: 75px;
+                width: 75px;
+                height: 75px;
+                border-radius: 22px;
+                font-size: 39px;
+            }
+
+            .left-column {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .form-field.full-width {
+                grid-column: auto;
+            }
+
+            .form-top {
+                flex-direction: column;
+            }
+
+            .form-panel {
+                padding: 20px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .page-heading {
+                align-items: flex-start;
+            }
+
+            .heading-art {
+                flex-basis: 57px;
+                width: 57px;
+                height: 57px;
+                font-size: 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 33px;
+            }
+
+            .header-actions {
+                grid-template-columns: 1fr 1fr 40px;
+            }
+
+            .header-action {
+                font-size: 9px;
+            }
+
+            .form-actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .save-button,
+            .reset-button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <a class="brand" href="index.html" data-language-target aria-label="GenAlpha Workbooks home">
+            <span class="brand-mark" aria-hidden="true">📚</span>
+            <span class="brand-name">GenAlpha Workbooks</span>
+        </a>
+
+        <div class="header-right">
+
+            <nav class="primary-nav" aria-label="Main navigation">
+                <a href="about.html" data-language-target data-translate="navAbout">About Us</a>
+                <a href="audiobooks.html" data-language-target data-translate="navAudiobooks">Audiobooks</a>
+                <a href="gasignuppage.html" data-language-target data-translate="navSignin">Sign In</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="header-action config-button" id="configCenterButton" type="button">
+                    <span aria-hidden="true">⚙️</span>
+                    <span data-translate="installConfig">Install GAW Config Center</span>
+                </button>
+
+                <a class="header-action open-button"
+                   href="workbooks%20(1).html"
+                   data-language-target>
+                    <span data-translate="openWorkbooks">Open Workbooks</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <a class="profile-button"
+                   href="profile.html"
+                   data-language-target
+                   aria-label="My Profile"
+                   title="My Profile">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="8" r="3.4"></circle>
+                        <path d="M5 20c.7-3.3 3.1-5 7-5s6.3 1.7 7 5"></path>
+
+                    </svg>
+                </a>
+
+                <select id="languageSelector" aria-label="Select language">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="cs">🇨🇿 Čeština</option>
+                </select>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-heading">
+
+            <div class="heading-copy">
+
+                <p class="eyebrow" data-translate="pageEyebrow">
+                    YOUR PERSONAL LEARNING SPACE
+                </p>
+
+                <h1 data-translate="pageTitle">
+                    My Profile 👤
+                </h1>
+
+                <p data-translate="pageDescription">
+                    Welcome to your personal GenAlpha Workbooks space. Make your profile your own and keep your learning preferences in one place.
+                </p>
+
+            </div>
+
+            <div class="heading-art" aria-hidden="true">
+                👤
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE CONTENT -->
+
+        <div class="profile-layout">
+
+            <!-- LEFT COLUMN -->
+
+            <aside class="left-column">
+
+                <!-- PROFILE PREVIEW -->
+
+                <section class="profile-card">
+
+                    <div class="avatar-container">
+                        <span class="avatar-emoji" id="avatarPreview">🎓</span>
+                    </div>
+
+                    <h2 class="profile-name" id="profileNamePreview">
+                        Learner
+                    </h2>
+
+                    <p class="profile-grade" id="profileGradePreview" data-translate="gradeNotSelected">
+                        Grade not selected
+                    </p>
+
+                    <span class="profile-badge">
+                        <span aria-hidden="true">✨</span>
+                        <span data-translate="learnerBadge">GENALPHA LEARNER</span>
+                    </span>
+
+                </section>
+
+
+                <!-- QUICK LINKS -->
+
+                <section class="panel quick-links-panel">
+
+                    <h2 class="panel-heading" data-translate="quickLinksTitle">
+                        Your Learning Space
+                    </h2>
+
+                    <p class="panel-description" data-translate="quickLinksDescription">
+                        Jump back into the different parts of the website.
+                    </p>
+
+                    <div class="quick-links">
+
+                        <a class="quick-link"
+                           href="workbooks%20(1).html"
+                           data-language-target>
+
+                            <span class="quick-icon" aria-hidden="true">📚</span>
+
+                            <span class="quick-copy">
+                                <strong data-translate="quickWorkbooks">Workbooks</strong>
+                                <small data-translate="quickWorkbooksText">Explore your learning materials.</small>
+                            </span>
+
+                            <span class="quick-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+
+                        <a class="quick-link"
+                           href="mychildrensfolder.html"
+                           data-language-target>
+
+                            <span class="quick-icon" aria-hidden="true">📁</span>
+
+                            <span class="quick-copy">
+                                <strong data-translate="quickFolder">Children's Folder</strong>
+                                <small data-translate="quickFolderText">Visit your organised learning space.</small>
+                            </span>
+
+                            <span class="quick-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+
+                        <a class="quick-link"
+                           href="audiobooks.html"
+                           data-language-target>
+
+                            <span class="quick-icon" aria-hidden="true">🎧</span>
+
+                            <span class="quick-copy">
+                                <strong data-translate="quickAudiobooks">Audiobooks</strong>
+                                <small data-translate="quickAudiobooksText">Listen and discover new ideas.</small>
+                            </span>
+
+                            <span class="quick-arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="right-column">
+
+                <!-- EDIT PROFILE -->
+
+                <section class="panel form-panel">
+
+                    <div class="form-top">
+
+                        <div>
+                            <h2 class="panel-heading" data-translate="editProfileTitle">
+                                Edit Your Profile
+                            </h2>
+
+                            <p class="panel-description" data-translate="editProfileDescription">
+                                Personalise the information shown on your profile.
+                            </p>
+                        </div>
+
+                        <span class="edit-label" data-translate="editableLabel">
+                            EDITABLE
+                        </span>
+
+                    </div>
+
+
+                    <form id="profileForm">
+
+                        <div class="form-grid">
+
+                            <!-- DISPLAY NAME -->
+
+                            <div class="form-field">
+
+                                <label for="displayName" data-translate="displayNameLabel">
+                                    Display Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="displayName"
+                                    name="displayName"
+                                    maxlength="30"
+                                    placeholder="Enter your display name"
+                                    data-translate-placeholder="displayNamePlaceholder"
+                                    autocomplete="nickname">
+
+                                <span class="field-hint" data-translate="displayNameHint">
+                                    This name will appear on your profile.
+                                </span>
+
+                            </div>
+
+
+                            <!-- AVATAR -->
+
+                            <div class="form-field">
+
+                                <label for="avatarSelect" data-translate="avatarLabel">
+                                    Choose Your Avatar
+                                </label>
+
+                                <select id="avatarSelect" name="avatar">
+
+                                    <option value="🎓">🎓 Graduation Cap</option>
+                                    <option value="📚">📚 Books</option>
+                                    <option value="🚀">🚀 Rocket</option>
+                                    <option value="🌟">🌟 Star</option>
+                                    <option value="🦊">🦊 Fox</option>
+                                    <option value="🐼">🐼 Panda</option>
+                                    <option value="🦉">🦉 Owl</option>
+                                    <option value="🎨">🎨 Artist</option>
+                                    <option value="🔬">🔬 Scientist</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- GRADE -->
+
+                            <div class="form-field">
+
+                                <label for="gradeSelect" data-translate="gradeLabel">
+                                    School Grade
+                                </label>
+
+                                <select id="gradeSelect" name="grade">
+
+                                    <option value="" data-translate="chooseGrade">Choose your grade</option>
+                                    <option value="grade1">1st Grade</option>
+                                    <option value="grade2">2nd Grade</option>
+                                    <option value="grade3">3rd Grade</option>
+                                    <option value="grade4">4th Grade</option>
+                                    <option value="grade5">5th Grade</option>
+                                    <option value="grade6">6th Grade</option>
+                                    <option value="grade7">7th Grade</option>
+                                    <option value="grade8">8th Grade</option>
+                                    <option value="grade9">9th Grade</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- FAVOURITE SUBJECT -->
+
+                            <div class="form-field">
+
+                                <label for="subjectSelect" data-translate="subjectLabel">
+                                    Favourite Subject
+                                </label>
+
+                                <select id="subjectSelect" name="subject">
+
+                                    <option value="" data-translate="chooseSubject">Choose a subject</option>
+                                    <option value="mathematics" data-translate="mathOption">Mathematics</option>
+                                    <option value="science" data-translate="scienceOption">Science</option>
+                                    <option value="english" data-translate="englishOption">English</option>
+                                    <option value="history" data-translate="historyOption">History</option>
+                                    <option value="art" data-translate="artOption">Art</option>
+                                    <option value="other" data-translate="otherOption">Other</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- LEARNING GOAL -->
+
+                            <div class="form-field full-width">
+
+                                <label for="learningGoal" data-translate="goalLabel">
+                                    What Are You Learning Right Now?
+                                </label>
+
+                                <textarea
+                                    id="learningGoal"
+                                    name="learningGoal"
+                                    maxlength="160"
+                                    placeholder="Write a short learning goal..."
+                                    data-translate-placeholder="goalPlaceholder"></textarea>
+
+                                <span class="field-hint" data-translate="goalHint">
+                                    You can write about a subject, skill or learning goal. Do not include private contact information.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- FORM BUTTONS -->
+
+                        <div class="form-actions">
+
+                            <button class="save-button" type="submit">
+                                <span aria-hidden="true">💾</span>
+                                <span data-translate="saveButton">Save Profile</span>
+                            </button>
+
+                            <button class="reset-button" type="button" id="resetProfile">
+                                <span aria-hidden="true">↺</span>
+                                <span data-translate="resetButton">Reset Profile</span>
+                            </button>
+
+                        </div>
+
+                        <p class="save-status" id="saveStatus" role="status" aria-live="polite">
+                            Your profile has not been changed yet.
+                        </p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- PRIVACY INFORMATION -->
+
+                <section class="privacy-note">
+
+                    <div class="privacy-icon" aria-hidden="true">🔒</div>
+
+                    <div>
+                        <strong data-translate="privacyTitle">Your Profile Information</strong>
+
+                        <p data-translate="privacyText">
+                            Your profile details are saved in this browser on this device. They are not uploaded to an online account or database. Avoid entering passwords, addresses or other private information here.
+                        </p>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <p class="footer-brand">📚 GenAlpha Workbooks</p>
+
+        <p class="footer-copy" data-translate="footerCopy">
+            A place to explore, learn, create and discover. Keep asking questions and celebrate every step forward.
+        </p>
+
+        <div class="footer-actions">
+
+            <a href="report.html"
+               class="report-button"
+               data-language-target
+               data-translate="report">
+                🏴 Report
+            </a>
+
+            <a href="feedback.html"
+               class="feedback-button"
+               data-language-target
+               data-translate="feedback">
+                💬 Send Feedback
+            </a>
+
+        </div>
+
+        <p class="footer-motto" data-translate="motto">
+            Learn • Create • Discover
+        </p>
+
+        <p class="copyright">© 2026 GenAlpha Workbooks</p>
+
+    </footer>
+
+
+    <!-- INFORMATION MODAL -->
+
+    <div class="modal-backdrop"
+         id="infoModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle"
+         aria-describedby="modalText">
+
+        <div class="info-modal">
+
+            <div class="modal-icon" aria-hidden="true">⚙️</div>
+
+            <h2 id="modalTitle" data-translate="modalTitle">
+                GAW Config Center
+            </h2>
+
+            <p id="modalText" data-translate="modalText">
+                The GAW Config Center installer is not connected to this page yet.
+            </p>
+
+            <button class="modal-close"
+                    id="closeModal"
+                    type="button"
+                    data-translate="closeButton">
+                Got it
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* TRANSLATIONS */
+
+        const translations = {
+
+            en: {
+
+                navAbout: "About Us",
+                navAudiobooks: "Audiobooks",
+                navSignin: "Sign In",
+                installConfig: "Install GAW Config Center",
+                openWorkbooks: "Open Workbooks",
+
+                pageEyebrow: "YOUR PERSONAL LEARNING SPACE",
+                pageTitle: "My Profile 👤",
+                pageDescription: "Welcome to your personal GenAlpha Workbooks space. Make your profile your own and keep your learning preferences in one place.",
+
+                learnerBadge: "GENALPHA LEARNER",
+
+                gradeNotSelected: "Grade not selected",
+
+                quickLinksTitle: "Your Learning Space",
+                quickLinksDescription: "Jump back into the different parts of the website.",
+
+                quickWorkbooks: "Workbooks",
+                quickWorkbooksText: "Explore your learning materials.",
+
+                quickFolder: "Children's Folder",
+                quickFolderText: "Visit your organised learning space.",
+
+                quickAudiobooks: "Audiobooks",
+                quickAudiobooksText: "Listen and discover new ideas.",
+
+                editProfileTitle: "Edit Your Profile",
+                editProfileDescription: "Personalise the information shown on your profile.",
+                editableLabel: "EDITABLE",
+
+                displayNameLabel: "Display Name",
+                displayNamePlaceholder: "Enter your display name",
+                displayNameHint: "This name will appear on your profile.",
+
+                avatarLabel: "Choose Your Avatar",
+
+                gradeLabel: "School Grade",
+                chooseGrade: "Choose your grade",
+
+                subjectLabel: "Favourite Subject",
+                chooseSubject: "Choose a subject",
+
+                mathOption: "Mathematics",
+                scienceOption: "Science",
+                englishOption: "English",
+                historyOption: "History",
+                artOption: "Art",
+                otherOption: "Other",
+
+                goalLabel: "What Are You Learning Right Now?",
+                goalPlaceholder: "Write a short learning goal...",
+                goalHint: "You can write about a subject, skill or learning goal. Do not include private contact information.",
+
+                saveButton: "Save Profile",
+                resetButton: "Reset Profile",
+
+                statusUnchanged: "Your profile has not been changed yet.",
+                statusSaved: "✓ Your profile has been saved successfully!",
+                statusReset: "Your profile has been reset.",
+                statusError: "Your browser could not save the profile. Please check your browser settings.",
+
+                privacyTitle: "Your Profile Information",
+                privacyText: "Your profile details are saved in this browser on this device. They are not uploaded to an online account or database. Avoid entering passwords, addresses or other private information here.",
+
+                footerCopy: "A place to explore, learn, create and discover. Keep asking questions and celebrate every step forward.",
+                report: "🏴 Report",
+                feedback: "💬 Send Feedback",
+                motto: "Learn • Create • Discover",
+
+                modalTitle: "GAW Config Center",
+                modalText: "The GAW Config Center installer is not connected to this page yet.",
+                closeButton: "Got it",
+
+                grade1: "1st Grade",
+                grade2: "2nd Grade",
+                grade3: "3rd Grade",
+                grade4: "4th Grade",
+                grade5: "5th Grade",
+                grade6: "6th Grade",
+                grade7: "7th Grade",
+                grade8: "8th Grade",
+                grade9: "9th Grade"
+
+            },
+
+
+            cs: {
+
+                navAbout: "O nás",
+                navAudiobooks: "Audioknihy",
+                navSignin: "Přihlásit se",
+                installConfig: "Nainstalovat GAW Konfigurační centrum",
+                openWorkbooks: "Otevřít pracovní sešity",
+
+                pageEyebrow: "TVŮJ OSOBNÍ VZDĚLÁVACÍ PROSTOR",
+                pageTitle: "Můj profil 👤",
+                pageDescription: "Vítej ve svém osobním prostoru GenAlpha Workbooks. Uprav si svůj profil a měj své vzdělávací preference na jednom místě.",
+
+                learnerBadge: "STUDENT GENALPHA",
+
+                gradeNotSelected: "Ročník není vybrán",
+
+                quickLinksTitle: "Tvůj vzdělávací prostor",
+                quickLinksDescription: "Vrať se do různých částí našeho webu.",
+
+                quickWorkbooks: "Pracovní sešity",
+                quickWorkbooksText: "Prozkoumej své vzdělávací materiály.",
+
+                quickFolder: "Dětská složka",
+                quickFolderText: "Navštiv svůj uspořádaný vzdělávací prostor.",
+
+                quickAudiobooks: "Audioknihy",
+                quickAudiobooksText: "Poslouchej a objevuj nové nápady.",
+
+                editProfileTitle: "Upravit profil",
+                editProfileDescription: "Uprav si informace, které se zobrazují na tvém profilu.",
+                editableLabel: "UPRAVITELNÉ",
+
+                displayNameLabel: "Zobrazované jméno",
+                displayNamePlaceholder: "Zadej zobrazované jméno",
+                displayNameHint: "Toto jméno se bude zobrazovat na tvém profilu.",
+
+                avatarLabel: "Vyber si avatara",
+
+                gradeLabel: "Školní ročník",
+                chooseGrade: "Vyber svůj ročník",
+
+                subjectLabel: "Oblíbený předmět",
+                chooseSubject: "Vyber předmět",
+
+                mathOption: "Matematika",
+                scienceOption: "Přírodní vědy",
+                englishOption: "Angličtina",
+                historyOption: "Dějepis",
+                artOption: "Výtvarná výchova",
+                otherOption: "Jiné",
+
+                goalLabel: "Na čem právě pracuješ?",
+                goalPlaceholder: "Napiš krátký vzdělávací cíl...",
+                goalHint: "Můžeš napsat předmět, dovednost nebo vzdělávací cíl. Neuváděj soukromé kontaktní údaje.",
+
+                saveButton: "Uložit profil",
+                resetButton: "Obnovit profil",
+
+                statusUnchanged: "Tvůj profil zatím nebyl změněn.",
+                statusSaved: "✓ Tvůj profil byl úspěšně uložen!",
+                statusReset: "Tvůj profil byl obnoven.",
+                statusError: "Prohlížeč nemohl profil uložit. Zkontroluj nastavení prohlížeče.",
+
+                privacyTitle: "Informace o tvém profilu",
+                privacyText: "Údaje profilu se ukládají do tohoto prohlížeče na tomto zařízení. Neodesílají se do online účtu ani databáze. Nezadávej sem hesla, adresy ani jiné soukromé informace.",
+
+                footerCopy: "Místo pro objevování, učení a tvoření. Pokládej otázky a oslavuj každý další krok.",
+                report: "🏴 Nahlásit",
+                feedback: "💬 Odeslat zpětnou vazbu",
+                motto: "Uč se • Tvoř • Objevuj",
+
+                modalTitle: "GAW Config Center",
+                modalText: "Instalace GAW Config Center zatím není s touto stránkou propojena.",
+                closeButton: "Rozumím",
+
+                grade1: "1. ročník",
+                grade2: "2. ročník",
+                grade3: "3. ročník",
+                grade4: "4. ročník",
+                grade5: "5. ročník",
+                grade6: "6. ročník",
+                grade7: "7. ročník",
+                grade8: "8. ročník",
+                grade9: "9. ročník"
+
+            }
+
+        };
+
+
+        /* LANGUAGE SETTINGS */
+
+        const LANGUAGE_KEYS = [
+            "gawworkbooksLanguage",
+            "gaworkbooksLanguage"
+        ];
+
+        const languageSelector = document.getElementById("languageSelector");
+
+        let currentLanguage = "en";
+        let statusKey = "statusUnchanged";
+
+        function getSavedLanguage() {
+
+            const urlLanguage = new URLSearchParams(
+                window.location.search
+            ).get("lang");
+
+            if (
+                urlLanguage &&
+                Object.prototype.hasOwnProperty.call(translations, urlLanguage)
+            ) {
+                return urlLanguage;
+            }
+
+            try {
+
+                for (const key of LANGUAGE_KEYS) {
+
+                    const savedLanguage = localStorage.getItem(key);
+
+                    if (
+                        savedLanguage &&
+                        Object.prototype.hasOwnProperty.call(translations, savedLanguage)
+                    ) {
+                        return savedLanguage;
+                    }
+
+                }
+
+            } catch (error) {
+                console.warn("Could not read the saved language setting.");
+            }
+
+            return "en";
+        }
+
+
+        function saveLanguage(language) {
+
+            try {
+
+                LANGUAGE_KEYS.forEach(key => {
+                    localStorage.setItem(key, language);
+                });
+
+            } catch (error) {
+                console.warn("Could not save the language setting.");
+            }
+
+        }
+
+
+        function updateLanguageLinks(language) {
+
+            document.querySelectorAll("a[data-language-target]").forEach(link => {
+
+                const href = link.getAttribute("href");
+
+                if (!href || href.startsWith("#")) {
+                    return;
+                }
+
+                try {
+
+                    const destination = new URL(
+                        href,
+                        window.location.href
+                    );
+
+                    if (destination.origin === window.location.origin) {
+                        destination.searchParams.set("lang", language);
+                        link.href = destination.href;
+                    }
+
+                } catch (error) {
+                    console.warn("Could not update a navigation link.");
+                }
+
+            });
+
+        }
+
+
+        function applyLanguage(language) {
+
+            if (!Object.prototype.hasOwnProperty.call(translations, language)) {
+                language = "en";
+            }
+
+            currentLanguage = language;
+
+            const dictionary = translations[language];
+
+            document.documentElement.lang = language;
+
+            document.querySelectorAll("[data-translate]").forEach(element => {
+
+                const key = element.dataset.translate;
+
+                if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+                    element.textContent = dictionary[key];
+                }
+
+            });
+
+
+            document.querySelectorAll("[data-translate-placeholder]").forEach(element => {
+
+                const key = element.dataset.translatePlaceholder;
+
+                if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+                    element.placeholder = dictionary[key];
+                }
+
+            });
+
+
+            languageSelector.value = language;
+
+            const profileButton = document.querySelector(".profile-button");
+
+            if (profileButton) {
+                profileButton.setAttribute(
+                    "aria-label",
+                    language === "cs" ? "Můj profil" : "My Profile"
+                );
+
+                profileButton.title =
+                    language === "cs" ? "Můj profil" : "My Profile";
+            }
+
+            saveLanguage(language);
+            updateLanguageLinks(language);
+            updateProfilePreview();
+
+            const saveStatus = document.getElementById("saveStatus");
+
+            if (saveStatus) {
+                saveStatus.textContent = dictionary[statusKey];
+            }
+
+        }
+
+
+        languageSelector.addEventListener("change", function () {
+            applyLanguage(this.value);
+        });
+
+
+        /* PROFILE STORAGE */
+
+        const PROFILE_STORAGE_KEY = "gawProfileData";
+
+        const profileForm = document.getElementById("profileForm");
+
+        const displayNameInput = document.getElementById("displayName");
+        const avatarSelect = document.getElementById("avatarSelect");
+        const gradeSelect = document.getElementById("gradeSelect");
+        const subjectSelect = document.getElementById("subjectSelect");
+        const learningGoalInput = document.getElementById("learningGoal");
+
+        const avatarPreview = document.getElementById("avatarPreview");
+        const profileNamePreview = document.getElementById("profileNamePreview");
+        const profileGradePreview = document.getElementById("profileGradePreview");
+        const saveStatus = document.getElementById("saveStatus");
+
+
+        const defaultProfile = {
+            displayName: "",
+            avatar: "🎓",
+            grade: "",
+            subject: "",
+            learningGoal: ""
+        };
+
+
+        function getStoredProfile() {
+
+            try {
+
+                const savedProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
+
+                if (!savedProfile) {
+                    return { ...defaultProfile };
+                }
+
+                const parsedProfile = JSON.parse(savedProfile);
+
+                if (
+                    !parsedProfile ||
+                    typeof parsedProfile !== "object" ||
+                    Array.isArray(parsedProfile)
+                ) {
+                    return { ...defaultProfile };
+                }
+
+                return {
+                    displayName:
+                        typeof parsedProfile.displayName === "string"
+                            ? parsedProfile.displayName.slice(0, 30)
+                            : "",
+
+                    avatar:
+                        typeof parsedProfile.avatar === "string"
+                            ? parsedProfile.avatar
+                            : "🎓",
+
+                    grade:
+                        typeof parsedProfile.grade === "string"
+                            ? parsedProfile.grade
+                            : "",
+
+                    subject:
+                        typeof parsedProfile.subject === "string"
+                            ? parsedProfile.subject
+                            : "",
+
+                    learningGoal:
+                        typeof parsedProfile.learningGoal === "string"
+                            ? parsedProfile.learningGoal.slice(0, 160)
+                            : ""
+                };
+
+            } catch (error) {
+
+                console.warn("Could not load the saved profile.");
+                return { ...defaultProfile };
+
+            }
+
+        }
+
+
+        function setFormValues(profile) {
+
+            displayNameInput.value = profile.displayName || "";
+
+            const validAvatars = Array.from(avatarSelect.options)
+                .map(option => option.value);
+
+            avatarSelect.value = validAvatars.includes(profile.avatar)
+                ? profile.avatar
+                : "🎓";
+
+            const validGrades = Array.from(gradeSelect.options)
+                .map(option => option.value);
+
+            gradeSelect.value = validGrades.includes(profile.grade)
+                ? profile.grade
+                : "";
+
+            const validSubjects = Array.from(subjectSelect.options)
+                .map(option => option.value);
+
+            subjectSelect.value = validSubjects.includes(profile.subject)
+                ? profile.subject
+                : "";
+
+            learningGoalInput.value = profile.learningGoal || "";
+
+            updateProfilePreview();
+
+        }
+
+
+        function getSelectedGradeText() {
+
+            const selectedOption = gradeSelect.options[
+                gradeSelect.selectedIndex
+            ];
+
+            if (!selectedOption || !gradeSelect.value) {
+                return translations[currentLanguage].gradeNotSelected;
+            }
+
+            return selectedOption.textContent;
+
+        }
+
+
+        function updateProfilePreview() {
+
+            const name = displayNameInput.value.trim();
+
+            profileNamePreview.textContent = name || (
+                currentLanguage === "cs" ? "Student" : "Learner"
+            );
+
+            avatarPreview.textContent = avatarSelect.value || "🎓";
+
+            profileGradePreview.textContent = getSelectedGradeText();
+
+        }
+
+
+        function setStatus(key) {
+
+            statusKey = key;
+
+            saveStatus.textContent =
+                translations[currentLanguage][key];
+
+        }
+
+
+        /* LOAD PROFILE */
+
+        const initialProfile = getStoredProfile();
+
+        setFormValues(initialProfile);
+
+
+        /* LIVE PROFILE PREVIEW */
+
+        profileForm.addEventListener("input", updateProfilePreview);
+        profileForm.addEventListener("change", updateProfilePreview);
+
+
+        /* SAVE PROFILE */
+
+        profileForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const profileData = {
+
+                displayName: displayNameInput.value
+                    .trim()
+                    .slice(0, 30),
+
+                avatar: avatarSelect.value,
+
+                grade: gradeSelect.value,
+
+                subject: subjectSelect.value,
+
+                learningGoal: learningGoalInput.value
+                    .trim()
+                    .slice(0, 160)
+
+            };
+
+            try {
+
+                localStorage.setItem(
+                    PROFILE_STORAGE_KEY,
+                    JSON.stringify(profileData)
+                );
+
+                setFormValues(profileData);
+                setStatus("statusSaved");
+
+            } catch (error) {
+
+                console.warn("Could not save the profile.");
+                setStatus("statusError");
+
+            }
+
+        });
+
+
+        /* RESET PROFILE */
+
+        document.getElementById("resetProfile").addEventListener("click", function () {
+
+            try {
+
+                localStorage.removeItem(PROFILE_STORAGE_KEY);
+
+                setFormValues(defaultProfile);
+                setStatus("statusReset");
+
+            } catch (error) {
+
+                console.warn("Could not reset the profile.");
+                setStatus("statusError");
+
+            }
+
+        });
+
+
+        /* CONFIG CENTER MODAL */
+
+        const infoModal = document.getElementById("infoModal");
+
+        document.getElementById("configCenterButton").addEventListener("click", function () {
+
+            infoModal.classList.add("open");
+
+        });
+
+
+        document.getElementById("closeModal").addEventListener("click", function () {
+
+            infoModal.classList.remove("open");
+
+        });
+
+
+        infoModal.addEventListener("click", function (event) {
+
+            if (event.target === infoModal) {
+                infoModal.classList.remove("open");
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                infoModal.classList.remove("open");
+            }
+
+        });
+
+
+        /* PAGE TRANSITIONS */
+
+        document.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", function (event) {
+
+                if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                ) {
+                    return;
+                }
+
+                const href = link.getAttribute("href");
+
+                if (!href || href.startsWith("#")) {
+                    return;
+                }
+
+                try {
+
+                    const destination = new URL(
+                        href,
+                        window.location.href
+                    );
+
+                    if (
+                        destination.origin === window.location.origin &&
+                        destination.href !== window.location.href
+                    ) {
+                        document.body.classList.add("page-leaving");
+                    }
+
+                } catch (error) {
+                    console.warn("Could not start the page transition.");
+                }
+
+            });
+
+        });
+
+
+        /* STARTUP */
+
+        applyLanguage(getSavedLanguage());
+
+    </script>
+
+</body>
+</html>

@@ -306,7 +306,7 @@
             box-shadow: 0 5px 15px rgba(84,137,255,0.2);
         }
 
-        .signup-button:hover {
+        .signup-button:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(84,137,255,0.3);
         }
@@ -315,13 +315,21 @@
             transform: scale(0.98);
         }
 
+        .signup-button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
         /* MESSAGE */
 
         .message {
             text-align: center;
             margin-top: 15px;
             font-weight: bold;
-            font-size: 14px;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .message.error {
@@ -330,6 +338,10 @@
 
         .message.success {
             color: #16803d;
+        }
+
+        .message.warning {
+            color: #a45b16;
         }
 
         /* LOGIN */
@@ -468,6 +480,17 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+        }
+
     </style>
 </head>
 
@@ -482,6 +505,7 @@
         </a>
 
     </header>
+
 
     <!-- MAIN -->
 
@@ -530,6 +554,7 @@
 
             </section>
 
+
             <!-- RIGHT PANEL -->
 
             <section class="signup-panel">
@@ -539,6 +564,9 @@
                 <p class="subtitle">
                     Fill in the details below to join GenAlpha Workbooks.
                 </p>
+
+
+                <!-- SIGNUP FORM -->
 
                 <form id="signupForm">
 
@@ -554,10 +582,12 @@
                             name="fullname"
                             placeholder="Enter your full name"
                             autocomplete="name"
+                            maxlength="80"
                             required
                         >
 
                     </div>
+
 
                     <!-- EMAIL -->
 
@@ -575,6 +605,7 @@
                         >
 
                     </div>
+
 
                     <!-- USERNAME -->
 
@@ -594,6 +625,7 @@
                         >
 
                     </div>
+
 
                     <!-- PASSWORD -->
 
@@ -629,6 +661,7 @@
 
                     </div>
 
+
                     <!-- CONFIRM PASSWORD -->
 
                     <div class="form-group">
@@ -660,6 +693,7 @@
 
                     </div>
 
+
                     <!-- TERMS -->
 
                     <div class="terms">
@@ -679,11 +713,13 @@
 
                     </div>
 
+
                     <!-- BUTTON -->
 
                     <button
                         type="submit"
                         class="signup-button"
+                        id="signupButton"
                     >
                         🚀 Create Account
                     </button>
@@ -697,12 +733,14 @@
 
                 </form>
 
+
                 <!-- LOGIN -->
 
                 <p class="login-link">
                     Already have an account?
                     <a href="./loginbackend.html">Log In</a>
                 </p>
+
 
                 <!-- BACK -->
 
@@ -715,6 +753,7 @@
         </div>
 
     </main>
+
 
     <!-- FOOTER -->
 
@@ -732,132 +771,572 @@
 
     </footer>
 
-    <!-- JAVASCRIPT -->
 
-    <script>
+    <!-- FIREBASE + JAVASCRIPT -->
 
-        // SHOW / HIDE PASSWORD
+    <script type="module">
 
-        function togglePassword(id, button) {
+        import {
+            initializeApp
+        } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            setPersistence,
+            browserLocalPersistence,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+        /*
+        =========================================
+        FIREBASE CONFIGURATION
+        =========================================
+
+        IMPORTANT:
+
+        Copy the SAME Firebase configuration from
+        your loginbackend.html file.
+
+        Replace all four placeholder values below.
+
+        Do not put passwords or private server keys here.
+        */
+
+
+        const firebaseConfig = {
+
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            appId: "YOUR_APP_ID"
+
+        };
+
+
+        /* =========================================
+           INITIALIZE FIREBASE
+        ========================================= */
+
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        let firebaseReady = false;
+        let registrationInProgress = false;
+
+
+        const form = document.getElementById("signupForm");
+
+        const signupButton =
+            document.getElementById("signupButton");
+
+        const message =
+            document.getElementById("message");
+
+
+        function isFirebaseConfigured() {
+
+            return [
+                firebaseConfig.apiKey,
+                firebaseConfig.authDomain,
+                firebaseConfig.projectId,
+                firebaseConfig.appId
+
+            ].every(value =>
+
+                typeof value === "string" &&
+                value.trim() !== "" &&
+                !value.includes("YOUR_")
+
+            );
+
+        }
+
+
+        function showMessage(text, type = "") {
+
+            message.textContent = text;
+
+            message.className = "message";
+
+            if (type) {
+                message.classList.add(type);
+            }
+
+        }
+
+
+        function setLoading(isLoading) {
+
+            signupButton.disabled = isLoading;
+
+            signupButton.textContent = isLoading
+                ? "Creating Your Account..."
+                : "🚀 Create Account";
+
+        }
+
+
+        if (isFirebaseConfigured()) {
+
+            try {
+
+                app = initializeApp(firebaseConfig);
+
+                auth = getAuth(app);
+
+                db = getFirestore(app);
+
+                firebaseReady = true;
+
+            } catch (error) {
+
+                console.error("Firebase initialization error:", error);
+
+                showMessage(
+                    "Firebase could not be initialized. Check your Firebase configuration.",
+                    "error"
+                );
+
+            }
+
+        } else {
+
+            showMessage(
+                "Firebase setup is not finished. Add your Firebase web configuration before creating an account.",
+                "error"
+            );
+
+        }
+
+
+        /* =========================================
+           SHOW / HIDE PASSWORD
+        ========================================= */
+
+        window.togglePassword = function(id, button) {
 
             const input = document.getElementById(id);
 
             if (input.type === "password") {
 
                 input.type = "text";
+
                 button.textContent = "Hide";
 
             } else {
 
                 input.type = "password";
+
                 button.textContent = "Show";
 
             }
 
+        };
+
+
+        /* =========================================
+           FIREBASE ERROR MESSAGES
+        ========================================= */
+
+        function getFriendlyError(error) {
+
+            const code = error?.code || "";
+
+            if (code === "auth/email-already-in-use") {
+                return "An account with this email already exists. Please sign in instead.";
+            }
+
+            if (code === "auth/invalid-email") {
+                return "Please enter a valid email address.";
+            }
+
+            if (code === "auth/weak-password") {
+                return "Your password is too weak. Please choose a stronger password.";
+            }
+
+            if (code === "auth/operation-not-allowed") {
+                return "Email and password registration is not enabled in Firebase Authentication.";
+            }
+
+            if (code === "auth/network-request-failed") {
+                return "A network error occurred. Check your internet connection.";
+            }
+
+            if (code === "auth/too-many-requests") {
+                return "Too many attempts. Please try again later.";
+            }
+
+            return "Something went wrong while creating your account. Please try again.";
+
         }
 
-        // FORM VALIDATION
 
-        document.getElementById("signupForm")
-            .addEventListener("submit", function(event) {
+        /* =========================================
+           CREATE ACCOUNT + AUTOMATIC SIGN IN
+        ========================================= */
 
-                event.preventDefault();
+        form.addEventListener("submit", async function(event) {
 
-                const fullname =
-                    document.getElementById("fullname").value.trim();
+            event.preventDefault();
 
-                const email =
-                    document.getElementById("email").value.trim();
+            if (registrationInProgress) {
+                return;
+            }
 
-                const username =
-                    document.getElementById("username").value.trim();
+            if (!firebaseReady || !auth || !db) {
 
-                const password =
-                    document.getElementById("password").value;
+                showMessage(
+                    "Firebase setup is not complete. Please add your Firebase configuration first.",
+                    "error"
+                );
 
-                const confirmPassword =
-                    document.getElementById("confirmPassword").value;
+                return;
 
-                const terms =
-                    document.getElementById("terms").checked;
+            }
 
-                const message =
-                    document.getElementById("message");
 
-                message.className = "message";
-                message.textContent = "";
+            // GET FORM VALUES
 
-                // CHECK REQUIRED FIELDS
+            const fullname =
+                document.getElementById("fullname")
+                    .value.trim();
 
-                if (!fullname || !email || !username ||
-                    !password || !confirmPassword) {
+            const email =
+                document.getElementById("email")
+                    .value.trim().toLowerCase();
 
-                    message.classList.add("error");
-                    message.textContent =
-                        "Please complete all fields.";
+            const username =
+                document.getElementById("username")
+                    .value.trim();
 
-                    return;
+            const password =
+                document.getElementById("password")
+                    .value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword")
+                    .value;
+
+            const terms =
+                document.getElementById("terms").checked;
+
+
+            // CHECK REQUIRED FIELDS
+
+            if (
+                !fullname ||
+                !email ||
+                !username ||
+                !password ||
+                !confirmPassword
+            ) {
+
+                showMessage(
+                    "Please complete all fields.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // CHECK USERNAME
+
+            if (username.length < 3) {
+
+                showMessage(
+                    "Your username must be at least 3 characters.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // CHECK PASSWORD LENGTH
+
+            if (password.length < 8) {
+
+                showMessage(
+                    "Your password must be at least 8 characters.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // CHECK PASSWORD MATCH
+
+            if (password !== confirmPassword) {
+
+                showMessage(
+                    "Passwords do not match.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // CHECK TERMS
+
+            if (!terms) {
+
+                showMessage(
+                    "Please agree to the Terms and Conditions.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+
+            // START REGISTRATION
+
+            registrationInProgress = true;
+
+            setLoading(true);
+
+            showMessage("Creating your account...");
+
+
+            let accountCreated = false;
+
+
+            try {
+
+                /*
+                Firebase persistence:
+
+                Keep the new account signed in across browser
+                restarts on this device.
+
+                createUserWithEmailAndPassword also signs the
+                newly created user in automatically.
+                */
+
+
+                await setPersistence(
+                    auth,
+                    browserLocalPersistence
+                );
+
+
+                // CREATE FIREBASE AUTHENTICATION ACCOUNT
+
+                const credential =
+                    await createUserWithEmailAndPassword(
+                        auth,
+                        email,
+                        password
+                    );
+
+                const user = credential.user;
+
+                accountCreated = true;
+
+
+                /*
+                =========================================
+                SAVE THE USER'S FIREBASE AUTH PROFILE
+                =========================================
+                */
+
+                try {
+
+                    await updateProfile(user, {
+
+                        displayName: fullname
+
+                    });
+
+                } catch (profileError) {
+
+                    console.warn(
+                        "Could not update the Firebase display name:",
+                        profileError
+                    );
 
                 }
 
-                // CHECK USERNAME
 
-                if (username.length < 3) {
+                /*
+                =========================================
+                CREATE FIRESTORE USER DOCUMENT
+                =========================================
 
-                    message.classList.add("error");
-                    message.textContent =
-                        "Your username must be at least 3 characters.";
+                Document location:
 
-                    return;
+                users / USER_UID
+
+                Passwords are NOT stored in Firestore.
+                Firebase Authentication handles them.
+                */
+
+
+                let firestoreSaved = false;
+
+                try {
+
+                    const userRef = doc(
+                        db,
+                        "users",
+                        user.uid
+                    );
+
+                    await setDoc(userRef, {
+
+                        uid: user.uid,
+
+                        email: user.email || email,
+
+                        displayName: fullname,
+
+                        username: username,
+
+                        profile: {
+
+                            displayName: fullname,
+
+                            username: username,
+
+                            avatar: "🎓",
+
+                            grade: "",
+
+                            subject: "",
+
+                            learningGoal: ""
+
+                        },
+
+                        stats: {
+
+                            workbooksCompleted: 0,
+
+                            exercisesCompleted: 0,
+
+                            correctAnswers: 0,
+
+                            questionsAnswered: 0
+
+                        },
+
+                        createdAt: serverTimestamp(),
+
+                        updatedAt: serverTimestamp()
+
+                    });
+
+                    firestoreSaved = true;
+
+                } catch (firestoreError) {
+
+                    console.error(
+                        "Could not save the Firestore user document:",
+                        firestoreError
+                    );
 
                 }
 
-                // CHECK PASSWORD LENGTH
 
-                if (password.length < 8) {
+                /*
+                =========================================
+                SUCCESS + REDIRECT
+                =========================================
+                */
 
-                    message.classList.add("error");
-                    message.textContent =
-                        "Your password must be at least 8 characters.";
 
-                    return;
+                if (firestoreSaved) {
 
-                }
+                    showMessage(
+                        "✓ Your account has been created! You are signed in. Opening your profile...",
+                        "success"
+                    );
 
-                // CHECK PASSWORD MATCH
+                } else {
 
-                if (password !== confirmPassword) {
-
-                    message.classList.add("error");
-                    message.textContent =
-                        "Passwords do not match.";
-
-                    return;
-
-                }
-
-                // CHECK TERMS
-
-                if (!terms) {
-
-                    message.classList.add("error");
-                    message.textContent =
-                        "Please agree to the Terms and Conditions.";
-
-                    return;
+                    showMessage(
+                        "Your account was created and you are signed in, but your profile record could not be saved. Check your Firestore setup. Opening your profile...",
+                        "warning"
+                    );
 
                 }
 
-                // FRONT-END DEMO ONLY
 
-                message.classList.add("success");
+                // AUTOMATICALLY OPEN THE PROFILE PAGE
 
-                message.textContent =
-                    "The form is valid! Connect an account system to finish registration.";
+                window.setTimeout(function() {
 
-            });
+                    window.location.replace("./profile.html");
 
-        // PAGE TRANSITION
+                }, 1000);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Account creation error:",
+                    error
+                );
+
+
+                if (accountCreated) {
+
+                    /*
+                    The Firebase account has already been created
+                    and the user is signed in. Do not tell them
+                    the registration itself failed.
+                    */
+
+                    showMessage(
+                        "Your account has been created and you are signed in. Some profile information could not be saved. Opening your profile...",
+                        "warning"
+                    );
+
+                    window.setTimeout(function() {
+
+                        window.location.replace("./profile.html");
+
+                    }, 1500);
+
+                } else {
+
+                    showMessage(
+                        getFriendlyError(error),
+                        "error"
+                    );
+
+                    registrationInProgress = false;
+
+                    setLoading(false);
+
+                }
+
+            }
+
+        });
+
+
+        /* =========================================
+           PAGE TRANSITIONS
+        ========================================= */
 
         document.querySelectorAll("a").forEach(function(link) {
 
@@ -866,18 +1345,32 @@
                 const href = link.getAttribute("href");
 
                 if (
-                    href &&
-                    !href.startsWith("#") &&
-                    !href.startsWith("javascript:")
+                    !href ||
+                    href.startsWith("#") ||
+                    href.startsWith("javascript:")
                 ) {
+                    return;
+                }
 
-                    event.preventDefault();
+                if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                ) {
+                    return;
+                }
+
+                const destination = new URL(
+                    href,
+                    window.location.href
+                );
+
+                if (destination.origin === window.location.origin) {
 
                     document.body.classList.add("page-leaving");
-
-                    setTimeout(function() {
-                        window.location.href = href;
-                    }, 250);
 
                 }
 
@@ -888,5 +1381,4 @@
     </script>
 
 </body>
-
 </html>
