@@ -1,0 +1,2508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2878e8">
+    <title>GenAlpha Workbooks | Audiobook Collection</title>
+
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            color: #263653;
+            background: #f4faff;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select { font: inherit; }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid rgba(40,120,232,.55);
+            outline-offset: 3px;
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 16px clamp(18px, 5vw, 65px);
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2878e8;
+            font-weight: 900;
+            font-size: 22px;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(135deg,#54c8ff,#7587ff);
+            box-shadow: 0 5px 13px rgba(84,137,255,.2);
+            font-size: 23px;
+        }
+
+        .header-right {
+            display:flex;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .main-nav {
+            display:flex;
+            align-items:center;
+            gap:7px;
+            flex-wrap:wrap;
+        }
+
+        .main-nav a {
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #263653;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color:#2878e8;
+            background:#eaf4ff;
+        }
+
+        #languageSelector {
+            min-height: 39px;
+            padding: 8px 10px;
+            border: 1px solid #d5e5f7;
+            border-radius: 10px;
+            background: white;
+            color: #263653;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 67px 20px 62px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(125deg,#328de9,#657ff0 62%,#8b8cf4);
+        }
+
+        .hero::before,
+        .hero::after {
+            content:"";
+            position:absolute;
+            border:1px solid rgba(255,255,255,.2);
+            border-radius:50%;
+            pointer-events:none;
+        }
+
+        .hero::before {
+            width:330px;
+            height:330px;
+            top:-190px;
+            right:-50px;
+        }
+
+        .hero::after {
+            width:260px;
+            height:260px;
+            bottom:-180px;
+            left:-60px;
+        }
+
+        .hero-inner {
+            position:relative;
+            z-index:1;
+            max-width:800px;
+            margin:auto;
+        }
+
+        .hero-label {
+            display:inline-block;
+            padding:8px 15px;
+            border:1px solid rgba(255,255,255,.4);
+            border-radius:30px;
+            background:rgba(255,255,255,.15);
+            font-size:11px;
+            font-weight:900;
+            letter-spacing:1.5px;
+        }
+
+        .hero h1 {
+            margin:17px 0 12px;
+            font-size:clamp(34px,5vw,52px);
+            letter-spacing:-1px;
+        }
+
+        .hero p {
+            max-width:680px;
+            margin:0 auto;
+            color:#edf6ff;
+            font-size:15px;
+            line-height:1.8;
+        }
+
+        .hero-counts {
+            display:flex;
+            justify-content:center;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-top:25px;
+        }
+
+        .hero-counts span {
+            padding:9px 13px;
+            border:1px solid rgba(255,255,255,.25);
+            border-radius:30px;
+            background:rgba(255,255,255,.13);
+            font-size:12px;
+            font-weight:800;
+        }
+
+        /* MAIN */
+
+        .page-container {
+            width:min(1250px,calc(100% - 38px));
+            margin:0 auto;
+            padding:34px 0 65px;
+        }
+
+        .intro-row {
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-end;
+            gap:20px;
+            margin-bottom:22px;
+            flex-wrap:wrap;
+        }
+
+        .intro-row h2 {
+            margin:0 0 7px;
+            color:#2878e8;
+            font-size:26px;
+        }
+
+        .intro-row p {
+            margin:0;
+            color:#64788b;
+            font-size:13px;
+            line-height:1.65;
+        }
+
+        .catalogue-total {
+            padding:10px 14px;
+            border:1px solid #d8e9fa;
+            border-radius:12px;
+            background:#fff;
+            color:#2878e8;
+            font-size:12px;
+            font-weight:900;
+            white-space:nowrap;
+        }
+
+        /* NOTICE */
+
+        .audio-notice {
+            display:flex;
+            align-items:flex-start;
+            gap:12px;
+            margin:20px 0 27px;
+            padding:15px 17px;
+            border:1px solid #d9e8f7;
+            border-radius:14px;
+            background:#fff;
+            color:#62798f;
+            font-size:12px;
+            line-height:1.65;
+        }
+
+        .audio-notice strong {
+            display:block;
+            color:#365b7d;
+            margin-bottom:3px;
+        }
+
+        .notice-icon {
+            flex:0 0 34px;
+            display:grid;
+            place-items:center;
+            width:34px;
+            height:34px;
+            border-radius:10px;
+            background:#eaf4ff;
+            font-size:18px;
+        }
+
+        /* FILTERS */
+
+        .filter-panel {
+            margin:24px 0 32px;
+            padding:22px;
+            border:1px solid #e0edfa;
+            border-radius:18px;
+            background:#fff;
+            box-shadow:0 5px 17px rgba(42,91,145,.05);
+        }
+
+        .filter-panel h2 {
+            margin:0 0 16px;
+            color:#2d5f92;
+            font-size:18px;
+        }
+
+        .filter-grid {
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr;
+            gap:14px;
+        }
+
+        .filter-group label {
+            display:block;
+            margin-bottom:7px;
+            color:#526984;
+            font-size:11px;
+            font-weight:900;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            width:100%;
+            min-height:44px;
+            padding:11px 12px;
+            border:1px solid #d7e6f7;
+            border-radius:10px;
+            background:#fbfdff;
+            color:#263653;
+            outline:none;
+            font-size:13px;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            border-color:#70aef0;
+            box-shadow:0 0 0 3px rgba(40,120,232,.08);
+        }
+
+        .filter-bottom {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            margin-top:14px;
+            flex-wrap:wrap;
+        }
+
+        #matchingCount {
+            color:#71849a;
+            font-size:12px;
+            font-weight:700;
+        }
+
+        .reset-button {
+            padding:9px 14px;
+            border:1px solid #d5e7f8;
+            border-radius:9px;
+            color:#2878e8;
+            background:#edf6ff;
+            font-size:11px;
+            font-weight:900;
+            cursor:pointer;
+            transition:.2s ease;
+        }
+
+        .reset-button:hover {
+            background:#dceeff;
+            transform:translateY(-2px);
+        }
+
+        /* CATEGORY SECTIONS */
+
+        .collection-section {
+            margin:40px 0 46px;
+            scroll-margin-top:20px;
+        }
+
+        .collection-heading {
+            display:flex;
+            justify-content:space-between;
+            align-items:flex-end;
+            gap:15px;
+            margin-bottom:17px;
+            flex-wrap:wrap;
+        }
+
+        .collection-heading h2 {
+            margin:0 0 6px;
+            color:#2878e8;
+            font-size:25px;
+        }
+
+        .collection-heading p {
+            margin:0;
+            color:#6b8095;
+            font-size:12px;
+            line-height:1.6;
+        }
+
+        .section-count {
+            padding:7px 11px;
+            border:1px solid #d8e9fa;
+            border-radius:20px;
+            color:#4381bd;
+            background:#fff;
+            font-size:10px;
+            font-weight:900;
+            white-space:nowrap;
+        }
+
+        .audiobook-grid {
+            display:grid;
+            grid-template-columns:repeat(4,minmax(0,1fr));
+            gap:16px;
+        }
+
+        .audio-card {
+            display:flex;
+            flex-direction:column;
+            min-width:0;
+            overflow:hidden;
+            border:1px solid #deebf8;
+            border-radius:17px;
+            background:#fff;
+            box-shadow:0 5px 16px rgba(39,87,137,.055);
+            transition:transform .22s ease,box-shadow .22s ease;
+            animation:cardIn .3s ease both;
+        }
+
+        .audio-card:hover {
+            transform:translateY(-4px);
+            box-shadow:0 12px 25px rgba(39,87,137,.12);
+        }
+
+        @keyframes cardIn {
+            from {opacity:0;transform:translateY(8px);}
+            to {opacity:1;transform:translateY(0);}
+        }
+
+        .audio-art {
+            position:relative;
+            display:grid;
+            place-items:center;
+            min-height:130px;
+            overflow:hidden;
+            color:white;
+            background:linear-gradient(135deg,#348ddc,#80b9f5);
+        }
+
+        .audio-art::after {
+            content:"";
+            position:absolute;
+            width:160px;
+            height:160px;
+            right:-55px;
+            bottom:-100px;
+            border:1px solid rgba(255,255,255,.22);
+            border-radius:50%;
+            box-shadow:0 0 0 17px rgba(255,255,255,.05),0 0 0 36px rgba(255,255,255,.04);
+        }
+
+        .audio-art .emoji {
+            position:relative;
+            z-index:1;
+            font-size:48px;
+            text-shadow:0 5px 12px rgba(0,0,0,.12);
+        }
+
+        .audio-art .art-label {
+            position:absolute;
+            z-index:1;
+            left:13px;
+            top:12px;
+            padding:5px 8px;
+            border:1px solid rgba(255,255,255,.3);
+            border-radius:20px;
+            background:rgba(255,255,255,.17);
+            font-size:8px;
+            font-weight:900;
+            letter-spacing:1px;
+        }
+
+        .audio-card:nth-child(4n+2) .audio-art {
+            background:linear-gradient(135deg,#7354b8,#a18add);
+        }
+
+        .audio-card:nth-child(4n+3) .audio-art {
+            background:linear-gradient(135deg,#168b91,#5ac6c0);
+        }
+
+        .audio-card:nth-child(4n+4) .audio-art {
+            background:linear-gradient(135deg,#d77b36,#f3ad62);
+        }
+
+        .audio-card-body {
+            display:flex;
+            flex-direction:column;
+            flex:1;
+            padding:15px;
+        }
+
+        .audio-meta {
+            display:flex;
+            justify-content:space-between;
+            gap:6px;
+            flex-wrap:wrap;
+            margin-bottom:9px;
+        }
+
+        .subject-pill,
+        .grade-pill {
+            display:inline-block;
+            padding:5px 8px;
+            border-radius:20px;
+            font-size:9px;
+            font-weight:900;
+        }
+
+        .subject-pill {
+            color:#2878b9;
+            background:#eaf4ff;
+        }
+
+        .grade-pill {
+            color:#60768c;
+            background:#f1f5f9;
+        }
+
+        .audio-card h3 {
+            margin:0 0 8px;
+            color:#2c5078;
+            font-size:15px;
+            line-height:1.4;
+            overflow-wrap:anywhere;
+        }
+
+        .audio-card p {
+            margin:0 0 13px;
+            color:#718399;
+            font-size:11px;
+            line-height:1.65;
+        }
+
+        .audio-card-footer {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:8px;
+            margin-top:auto;
+            padding-top:11px;
+            border-top:1px solid #edf2f7;
+        }
+
+        .planned-length {
+            color:#8394a7;
+            font-size:10px;
+            font-weight:700;
+        }
+
+        .details-button {
+            padding:8px 10px;
+            border:0;
+            border-radius:8px;
+            background:#2878e8;
+            color:white;
+            font-size:10px;
+            font-weight:900;
+            cursor:pointer;
+            transition:.2s ease;
+        }
+
+        .details-button:hover {
+            background:#195eaa;
+            transform:translateY(-1px);
+        }
+
+        .show-more-wrap {
+            display:flex;
+            justify-content:center;
+            margin-top:19px;
+        }
+
+        .show-more-button {
+            padding:11px 20px;
+            border:1px solid #cfe2f5;
+            border-radius:30px;
+            background:#fff;
+            color:#2878e8;
+            font-size:11px;
+            font-weight:900;
+            cursor:pointer;
+            transition:.2s ease;
+        }
+
+        .show-more-button:hover {
+            background:#eaf4ff;
+            transform:translateY(-2px);
+        }
+
+        .empty-section {
+            display:none;
+            padding:25px;
+            border:1px dashed #cbdced;
+            border-radius:14px;
+            color:#74869a;
+            background:#fff;
+            text-align:center;
+            font-size:12px;
+        }
+
+        /* DETAILS MODAL */
+
+        .modal-backdrop {
+            position:fixed;
+            z-index:50;
+            inset:0;
+            display:none;
+            place-items:center;
+            padding:20px;
+            background:rgba(24,44,72,.55);
+            backdrop-filter:blur(5px);
+        }
+
+        .modal-backdrop.open {
+            display:grid;
+        }
+
+        .details-modal {
+            width:min(100%,470px);
+            max-height:90vh;
+            overflow:auto;
+            padding:26px;
+            border:1px solid #e0ecf8;
+            border-radius:22px;
+            background:#fff;
+            box-shadow:0 22px 65px rgba(0,0,0,.2);
+            animation:modalIn .22s ease both;
+        }
+
+        @keyframes modalIn {
+            from {opacity:0;transform:translateY(9px) scale(.98);}
+            to {opacity:1;transform:translateY(0) scale(1);}
+        }
+
+        .modal-top {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+        }
+
+        .modal-art {
+            display:grid;
+            place-items:center;
+            width:57px;
+            height:57px;
+            border-radius:17px;
+            background:#eaf4ff;
+            font-size:30px;
+        }
+
+        .modal-close-x {
+            width:34px;
+            height:34px;
+            border:0;
+            border-radius:50%;
+            background:#eef4fa;
+            color:#60758a;
+            font-size:19px;
+            cursor:pointer;
+        }
+
+        .details-modal h2 {
+            margin:17px 0 8px;
+            color:#2878e8;
+            font-size:23px;
+            line-height:1.35;
+        }
+
+        .modal-description {
+            color:#687f95;
+            font-size:13px;
+            line-height:1.75;
+        }
+
+        .modal-info {
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+            margin:15px 0;
+        }
+
+        .modal-info span {
+            padding:7px 10px;
+            border-radius:20px;
+            background:#eef6ff;
+            color:#47779f;
+            font-size:10px;
+            font-weight:900;
+        }
+
+        .recording-note {
+            margin:17px 0 0;
+            padding:13px;
+            border:1px solid #f0dfb8;
+            border-radius:12px;
+            background:#fffaf0;
+            color:#896a32;
+            font-size:11px;
+            line-height:1.65;
+        }
+
+        .modal-close-button {
+            width:100%;
+            margin-top:18px;
+            padding:12px;
+            border:0;
+            border-radius:10px;
+            color:#fff;
+            background:#2878e8;
+            font-size:12px;
+            font-weight:900;
+            cursor:pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding:34px 20px 27px;
+            color:#fff;
+            background:#263653;
+            text-align:center;
+        }
+
+        footer h3 {
+            margin:0 0 8px;
+            font-size:19px;
+        }
+
+        footer p {
+            margin:6px 0;
+            color:#c4d2e3;
+            font-size:11px;
+            line-height:1.6;
+        }
+
+        .footer-links {
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+            margin:17px 0;
+        }
+
+        .footer-links a {
+            color:#fff;
+            font-size:11px;
+            font-weight:800;
+        }
+
+        .footer-links a:hover {
+            text-decoration:underline;
+        }
+
+        .motto {
+            color:#e4efff;
+            font-size:12px;
+            font-weight:900;
+            letter-spacing:.5px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width:1000px) {
+            .audiobook-grid {
+                grid-template-columns:repeat(3,minmax(0,1fr));
+            }
+        }
+
+        @media (max-width:720px) {
+            .site-header {
+                flex-direction:column;
+                align-items:center;
+            }
+
+            .header-right {
+                justify-content:center;
+            }
+
+            .main-nav {
+                justify-content:center;
+            }
+
+            .filter-grid {
+                grid-template-columns:1fr 1fr;
+            }
+
+            .filter-group:first-child {
+                grid-column:1/-1;
+            }
+
+            .audiobook-grid {
+                grid-template-columns:repeat(2,minmax(0,1fr));
+                gap:12px;
+            }
+
+            .hero {
+                padding:52px 17px;
+            }
+
+            .page-container {
+                width:calc(100% - 28px);
+                padding-top:25px;
+            }
+        }
+
+        @media (max-width:460px) {
+            .brand {
+                font-size:19px;
+            }
+
+            .header-right {
+                gap:8px;
+            }
+
+            .main-nav {
+                gap:2px;
+            }
+
+            .main-nav a {
+                padding:8px 9px;
+                font-size:11px;
+            }
+
+            #languageSelector {
+                width:100%;
+            }
+
+            .hero h1 {
+                font-size:34px;
+            }
+
+            .hero p {
+                font-size:13px;
+            }
+
+            .hero-counts {
+                gap:7px;
+            }
+
+            .hero-counts span {
+                font-size:10px;
+                padding:8px 10px;
+            }
+
+            .filter-grid {
+                grid-template-columns:1fr;
+            }
+
+            .filter-group:first-child {
+                grid-column:auto;
+            }
+
+            .audiobook-grid {
+                grid-template-columns:1fr;
+            }
+
+            .audio-art {
+                min-height:118px;
+            }
+
+            .audio-card-body {
+                padding:16px;
+            }
+
+            .collection-heading h2 {
+                font-size:22px;
+            }
+
+            .intro-row h2 {
+                font-size:23px;
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior:auto !important;
+                animation-duration:.01ms !important;
+                transition-duration:.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="brand-icon" aria-hidden="true">🎧</span>
+            <span>GenAlpha Workbooks</span>
+        </a>
+
+        <div class="header-right">
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" data-i18n="navHome"> Back </a>
+            </nav>
+
+            <select id="languageSelector" aria-label="Select language">
+                <option value="en">🇬🇧 English</option>
+                <option value="cs">🇨🇿 Čeština</option>
+            </select>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-inner">
+
+            <span class="hero-label" data-i18n="heroLabel">
+                THE GENALPHA AUDIOBOOK LIBRARY
+            </span>
+
+            <h1 data-i18n="heroTitle">
+                Find Your Next Listen! 🎧
+            </h1>
+
+            <p data-i18n="heroText">
+                Explore stories, discoveries and learning adventures. Browse four collections made for curious minds.
+            </p>
+
+            <div class="hero-counts">
+                <span data-i18n="countTrending">🔥 50 Trending</span>
+                <span data-i18n="countRecommended">⭐ 100 Recommended</span>
+                <span data-i18n="countForYou">💙 100 For You</span>
+                <span data-i18n="countMore">📚 150 More Audiobooks</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <main class="page-container">
+
+        <div class="intro-row">
+
+            <div>
+                <h2 data-i18n="libraryTitle">The Audiobook Collection</h2>
+
+                <p data-i18n="libraryText">
+                    Choose a collection, search by topic or filter by school grade.
+                </p>
+            </div>
+
+            <div class="catalogue-total" id="catalogueTotal">
+                400 audiobook ideas
+            </div>
+
+        </div>
+
+
+        <!-- AUDIO RECORDING NOTICE -->
+
+        <div class="audio-notice">
+
+            <div class="notice-icon" aria-hidden="true">ℹ️</div>
+
+            <div>
+                <strong data-i18n="noticeTitle">About this collection</strong>
+
+                <span data-i18n="noticeText">
+                    This page contains 400 original audiobook catalogue ideas. Audio recordings have not been uploaded yet, so the cards currently show book details rather than playing audio.
+                </span>
+            </div>
+
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <section class="filter-panel" aria-labelledby="filterTitle">
+
+            <h2 id="filterTitle" data-i18n="filterTitle">
+                Find an Audiobook
+            </h2>
+
+            <div class="filter-grid">
+
+                <div class="filter-group">
+
+                    <label for="searchInput" data-i18n="searchLabel">
+                        Search by title or topic
+                    </label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        data-i18n-placeholder="searchPlaceholder"
+                        placeholder="Try space, animals, maths..."
+                    >
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="gradeFilter" data-i18n="gradeLabel">
+                        School grade
+                    </label>
+
+                    <select id="gradeFilter">
+                        <option value="all" data-i18n="allGrades">
+                            All grades
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="categoryFilter" data-i18n="categoryLabel">
+                        Collection
+                    </label>
+
+                    <select id="categoryFilter">
+                        <option value="all" data-i18n="allCollections">
+                            All collections
+                        </option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="filter-bottom">
+
+                <span id="matchingCount" aria-live="polite">
+                    Showing all 400 audiobook ideas
+                </span>
+
+                <button class="reset-button"
+                        type="button"
+                        id="resetFilters"
+                        data-i18n="resetFilters">
+                    Reset filters
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOUR COLLECTIONS ARE RENDERED HERE -->
+
+        <div id="audiobookSections"></div>
+
+
+        <!-- RETURN BUTTON -->
+
+        <div class="return-container"
+             style="display:flex;justify-content:center;margin:42px 0 15px;">
+
+            <a href="audiobooks.html"
+               class="show-more-button"
+               data-i18n="backAudiobooks">
+                ← Back to Audiobooks
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- DETAILS MODAL -->
+
+    <div class="modal-backdrop"
+         id="detailsModal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
+
+        <div class="details-modal">
+
+            <div class="modal-top">
+
+                <div class="modal-art" id="modalEmoji">🎧</div>
+
+                <button class="modal-close-x"
+                        id="modalCloseX"
+                        type="button"
+                        aria-label="Close">
+                    ×
+                </button>
+
+            </div>
+
+            <h2 id="modalTitle"></h2>
+
+            <div class="modal-info" id="modalInfo"></div>
+
+            <p class="modal-description" id="modalDescription"></p>
+
+            <div class="recording-note" id="recordingNote"></div>
+
+            <button type="button"
+                    class="modal-close-button"
+                    id="modalCloseButton"
+                    data-i18n="closeButton">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>📚 GenAlpha Workbooks</h3>
+
+        <p data-i18n="footerText">
+            Listen, learn, imagine and discover something new.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="workbooks%20(1).html" data-i18n="navWorkbooks">
+                Workbooks
+            </a>
+
+            <a href="report.html" data-i18n="reportLink">
+                🏴 Report
+            </a>
+
+            <a href="feedback.html" data-i18n="feedbackLink">
+                💬 Send Feedback
+            </a>
+
+        </div>
+
+        <p class="motto" data-i18n="motto">
+            Learn • Create • Discover
+        </p>
+
+        <p>© 2026 GenAlpha Workbooks</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        /* =========================================
+           1. LANGUAGE SETTINGS
+        ========================================= */
+
+        const translations = {
+
+            en: {
+
+                pageTitle: "GenAlpha Workbooks | Audiobook Collection",
+
+                navHome: "Home",
+                navWorkbooks: "Workbooks",
+                navAudiobooks: "Audiobooks",
+                navProfile: "My Profile",
+
+                heroLabel: "THE GENALPHA AUDIOBOOK LIBRARY",
+                heroTitle: "Find Your Next Listen! 🎧",
+                heroText: "Explore stories, discoveries and learning adventures. Browse four collections made for curious minds.",
+
+                countTrending: "🔥 50 Trending",
+                countRecommended: "⭐ 100 Recommended",
+                countForYou: "💙 100 For You",
+                countMore: "📚 150 More Audiobooks",
+
+                libraryTitle: "The Audiobook Collection",
+                libraryText: "Choose a collection, search by topic or filter by school grade.",
+
+                noticeTitle: "About this collection",
+                noticeText: "This page contains 400 original audiobook catalogue ideas. Audio recordings have not been uploaded yet, so the cards currently show book details rather than playing audio.",
+
+                filterTitle: "Find an Audiobook",
+                searchLabel: "Search by title or topic",
+                searchPlaceholder: "Try space, animals, maths...",
+
+                gradeLabel: "School grade",
+                allGrades: "All grades",
+
+                categoryLabel: "Collection",
+                allCollections: "All collections",
+
+                resetFilters: "Reset filters",
+
+                showing: "Showing",
+                of: "of",
+                audiobookIdeas: "audiobook ideas",
+
+                trending: "Trending",
+                recommended: "Recommended",
+                forYou: "For You",
+                more: "More Audiobooks",
+
+                sectionTrendingText: "Fresh topics and popular learning adventures.",
+                sectionRecommendedText: "A hand-picked mix of educational listening ideas.",
+                sectionForYouText: "A variety of adventures for different interests and curious minds.",
+                sectionMoreText: "Keep exploring with even more original audiobook ideas.",
+
+                viewDetails: "View details",
+                plannedLength: "Planned",
+                grades: "Grades",
+                minutes: "min",
+
+                noMatches: "No audiobooks match these filters. Try another search or reset the filters.",
+
+                showMore: "Show more audiobooks",
+                showLess: "Show fewer audiobooks",
+
+                modalRecording: "Audio recording not available yet. This is a catalogue entry; an audio file needs to be added before it can be played.",
+
+                closeButton: "Close",
+                backAudiobooks: "← Back to Audiobooks",
+
+                footerText: "Listen, learn, imagine and discover something new.",
+
+                reportLink: "🏴 Report",
+                feedbackLink: "💬 Send Feedback",
+                motto: "Learn • Create • Discover",
+
+                subject: "Subject",
+                planned: "Planned audiobook",
+                collection: "Collection"
+
+            },
+
+
+            cs: {
+
+                pageTitle: "GenAlpha Workbooks | Kolekce audioknih",
+
+                navHome: "Domů",
+                navWorkbooks: "Pracovní sešity",
+                navAudiobooks: "Audioknihy",
+                navProfile: "Můj profil",
+
+                heroLabel: "KNIHOVNA AUDIOKNIH GENALPHA",
+                heroTitle: "Najdi si svou další audioknihu! 🎧",
+                heroText: "Objevuj příběhy, poznatky a vzdělávací dobrodružství. Prohlédni si čtyři kolekce pro zvídavé posluchače.",
+
+                countTrending: "🔥 50 Trendujících",
+                countRecommended: "⭐ 100 Doporučených",
+                countForYou: "💙 100 Pro tebe",
+                countMore: "📚 150 Dalších audioknih",
+
+                libraryTitle: "Kolekce audioknih",
+                libraryText: "Vyber si kolekci, hledej podle tématu nebo filtruj podle školního ročníku.",
+
+                noticeTitle: "O této kolekci",
+                noticeText: "Tato stránka obsahuje 400 originálních námětů na audioknihy. Zvukové nahrávky zatím nebyly nahrány, takže karty nyní zobrazují informace o knihách, nikoli přehrávání zvuku.",
+
+                filterTitle: "Najdi audioknihu",
+                searchLabel: "Hledat podle názvu nebo tématu",
+                searchPlaceholder: "Zkus vesmír, zvířata, matematiku...",
+
+                gradeLabel: "Školní ročník",
+                allGrades: "Všechny ročníky",
+
+                categoryLabel: "Kolekce",
+                allCollections: "Všechny kolekce",
+
+                resetFilters: "Vymazat filtry",
+
+                showing: "Zobrazeno",
+                of: "z",
+                audiobookIdeas: "námětů na audioknihy",
+
+                trending: "Trendující",
+                recommended: "Doporučené",
+                forYou: "Pro tebe",
+                more: "Další audioknihy",
+
+                sectionTrendingText: "Nová témata a oblíbená vzdělávací dobrodružství.",
+                sectionRecommendedText: "Pečlivě vybraný mix vzdělávacích námětů k poslechu.",
+                sectionForYouText: "Různá dobrodružství pro odlišné zájmy a zvídavé posluchače.",
+                sectionMoreText: "Pokračuj v objevování dalších originálních námětů na audioknihy.",
+
+                viewDetails: "Zobrazit podrobnosti",
+                plannedLength: "Plánovaná délka",
+                grades: "Ročníky",
+                minutes: "min",
+
+                noMatches: "Žádné audioknihy neodpovídají filtrům. Zkus jiné hledání nebo filtry vymaž.",
+
+                showMore: "Zobrazit další audioknihy",
+                showLess: "Zobrazit méně audioknih",
+
+                modalRecording: "Zvuková nahrávka zatím není k dispozici. Jde o položku katalogu; před přehráváním je potřeba přidat zvukový soubor.",
+
+                closeButton: "Zavřít",
+                backAudiobooks: "← Zpět na audioknihy",
+
+                footerText: "Poslouchej, uč se, představuj si a objevuj něco nového.",
+
+                reportLink: "🏴 Nahlásit",
+                feedbackLink: "💬 Odeslat zpětnou vazbu",
+                motto: "Uč se • Tvoř • Objevuj",
+
+                subject: "Předmět",
+                planned: "Plánovaná audiokniha",
+                collection: "Kolekce"
+
+            }
+
+        };
+
+
+        const languageSelector = document.getElementById("languageSelector");
+        const sectionsContainer = document.getElementById("audiobookSections");
+        const searchInput = document.getElementById("searchInput");
+        const gradeFilter = document.getElementById("gradeFilter");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const matchingCount = document.getElementById("matchingCount");
+        const modal = document.getElementById("detailsModal");
+
+        let currentLanguage = "en";
+        let currentModalBook = null;
+
+        const visibleCounts = {
+            trending: 12,
+            recommended: 12,
+            forYou: 12,
+            more: 12
+        };
+
+
+        /* =========================================
+           2. READ LANGUAGE SETTING
+        ========================================= */
+
+        function getSavedLanguage() {
+
+            const urlLanguage =
+                new URLSearchParams(location.search).get("lang");
+
+            if (urlLanguage && translations[urlLanguage]) {
+                return urlLanguage;
+            }
+
+            try {
+
+                for (const key of [
+                    "gaworkbooksLanguage",
+                    "genalpha_language",
+                    "gaworkbooks_language"
+                ]) {
+
+                    const value = localStorage.getItem(key);
+
+                    if (value && translations[value]) {
+                        return value;
+                    }
+
+                }
+
+            } catch (error) {
+
+                console.warn("Could not read the saved language.");
+
+            }
+
+            return "en";
+
+        }
+
+
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+
+        function applyLanguage(language) {
+
+            currentLanguage = translations[language] ? language : "en";
+
+            document.documentElement.lang = currentLanguage;
+
+            document.title = t("pageTitle");
+
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+
+                const key = element.dataset.i18n;
+
+                if (translations[currentLanguage][key]) {
+                    element.textContent = t(key);
+                }
+
+            });
+
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+
+                element.placeholder = t(element.dataset.i18nPlaceholder);
+
+            });
+
+
+            languageSelector.value = currentLanguage;
+
+            try {
+
+                localStorage.setItem("gaworkbooksLanguage", currentLanguage);
+                localStorage.setItem("genalpha_language", currentLanguage);
+
+            } catch (error) {
+
+                console.warn("Could not save the selected language.");
+
+            }
+
+            rebuildFilterOptions();
+
+            renderCollections();
+
+            updateMatchingCount();
+
+            if (currentModalBook) {
+                populateModal(currentModalBook);
+            }
+
+        }
+
+
+        /* =========================================
+           3. AUDIOBOOK DATA
+           50 + 100 + 100 + 150 = 400
+        ========================================= */
+
+
+        /* TRENDING: 50 */
+
+        const trendingTopics = [
+
+            { name: "Space Explorers", subject: "Science", emoji: "🚀" },
+            { name: "The Animal Kingdom", subject: "Nature", emoji: "🦊" },
+            { name: "Science in Everyday Life", subject: "Science", emoji: "🔬" },
+            { name: "Maths Mystery Club", subject: "Mathematics", emoji: "🧩" },
+            { name: "Planet Earth", subject: "Geography", emoji: "🌍" },
+            { name: "Ancient Worlds", subject: "History", emoji: "🏛️" },
+            { name: "Word Wizards", subject: "English", emoji: "📖" },
+            { name: "Brilliant Inventors", subject: "Technology", emoji: "💡" },
+            { name: "Secrets of Nature", subject: "Nature", emoji: "🌿" },
+            { name: "Art & Imagination", subject: "Arts", emoji: "🎨" }
+
+        ];
+
+        const trendingAngles = [
+
+            "The Big Discovery",
+            "A Journey Beyond the Ordinary",
+            "Five Questions to Explore",
+            "The Great Little Adventure",
+            "New Ideas to Explore"
+
+        ];
+
+
+        /* RECOMMENDED: 100 */
+
+        const recommendedTopics = [
+
+            {
+                name: "Mathematics",
+                subject: "Mathematics",
+                emoji: "➗",
+                titles: [
+                    "Patterns and Puzzles",
+                    "Numbers in Real Life",
+                    "Shapes All Around Us",
+                    "The Logic Lab",
+                    "Fractions Made Friendly",
+                    "Measurements and Maps",
+                    "The Challenge Collection",
+                    "Problem-Solving Steps",
+                    "Games with Data",
+                    "Thinking in Sequences"
+                ]
+            },
+
+            {
+                name: "English",
+                subject: "English",
+                emoji: "📖",
+                titles: [
+                    "Words and Their Origins",
+                    "Grammar in Action",
+                    "Building Better Sentences",
+                    "The Storytelling Workshop",
+                    "Reading Between the Lines",
+                    "Sounds and Spelling",
+                    "Vocabulary Adventures",
+                    "Writing with Confidence",
+                    "Poetry and Rhythm",
+                    "Everyday Conversations"
+                ]
+            },
+
+            {
+                name: "Science",
+                subject: "Science",
+                emoji: "🔬",
+                titles: [
+                    "Living Things",
+                    "Forces and Motion",
+                    "Light and Sound",
+                    "Materials and Changes",
+                    "The Human Body",
+                    "Weather and Climate",
+                    "Experiments at Home",
+                    "Energy All Around",
+                    "Space and Stars",
+                    "Earth's Systems"
+                ]
+            },
+
+            {
+                name: "Geography",
+                subject: "Geography",
+                emoji: "🌍",
+                titles: [
+                    "Maps and Directions",
+                    "Mountains and Valleys",
+                    "Rivers and Oceans",
+                    "People and Places",
+                    "Climate Zones",
+                    "Cities Around the World",
+                    "Natural Resources",
+                    "Landmarks and Landscapes",
+                    "Our Changing Planet",
+                    "Continents and Cultures"
+                ]
+            },
+
+            {
+                name: "History",
+                subject: "History",
+                emoji: "🏛️",
+                titles: [
+                    "Ancient Civilisations",
+                    "Inventions That Changed Life",
+                    "Daily Life in the Past",
+                    "Explorers and Voyages",
+                    "Timelines and Turning Points",
+                    "Mysteries of Archaeology",
+                    "How Communities Grew",
+                    "Stories of Discovery",
+                    "Art Through the Ages",
+                    "The Making of Modern Life"
+                ]
+            },
+
+            {
+                name: "Reading & Literature",
+                subject: "Literature",
+                emoji: "📚",
+                titles: [
+                    "Fables and Folktales",
+                    "Characters and Choices",
+                    "Poetry for Curious Minds",
+                    "Reading Clues",
+                    "Building a Story",
+                    "Myths and Legends",
+                    "Wonderful World of Words",
+                    "Listening for Meaning",
+                    "The Art of Description",
+                    "Bookish Adventures"
+                ]
+            },
+
+            {
+                name: "Art",
+                subject: "Arts",
+                emoji: "🎨",
+                titles: [
+                    "Colour and Contrast",
+                    "Drawing What You See",
+                    "Patterns and Textures",
+                    "Artists and Ideas",
+                    "Making a Mini Comic",
+                    "Design Around Us",
+                    "Creative Challenges",
+                    "Shapes in Art",
+                    "The Art of Storytelling",
+                    "Seeing the World Differently"
+                ]
+            },
+
+            {
+                name: "Music",
+                subject: "Music",
+                emoji: "🎵",
+                titles: [
+                    "Rhythm and Beat",
+                    "Instruments Around the World",
+                    "Melody and Harmony",
+                    "Music in Film",
+                    "Sounds and Silence",
+                    "Composing a Tune",
+                    "Music Through Time",
+                    "Listening Like a Musician",
+                    "Patterns in Sound",
+                    "The Science of Music"
+                ]
+            },
+
+            {
+                name: "Computer Science",
+                subject: "Technology",
+                emoji: "💻",
+                titles: [
+                    "How Computers Think",
+                    "Coding Concepts",
+                    "The Internet Explained",
+                    "Digital Safety Basics",
+                    "Patterns and Algorithms",
+                    "Robots and Sensors",
+                    "Data and Information",
+                    "Designing a Simple Game",
+                    "Technology Through Time",
+                    "Solving Problems Step by Step"
+                ]
+            },
+
+            {
+                name: "Physical Education",
+                subject: "Wellbeing",
+                emoji: "⚽",
+                titles: [
+                    "Movement and Coordination",
+                    "Teamwork in Sport",
+                    "Rules and Fair Play",
+                    "Fitness and Wellbeing",
+                    "The Science of Movement",
+                    "Balance and Flexibility",
+                    "Sports Around the World",
+                    "Training with Care",
+                    "Healthy Habits",
+                    "The Olympic Spirit"
+                ]
+            }
+
+        ];
+
+
+        /* FOR YOU: 100 */
+
+        const forYouTopics = [
+
+            { name: "Curious Minds", subject: "Discovery", emoji: "💡" },
+            { name: "Young Detectives", subject: "Mystery", emoji: "🔎" },
+            { name: "Nature Lovers", subject: "Nature", emoji: "🌿" },
+            { name: "Space Fans", subject: "Science", emoji: "🪐" },
+            { name: "Creative Thinkers", subject: "Arts", emoji: "🎨" },
+            { name: "Puzzle Solvers", subject: "Mathematics", emoji: "🧩" },
+            { name: "Future Builders", subject: "Technology", emoji: "🛠️" },
+            { name: "Story Seekers", subject: "Literature", emoji: "📚" },
+            { name: "World Explorers", subject: "Geography", emoji: "🧭" },
+            { name: "Everyday Scientists", subject: "Science", emoji: "🧪" }
+
+        ];
+
+        const forYouAngles = [
+
+            "The Map to the Hidden Garden",
+            "The Case of the Missing Clue",
+            "A Mission Under the Stars",
+            "The Secret of the Old Clock",
+            "The Great Question Hunt",
+            "A Doorway to Discovery",
+            "The Mystery of the Blue Planet",
+            "A Workshop of Wonders",
+            "A Journey of Tiny Steps",
+            "The Unexpected Experiment"
+
+        ];
+
+
+        /* MORE AUDIOBOOKS: 150 */
+
+        const moreTopics = [
+
+            { name: "Ocean Worlds", subject: "Nature", emoji: "🌊" },
+            { name: "Forest Trails", subject: "Nature", emoji: "🌲" },
+            { name: "Weather Watch", subject: "Science", emoji: "🌦️" },
+            { name: "Inventions Lab", subject: "Technology", emoji: "⚙️" },
+            { name: "Mythical Legends", subject: "Literature", emoji: "🐉" },
+            { name: "Ancient Mysteries", subject: "History", emoji: "🏺" },
+            { name: "Tiny Creatures", subject: "Nature", emoji: "🐞" },
+            { name: "Great Journeys", subject: "Geography", emoji: "🧭" },
+            { name: "Everyday Maths", subject: "Mathematics", emoji: "🔢" },
+            { name: "Language Adventures", subject: "English", emoji: "✍️" },
+            { name: "Creative Studio", subject: "Arts", emoji: "🖌️" },
+            { name: "Digital Explorers", subject: "Technology", emoji: "💻" },
+            { name: "Healthy Habits", subject: "Wellbeing", emoji: "🌱" },
+            { name: "Amazing Materials", subject: "Science", emoji: "🧫" },
+            { name: "Our Changing Earth", subject: "Geography", emoji: "🌎" }
+
+        ];
+
+        const moreAngles = [
+
+            "Discovering Hidden Patterns",
+            "A Curious Collection",
+            "The Little Guide to Big Ideas",
+            "Questions and Answers",
+            "Stories from the Field",
+            "The Explorer's Notebook",
+            "A New Point of View",
+            "Clues, Challenges and Choices",
+            "A World to Investigate",
+            "Learning Through Adventure"
+
+        ];
+
+
+        /* =========================================
+           4. GENERATE THE 400 AUDIOBOOK ENTRIES
+        ========================================= */
+
+        function makeBook(
+            id,
+            collection,
+            title,
+            subject,
+            emoji,
+            groupIndex,
+            itemIndex,
+            descriptionTopic
+        ) {
+
+            const grade =
+                ((groupIndex * 3 + itemIndex * 2) % 9) + 1;
+
+            const plannedMinutes =
+                8 + ((groupIndex * 5 + itemIndex * 3) % 18);
+
+            return {
+                id,
+                collection,
+                title,
+                subject,
+                emoji,
+                grade,
+                plannedMinutes,
+                descriptionTopic
+            };
+
+        }
+
+
+        const trendingBooks = trendingTopics.flatMap((topic, groupIndex) =>
+
+            trendingAngles.map((angle, itemIndex) =>
+
+                makeBook(
+                    `trending-${groupIndex + 1}-${itemIndex + 1}`,
+                    "trending",
+                    `${topic.name}: ${angle}`,
+                    topic.subject,
+                    topic.emoji,
+                    groupIndex,
+                    itemIndex,
+                    topic.name
+                )
+
+            )
+
+        );
+
+
+        const recommendedBooks = recommendedTopics.flatMap((topic, groupIndex) =>
+
+            topic.titles.map((title, itemIndex) =>
+
+                makeBook(
+                    `recommended-${groupIndex + 1}-${itemIndex + 1}`,
+                    "recommended",
+                    `${topic.name}: ${title}`,
+                    topic.subject,
+                    topic.emoji,
+                    groupIndex + 10,
+                    itemIndex,
+                    title
+                )
+
+            )
+
+        );
+
+
+        const forYouBooks = forYouTopics.flatMap((topic, groupIndex) =>
+
+            forYouAngles.map((angle, itemIndex) =>
+
+                makeBook(
+                    `foryou-${groupIndex + 1}-${itemIndex + 1}`,
+                    "forYou",
+                    `${topic.name}: ${angle}`,
+                    topic.subject,
+                    topic.emoji,
+                    groupIndex + 20,
+                    itemIndex,
+                    topic.name
+                )
+
+            )
+
+        );
+
+
+        const moreBooks = moreTopics.flatMap((topic, groupIndex) =>
+
+            moreAngles.map((angle, itemIndex) =>
+
+                makeBook(
+                    `more-${groupIndex + 1}-${itemIndex + 1}`,
+                    "more",
+                    `${topic.name}: ${angle}`,
+                    topic.subject,
+                    topic.emoji,
+                    groupIndex + 30,
+                    itemIndex,
+                    topic.name
+                )
+
+            )
+
+        );
+
+
+        const allBooks = [
+            ...trendingBooks,
+            ...recommendedBooks,
+            ...forYouBooks,
+            ...moreBooks
+        ];
+
+
+        const collectionOrder = [
+            "trending",
+            "recommended",
+            "forYou",
+            "more"
+        ];
+
+        const collectionLabels = {
+            trending: "trending",
+            recommended: "recommended",
+            forYou: "forYou",
+            more: "more"
+        };
+
+
+        // Verify all four collection sizes.
+
+        if (
+            trendingBooks.length !== 50 ||
+            recommendedBooks.length !== 100 ||
+            forYouBooks.length !== 100 ||
+            moreBooks.length !== 150 ||
+            allBooks.length !== 400
+        ) {
+            console.error("Audiobook collection count check failed.");
+        }
+
+
+        /* =========================================
+           5. FILTER OPTIONS
+        ========================================= */
+
+        function rebuildFilterOptions() {
+
+            const previousGrade = gradeFilter.value || "all";
+            const previousCategory = categoryFilter.value || "all";
+
+            gradeFilter.innerHTML = "";
+
+            const allGradesOption = document.createElement("option");
+
+            allGradesOption.value = "all";
+            allGradesOption.textContent = t("allGrades");
+
+            gradeFilter.appendChild(allGradesOption);
+
+
+            for (let grade = 1; grade <= 9; grade++) {
+
+                const option = document.createElement("option");
+
+                option.value = String(grade);
+
+                option.textContent =
+                    currentLanguage === "cs"
+                        ? `${grade}. třída`
+                        : `Grade ${grade}`;
+
+                gradeFilter.appendChild(option);
+
+            }
+
+            gradeFilter.value = previousGrade;
+
+
+            categoryFilter.innerHTML = "";
+
+            const allCategoriesOption = document.createElement("option");
+
+            allCategoriesOption.value = "all";
+            allCategoriesOption.textContent = t("allCollections");
+
+            categoryFilter.appendChild(allCategoriesOption);
+
+
+            collectionOrder.forEach(key => {
+
+                const option = document.createElement("option");
+
+                option.value = key;
+                option.textContent = t(collectionLabels[key]);
+
+                categoryFilter.appendChild(option);
+
+            });
+
+            categoryFilter.value = previousCategory;
+
+        }
+
+
+        function gradeText(grade) {
+
+            return currentLanguage === "cs"
+                ? `${grade}. třída`
+                : `Grade ${grade}`;
+
+        }
+
+
+        function bookDescription(book) {
+
+            if (currentLanguage === "cs") {
+
+                return `Originální námět na vzdělávací audioknihu o tématu „${book.descriptionTopic}“. Nabízí srozumitelná vysvětlení, zajímavé příklady a otázky k objevování.`;
+
+            }
+
+            return `An original audiobook idea about ${book.descriptionTopic}, with clear explanations, interesting examples and questions to explore.`;
+
+        }
+
+
+        function filteredBooks() {
+
+            const query =
+                searchInput.value.trim().toLocaleLowerCase();
+
+            const grade = gradeFilter.value;
+            const category = categoryFilter.value;
+
+            return allBooks.filter(book => {
+
+                const text =
+                    `${book.title} ${book.subject} ${book.descriptionTopic}`
+                        .toLocaleLowerCase();
+
+                const matchesSearch =
+                    !query || text.includes(query);
+
+                const matchesGrade =
+                    grade === "all" ||
+                    String(book.grade) === grade;
+
+                const matchesCategory =
+                    category === "all" ||
+                    book.collection === category;
+
+                return matchesSearch && matchesGrade && matchesCategory;
+
+            });
+
+        }
+
+
+        /* =========================================
+           6. CREATE AUDIOBOOK CARDS
+        ========================================= */
+
+        function createCard(book) {
+
+            const card = document.createElement("article");
+
+            card.className = "audio-card";
+
+            card.innerHTML = `
+
+                <div class="audio-art">
+
+                    <span class="art-label">
+                        GENALPHA AUDIO
+                    </span>
+
+                    <span class="emoji" aria-hidden="true">
+                        ${book.emoji}
+                    </span>
+
+                </div>
+
+                <div class="audio-card-body">
+
+                    <div class="audio-meta">
+
+                        <span class="subject-pill">
+                            ${escapeHTML(book.subject)}
+                        </span>
+
+                        <span class="grade-pill">
+                            ${gradeText(book.grade)}
+                        </span>
+
+                    </div>
+
+                    <h3>
+                        ${escapeHTML(book.title)}
+                    </h3>
+
+                    <p>
+                        ${escapeHTML(bookDescription(book))}
+                    </p>
+
+                    <div class="audio-card-footer">
+
+                        <span class="planned-length">
+                            ${t("plannedLength")}: ${book.plannedMinutes} ${t("minutes")}
+                        </span>
+
+                        <button class="details-button"
+                                type="button"
+                                data-book-id="${book.id}">
+                            ${t("viewDetails")}
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            card.querySelector("button").addEventListener("click", () => {
+                openModal(book);
+            });
+
+            return card;
+
+        }
+
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, character => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                "\"": "&quot;",
+                "'": "&#39;"
+
+            })[character]);
+
+        }
+
+
+        /* =========================================
+           7. DISPLAY COLLECTIONS
+        ========================================= */
+
+        function renderCollections() {
+
+            const filtered = filteredBooks();
+
+            sectionsContainer.innerHTML = "";
+
+
+            const sectionDescriptions = {
+
+                trending: t("sectionTrendingText"),
+                recommended: t("sectionRecommendedText"),
+                forYou: t("sectionForYouText"),
+                more: t("sectionMoreText")
+
+            };
+
+
+            const sectionCounts = {
+
+                trending: trendingBooks.length,
+                recommended: recommendedBooks.length,
+                forYou: forYouBooks.length,
+                more: moreBooks.length
+
+            };
+
+
+            collectionOrder.forEach(key => {
+
+                // Hide other groups when a single collection is selected.
+
+                if (
+                    categoryFilter.value !== "all" &&
+                    categoryFilter.value !== key
+                ) {
+                    return;
+                }
+
+
+                const matching = filtered.filter(book =>
+                    book.collection === key
+                );
+
+
+                const section = document.createElement("section");
+
+                section.className = "collection-section";
+                section.id = `section-${key}`;
+
+
+                const heading = document.createElement("div");
+
+                heading.className = "collection-heading";
+
+                heading.innerHTML = `
+
+                    <div>
+                        <h2>${t(collectionLabels[key])}</h2>
+                        <p>${sectionDescriptions[key]}</p>
+                    </div>
+
+                    <span class="section-count">
+                        ${matching.length} / ${sectionCounts[key]}
+                    </span>
+
+                `;
+
+                section.appendChild(heading);
+
+
+                if (matching.length === 0) {
+
+                    const empty = document.createElement("div");
+
+                    empty.className = "empty-section";
+                    empty.style.display = "block";
+                    empty.textContent = t("noMatches");
+
+                    section.appendChild(empty);
+
+                    sectionsContainer.appendChild(section);
+
+                    return;
+
+                }
+
+
+                const grid = document.createElement("div");
+
+                grid.className = "audiobook-grid";
+
+
+                const showAll =
+                    searchInput.value.trim() ||
+                    gradeFilter.value !== "all" ||
+                    categoryFilter.value !== "all";
+
+
+                const visibleLimit = showAll
+                    ? matching.length
+                    : visibleCounts[key];
+
+
+                matching
+                    .slice(0, visibleLimit)
+                    .forEach(book => grid.appendChild(createCard(book)));
+
+
+                section.appendChild(grid);
+
+
+                // SHOW MORE BUTTON
+
+                if (matching.length > visibleLimit) {
+
+                    const moreWrap = document.createElement("div");
+
+                    moreWrap.className = "show-more-wrap";
+
+
+                    const moreButton = document.createElement("button");
+
+                    moreButton.type = "button";
+                    moreButton.className = "show-more-button";
+
+                    moreButton.textContent =
+                        `${t("showMore")} (${matching.length - visibleLimit})`;
+
+
+                    moreButton.addEventListener("click", () => {
+
+                        visibleCounts[key] += 12;
+
+                        renderCollections();
+
+                        document.getElementById(`section-${key}`)
+                            .scrollIntoView({
+                                behavior: "smooth",
+                                block: "start"
+                            });
+
+                    });
+
+
+                    moreWrap.appendChild(moreButton);
+
+                    section.appendChild(moreWrap);
+
+                }
+
+
+                // SHOW FEWER BUTTON
+
+                else if (!showAll && visibleCounts[key] > 12) {
+
+                    const lessWrap = document.createElement("div");
+
+                    lessWrap.className = "show-more-wrap";
+
+
+                    const lessButton = document.createElement("button");
+
+                    lessButton.type = "button";
+                    lessButton.className = "show-more-button";
+
+                    lessButton.textContent = t("showLess");
+
+
+                    lessButton.addEventListener("click", () => {
+
+                        visibleCounts[key] = 12;
+
+                        renderCollections();
+
+                        document.getElementById(`section-${key}`)
+                            .scrollIntoView({
+                                behavior: "smooth",
+                                block: "start"
+                            });
+
+                    });
+
+
+                    lessWrap.appendChild(lessButton);
+
+                    section.appendChild(lessWrap);
+
+                }
+
+
+                sectionsContainer.appendChild(section);
+
+            });
+
+        }
+
+
+        function updateMatchingCount() {
+
+            const count = filteredBooks().length;
+
+            matchingCount.textContent =
+                `${t("showing")} ${count} ${t("of")} 400 ${t("audiobookIdeas")}`;
+
+
+            document.getElementById("catalogueTotal").textContent =
+                currentLanguage === "cs"
+                    ? "400 námětů na audioknihy"
+                    : "400 audiobook ideas";
+
+        }
+
+
+        /* =========================================
+           8. DETAILS MODAL
+        ========================================= */
+
+        function populateModal(book) {
+
+            document.getElementById("modalEmoji").textContent =
+                book.emoji;
+
+            document.getElementById("modalTitle").textContent =
+                book.title;
+
+            document.getElementById("modalDescription").textContent =
+                bookDescription(book);
+
+
+            document.getElementById("modalInfo").innerHTML = `
+
+                <span>
+                    ${t("subject")}: ${escapeHTML(book.subject)}
+                </span>
+
+                <span>
+                    ${t("grades")}: ${gradeText(book.grade)}
+                </span>
+
+                <span>
+                    ${t("plannedLength")}: ${book.plannedMinutes} ${t("minutes")}
+                </span>
+
+                <span>
+                    ${t("collection")}: ${t(collectionLabels[book.collection])}
+                </span>
+
+            `;
+
+
+            document.getElementById("recordingNote").textContent =
+                t("modalRecording");
+
+        }
+
+
+        function openModal(book) {
+
+            currentModalBook = book;
+
+            populateModal(book);
+
+            modal.classList.add("open");
+
+            document.getElementById("modalCloseButton").focus();
+
+        }
+
+
+        function closeModal() {
+
+            modal.classList.remove("open");
+
+            currentModalBook = null;
+
+        }
+
+
+        document.getElementById("modalCloseX")
+            .addEventListener("click", closeModal);
+
+        document.getElementById("modalCloseButton")
+            .addEventListener("click", closeModal);
+
+
+        modal.addEventListener("click", event => {
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
+        });
+
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+        });
+
+
+        /* =========================================
+           9. FILTER EVENTS
+        ========================================= */
+
+        function updateResults() {
+
+            renderCollections();
+
+            updateMatchingCount();
+
+        }
+
+
+        searchInput.addEventListener("input", updateResults);
+
+        gradeFilter.addEventListener("change", updateResults);
+
+        categoryFilter.addEventListener("change", updateResults);
+
+
+        document.getElementById("resetFilters")
+            .addEventListener("click", () => {
+
+                searchInput.value = "";
+
+                gradeFilter.value = "all";
+
+                categoryFilter.value = "all";
+
+                Object.keys(visibleCounts).forEach(key => {
+                    visibleCounts[key] = 12;
+                });
+
+                updateResults();
+
+            });
+
+
+        /* =========================================
+           10. LANGUAGE SELECTOR
+        ========================================= */
+
+        languageSelector.addEventListener("change", () => {
+
+            Object.keys(visibleCounts).forEach(key => {
+                visibleCounts[key] = 12;
+            });
+
+            applyLanguage(languageSelector.value);
+
+            updateInternalLinks(currentLanguage);
+
+        });
+
+
+        function updateInternalLinks(language) {
+
+            document.querySelectorAll("a[href]").forEach(link => {
+
+                const href = link.getAttribute("href");
+
+                if (
+                    !href ||
+                    href.startsWith("#") ||
+                    href.startsWith("mailto:")
+                ) {
+                    return;
+                }
+
+                try {
+
+                    const url = new URL(href, location.href);
+
+                    const supportedPages = [
+                        "index.html",
+                        "audiobooks.html",
+                        "workbooks (1).html",
+                        "profile.html"
+                    ];
+
+                    if (
+                        url.origin === location.origin &&
+                        supportedPages.some(name => url.pathname.endsWith(name))
+                    ) {
+
+                        url.searchParams.set("lang", language);
+
+                        link.href = url.href;
+
+                    }
+
+                } catch (error) {
+
+                    console.warn("Could not update a navigation link.");
+
+                }
+
+            });
+
+        }
+
+
+        /* =========================================
+           11. START PAGE
+        ========================================= */
+
+        applyLanguage(getSavedLanguage());
+
+        updateInternalLinks(currentLanguage);
+
+
+        // Check the collection sizes during development.
+
+        console.info("Audiobook catalogue totals:", {
+
+            trending: trendingBooks.length,
+
+            recommended: recommendedBooks.length,
+
+            forYou: forYouBooks.length,
+
+            moreAudiobooks: moreBooks.length,
+
+            total: allBooks.length
+
+        });
+
+    </script>
+
+</body>
+</html>

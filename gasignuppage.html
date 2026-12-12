@@ -327,7 +327,7 @@
             text-align: center;
             margin-top: 15px;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.6;
             overflow-wrap: anywhere;
         }
@@ -478,17 +478,6 @@
                 padding: 12px;
                 font-size: 14px;
             }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                transition-duration: .01ms !important;
-            }
-
         }
 
     </style>
@@ -808,7 +797,8 @@
 
         Replace all four placeholder values below.
 
-        Do not put passwords or private server keys here.
+        Never put a user's password in Firestore.
+        Firebase Authentication manages passwords.
         */
 
 
@@ -1122,15 +1112,9 @@
             try {
 
                 /*
-                Firebase persistence:
-
                 Keep the new account signed in across browser
                 restarts on this device.
-
-                createUserWithEmailAndPassword also signs the
-                newly created user in automatically.
                 */
-
 
                 await setPersistence(
                     auth,
@@ -1149,12 +1133,13 @@
 
                 const user = credential.user;
 
+                // Firebase automatically signs this user in.
                 accountCreated = true;
 
 
                 /*
                 =========================================
-                SAVE THE USER'S FIREBASE AUTH PROFILE
+                SAVE THE FIREBASE DISPLAY NAME
                 =========================================
                 */
 
@@ -1185,10 +1170,9 @@
 
                 users / USER_UID
 
-                Passwords are NOT stored in Firestore.
-                Firebase Authentication handles them.
+                The document includes the same main fields
+                used by the login and workbook pages.
                 */
-
 
                 let firestoreSaved = false;
 
@@ -1262,7 +1246,6 @@
                 =========================================
                 */
 
-
                 if (firestoreSaved) {
 
                     showMessage(
@@ -1280,7 +1263,7 @@
                 }
 
 
-                // AUTOMATICALLY OPEN THE PROFILE PAGE
+                // AUTOMATICALLY OPEN PROFILE.HTML
 
                 window.setTimeout(function() {
 
@@ -1300,9 +1283,9 @@
                 if (accountCreated) {
 
                     /*
-                    The Firebase account has already been created
-                    and the user is signed in. Do not tell them
-                    the registration itself failed.
+                    The authentication account already exists
+                    and the user is signed in. Do not report
+                    registration as a complete failure.
                     */
 
                     showMessage(
@@ -1368,7 +1351,9 @@
                     window.location.href
                 );
 
-                if (destination.origin === window.location.origin) {
+                if (
+                    destination.origin === window.location.origin
+                ) {
 
                     document.body.classList.add("page-leaving");
 
